@@ -2,7 +2,7 @@
   "name": "strava-live-coach-vercel",
   "version": "1.0.0",
   "private": true,
-  "description": "Bedah & Simulator Grafik Strava dengan Koneksi OAuth 2.0 Real-Time dan Saran Pelatih Otomatis (Siap Deploy Vercel)",
+  "description": "StrideLab — Interactive Run Telemetry, Pace Simulator & Smart Run Coach (Vercel Ready)",
   "engines": {
     "node": ">=18.0.0"
   }
