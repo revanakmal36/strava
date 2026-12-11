@@ -1,0 +1,2762 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bedah & Simulator Grafik Strava — Analisis Ilmiah & Interaktif</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #0b0b0e;
+      color: #f4f4f5;
+      overflow-x: hidden;
+    }
+    .strava-card {
+      background-color: #16161a;
+      border: 1px solid #27272e;
+    }
+    .strava-card-soft {
+      background-color: #1c1c22;
+      border: 1px solid #2d2d36;
+    }
+    input[type="range"] {
+      accent-color: #fc4c02;
+    }
+    .tab-btn {
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background-color: #fc4c02;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(252, 76, 2, 0.35);
+    }
+    .split-row {
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .split-row.active-split {
+      background-color: rgba(59, 130, 246, 0.16);
+      border-color: rgba(59, 130, 246, 0.55);
+    }
+    @keyframes pulseStep {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+    .step-active {
+      animation: pulseStep 0.22s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-orange-500/30 selection:text-orange-200">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-zinc-800/90 bg-[#0b0b0e]/95 backdrop-blur-md">
+    <div class="mx-auto max-w-6xl px-3 sm:px-6 py-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fc4c02] text-white shadow-lg shadow-orange-600/30">
+          <i data-lucide="activity" class="h-5 w-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white truncate">
+            Bedah & Simulator Grafik Strava
+          </h1>
+          <p class="text-xs text-zinc-400 truncate">
+            Analisis Data Lari 5,2 km (Puteran Kiara Park) · Standar GPS.gov, Strava & Jurnal NIH/PMC
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav aria-label="Navigasi utama" class="grid grid-cols-5 gap-1 rounded-xl bg-zinc-900/90 p-1 border border-zinc-800 sm:flex sm:items-center">
+        <button id="tab-btn-overview" data-tab="overview" class="tab-btn active flex items-center justify-center gap-1 rounded-lg px-2 py-2 text-[11px] sm:text-xs font-semibold text-zinc-300 hover:text-white">
+          <i data-lucide="bar-chart-3" class="h-3.5 w-3.5 shrink-0"></i>
+          <span class="truncate">Grafik</span>
+        </button>
+        <button id="tab-btn-coach" data-tab="coach" class="tab-btn flex items-center justify-center gap-1 rounded-lg px-2 py-2 text-[11px] sm:text-xs font-semibold text-zinc-300 hover:text-white">
+          <i data-lucide="sparkles" class="h-3.5 w-3.5 shrink-0"></i>
+          <span class="truncate">Live &amp; Coach</span>
+        </button>
+        <button id="tab-btn-simulator" data-tab="simulator" class="tab-btn flex items-center justify-center gap-1 rounded-lg px-2 py-2 text-[11px] sm:text-xs font-semibold text-zinc-300 hover:text-white">
+          <i data-lucide="waves" class="h-3.5 w-3.5 shrink-0"></i>
+          <span class="truncate">Pace &amp; GPS</span>
+        </button>
+        <button id="tab-btn-biomech" data-tab="biomech" class="tab-btn flex items-center justify-center gap-1 rounded-lg px-2 py-2 text-[11px] sm:text-xs font-semibold text-zinc-300 hover:text-white">
+          <i data-lucide="footprints" class="h-3.5 w-3.5 shrink-0"></i>
+          <span class="truncate">Kadens &amp; Elev</span>
+        </button>
+        <button id="tab-btn-refs" data-tab="refs" class="tab-btn flex items-center justify-center gap-1 rounded-lg px-2 py-2 text-[11px] sm:text-xs font-semibold text-zinc-300 hover:text-white">
+          <i data-lucide="book-open" class="h-3.5 w-3.5 shrink-0"></i>
+          <span class="truncate">Jurnal</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-3 sm:px-6 py-5 sm:py-7 space-y-6">
+
+    <!-- ==================== TAB 1: BEDAH FOTO & GRAFIK TERSINKRONISASI ==================== -->
+    <section id="panel-overview" class="space-y-6">
+      <!-- Ringkasan Eksekutif -->
+      <div class="strava-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <span id="active-source-badge" class="inline-flex items-center gap-1.5 rounded-full bg-orange-500/15 px-2.5 py-0.5 text-xs font-semibold text-orange-400 border border-orange-500/30">
+              <i data-lucide="check-circle-2" class="h-3.5 w-3.5"></i>
+              Replika Interaktif Data Foto Strava Anda
+            </span>
+            <h2 id="active-session-title" class="mt-2 text-lg sm:text-xl font-bold text-white">Berlari · 5,2 km · Puteran Kiara Park</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="rounded-lg bg-zinc-800/90 px-2.5 py-1.5 text-zinc-300 border border-zinc-700">
+              Jeda Terdeteksi: <strong id="active-pause-badge" class="text-orange-400">1:48</strong>
+            </span>
+            <span class="rounded-lg bg-zinc-800/90 px-2.5 py-1.5 text-zinc-300 border border-zinc-700">
+              Elevasi Rata2: <strong id="active-elev-badge" class="text-zinc-100">~691 m</strong>
+            </span>
+            <button id="btn-jump-coach" type="button" class="inline-flex items-center gap-1.5 rounded-lg bg-[#fc4c02] hover:bg-orange-600 px-3 py-1.5 font-semibold text-white transition">
+              <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+              Update Live &amp; Lihat Saran
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 Metrik Utama -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          <div class="strava-card-soft rounded-xl p-3">
+            <div class="text-[11px] text-zinc-400">Pace Rata2 (Bergerak)</div>
+            <div class="mt-1 text-lg font-bold text-blue-400"><span id="metric-avg-pace">7:48</span> <span class="text-xs font-normal text-zinc-400">/km</span></div>
+          </div>
+          <div class="strava-card-soft rounded-xl p-3">
+            <div class="text-[11px] text-zinc-400">Waktu Bergerak</div>
+            <div id="metric-moving-time" class="mt-1 text-lg font-bold text-white">40:46</div>
+          </div>
+          <div class="strava-card-soft rounded-xl p-3">
+            <div class="text-[11px] text-zinc-400">Pace Total Rata2</div>
+            <div class="mt-1 text-lg font-bold text-zinc-200"><span id="metric-elapsed-pace">8:09</span> <span class="text-xs font-normal text-zinc-400">/km</span></div>
+          </div>
+          <div class="strava-card-soft rounded-xl p-3">
+            <div class="text-[11px] text-zinc-400">Waktu Total</div>
+            <div id="metric-elapsed-time" class="mt-1 text-lg font-bold text-white">42:34</div>
+          </div>
+          <div class="strava-card-soft rounded-xl p-3">
+            <div class="text-[11px] text-zinc-400">Split Tercepat</div>
+            <div class="mt-1 text-lg font-bold text-emerald-400"><span id="metric-fastest-split">6:04</span> <span class="text-xs font-normal text-zinc-400">/km</span></div>
+          </div>
+          <div class="strava-card-soft rounded-xl p-3">
+            <div class="text-[11px] text-zinc-400">Kadens Rata2 / Maks</div>
+            <div class="mt-1 text-lg font-bold text-pink-400"><span id="metric-avg-cad">144</span> <span class="text-xs font-normal text-zinc-400">/ <span id="metric-max-cad">174</span> lpm</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Baris 2: Hasil (Results) + Split per Km -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Kartu Hasil -->
+        <div class="strava-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-base font-bold text-white">Hasil (Results)</h3>
+              <span class="text-[11px] text-zinc-400">Klik item untuk lihat mekanisme</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 mb-4 text-center">
+              <div class="rounded-xl bg-zinc-900/90 p-2.5 border border-zinc-800">
+                <div class="text-[11px] text-zinc-400">Usaha Terbaik</div>
+                <div class="text-xl font-extrabold text-white">6</div>
+              </div>
+              <div class="rounded-xl bg-zinc-900/90 p-2.5 border border-zinc-800">
+                <div class="text-[11px] text-zinc-400">Segmen</div>
+                <div class="text-xl font-extrabold text-white">12</div>
+              </div>
+              <div class="rounded-xl bg-zinc-900/90 p-2.5 border border-zinc-800">
+                <div class="text-[11px] text-zinc-400">Prestasi</div>
+                <div class="text-xl font-extrabold text-amber-400">1</div>
+              </div>
+            </div>
+
+            <div class="space-y-2" id="results-list">
+              <button data-result="segment" class="result-item w-full text-left flex items-center gap-3 rounded-xl bg-zinc-900/80 hover:bg-zinc-800/80 border border-zinc-800 p-3 transition">
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-zinc-800 text-amber-400 font-bold text-sm border border-amber-500/30">2</div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-sm font-semibold text-white">Puteran Kiara Park <span class="text-xs font-normal text-amber-400">(PR #2)</span></div>
+                  <div class="text-xs text-zinc-400">0,81 km · 3:48 · 4:41 /km</div>
+                </div>
+                <i data-lucide="chevron-right" class="h-4 w-4 text-zinc-500 shrink-0"></i>
+              </button>
+
+              <button data-result="5k" class="result-item w-full text-left flex items-center gap-3 rounded-xl bg-zinc-900/80 hover:bg-zinc-800/80 border border-zinc-800 p-3 transition">
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-zinc-800 text-zinc-300 border border-zinc-700">
+                  <i data-lucide="footprints" class="h-4 w-4"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-sm font-semibold text-white">Usaha Terbaik: 5K</div>
+                  <div class="text-xs text-zinc-400">40:36 · 8:07 /km</div>
+                </div>
+                <i data-lucide="chevron-right" class="h-4 w-4 text-zinc-500 shrink-0"></i>
+              </button>
+
+              <button data-result="2mile" class="result-item w-full text-left flex items-center gap-3 rounded-xl bg-zinc-900/80 hover:bg-zinc-800/80 border border-zinc-800 p-3 transition">
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-zinc-800 text-zinc-300 border border-zinc-700">
+                  <i data-lucide="footprints" class="h-4 w-4"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-sm font-semibold text-white">Usaha Terbaik: 2 mil (3,22 km)</div>
+                  <div class="text-xs text-zinc-400">22:50 · 7:06 /km</div>
+                </div>
+                <i data-lucide="chevron-right" class="h-4 w-4 text-zinc-500 shrink-0"></i>
+              </button>
+
+              <button data-result="runna" class="result-item w-full text-left flex items-center gap-3 rounded-xl bg-emerald-950/30 hover:bg-emerald-950/50 border border-emerald-700/40 p-3 transition">
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-900/50 text-emerald-300 font-bold text-xs border border-emerald-600/40">R</div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-sm font-semibold text-emerald-200">Integrasi Runna</div>
+                  <div class="text-xs text-emerald-300/80">Program latihan lari terstruktur mitra resmi Strava</div>
+                </div>
+                <i data-lucide="chevron-right" class="h-4 w-4 text-emerald-400 shrink-0"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="result-detail-box" class="mt-4 rounded-xl bg-zinc-900/90 border border-orange-500/30 p-3.5 text-xs leading-relaxed text-zinc-300">
+            <div class="font-semibold text-orange-400 mb-1">Mekanisme Segmen (Puteran Kiara Park)</div>
+            Segmen adalah potongan rute GPS buatan komunitas. Strava mencocokkan jejak GPS Anda dengan titik awal–akhir segmen dan <strong>selalu memakai Waktu Total (Elapsed Time)</strong>—bukan Waktu Bergerak—agar adil seperti lomba. Medali angka "2" menandakan catatan tercepat ke-2 pribadi Anda (PR #2) pada segmen ini dengan pace sangat cepat <strong>4:41 /km</strong>.
+          </div>
+        </div>
+
+        <!-- Kartu Split -->
+        <div class="strava-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base font-bold text-white">Split per Kilometer</h3>
+              <span class="text-[11px] text-zinc-400">Klik baris untuk sorot di grafik</span>
+            </div>
+
+            <div class="grid grid-cols-12 text-[11px] font-medium text-zinc-400 pb-2 border-b border-zinc-800 px-2">
+              <div class="col-span-2">Km</div>
+              <div class="col-span-2">Pace</div>
+              <div class="col-span-6">Visual Kecepatan (Bar Panjang = Cepat)</div>
+              <div class="col-span-2 text-right">Elev</div>
+            </div>
+
+            <div id="splits-container" class="divide-y divide-zinc-800/60 mt-1 space-y-1"></div>
+          </div>
+
+          <div id="split-detail-box" class="mt-4 rounded-xl bg-zinc-900/90 border border-blue-500/30 p-3.5 text-xs leading-relaxed text-zinc-300">
+            <div class="font-semibold text-blue-400 mb-1">Mengapa Bar Km 4 Paling Panjang?</div>
+            Pada grafik Split Strava, <strong>panjang batang biru berbanding terbalik dengan angka menit/km</strong> (sebanding dengan kecepatan m/dtk). Km 4 (<strong>6:04 /km</strong>) memiliki batang terpanjang sebagai <em>Split Tercepat</em>, sedangkan Km 5 (<strong>9:25 /km</strong>) paling pendek karena terdapat penurunan kecepatan drastis/berhenti di sekitar 3,95–4,4 km.
+          </div>
+        </div>
+      </div>
+
+      <!-- Kontrol Scrubber Tersinkronisasi untuk 3 Grafik -->
+      <div class="strava-card rounded-2xl p-4 sm:p-5 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <i data-lucide="line-chart" class="h-5 w-5 text-orange-500"></i>
+              Inspektor 3 Grafik Tersinkronisasi (Pace · Kadens · Elevasi)
+            </h3>
+            <p class="text-xs text-zinc-400 mt-0.5">
+              Geser slider jarak di bawah untuk memindahkan garis putih (scrubber) di ketiga grafik secara bersamaan, persis seperti saat menyentuh layar Strava.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button data-preset-km="3.95" class="preset-km-btn rounded-lg bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/40 px-2.5 py-1.5 text-xs font-medium text-blue-300 transition">
+              Titik 3,95 km (&gt;18:44/km)
+            </button>
+            <button data-preset-km="2.95" class="preset-km-btn rounded-lg bg-pink-500/15 hover:bg-pink-500/25 border border-pink-500/40 px-2.5 py-1.5 text-xs font-medium text-pink-300 transition">
+              Titik 2,95 km (&lt;100 lpm)
+            </button>
+            <button data-preset-km="3.40" class="preset-km-btn rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 px-2.5 py-1.5 text-xs font-medium text-emerald-300 transition">
+              Titik 3,40 km (Fase Cepat)
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrubber Slider + Live Readout -->
+        <div class="rounded-xl bg-zinc-900/95 border border-zinc-800 p-3.5 sm:p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-zinc-300">Posisi Scrubber:</span>
+              <span id="scrubber-km-label" class="rounded-md bg-orange-500/20 px-2 py-0.5 text-sm font-bold text-orange-400 border border-orange-500/30">3,95 km</span>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs text-zinc-300 cursor-pointer select-none">
+              <input id="toggle-elev-silhouette" type="checkbox" checked class="h-4 w-4 rounded border-zinc-600 bg-zinc-800 accent-orange-500" />
+              <span>Tampilkan Siluet Elevasi Auto-Scale (Latar Abu)</span>
+            </label>
+          </div>
+
+          <input id="distance-scrubber" type="range" min="0" max="104" step="1" value="79" class="w-full h-2 rounded-lg cursor-pointer" />
+
+          <!-- Readout Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="rounded-lg bg-blue-500/10 border border-blue-500/30 px-3 py-2 flex items-center justify-between">
+              <span class="text-xs text-blue-200">Pace Sesaat</span>
+              <span id="readout-pace" class="text-sm font-bold text-blue-400">&gt; 18:44 /km</span>
+            </div>
+            <div class="rounded-lg bg-pink-500/10 border border-pink-500/30 px-3 py-2 flex items-center justify-between">
+              <span class="text-xs text-pink-200">Kadens</span>
+              <span id="readout-cadence" class="text-sm font-bold text-pink-400">&lt; 100 lpm</span>
+            </div>
+            <div class="rounded-lg bg-zinc-800/80 border border-zinc-700 px-3 py-2 flex items-center justify-between">
+              <span class="text-xs text-zinc-300">Elevasi (Basemap)</span>
+              <span id="readout-elev" class="text-sm font-bold text-zinc-100">691,0 m</span>
+            </div>
+          </div>
+
+          <div id="scrubber-diagnosis" class="text-xs text-zinc-300 bg-zinc-950/70 rounded-lg px-3 py-2 border border-zinc-800">
+            <strong>Diagnosis Titik 3,95 km:</strong> Pace jatuh ke batas bawah <code>&gt; 18:44 /km</code> (ambang kecepatan bergerak Strava) bersamaan dengan penurunan kadens. Ini menandakan jeda berhenti/jalan sangat pelan atau hilangnya pergerakan GPS sementara.
+          </div>
+        </div>
+
+        <!-- 3 Charts Stack -->
+        <div class="space-y-5">
+          <!-- Pace Chart -->
+          <div class="rounded-xl bg-[#111114] border border-zinc-800 p-3 sm:p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <span class="h-2.5 w-2.5 rounded-full bg-blue-500"></span>
+                <h4 class="text-sm font-bold text-white">Grafik Pace (/km)</h4>
+                <span class="text-[11px] text-zinc-400 hidden sm:inline">· Sumbu Y terbalik (atas = lebih cepat) · Garis putus = 7:48 /km</span>
+              </div>
+              <span class="text-[11px] font-semibold text-blue-400">Rata2: 7:48 /km</span>
+            </div>
+            <div class="relative h-56 sm:h-64">
+              <canvas id="chart-pace"></canvas>
+            </div>
+          </div>
+
+          <!-- Cadence Chart -->
+          <div class="rounded-xl bg-[#111114] border border-zinc-800 p-3 sm:p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <span class="h-2.5 w-2.5 rounded-full bg-pink-500"></span>
+                <h4 class="text-sm font-bold text-white">Grafik Kadens (lpm / langkah per menit)</h4>
+                <span class="text-[11px] text-zinc-400 hidden sm:inline">· Garis putus = 144 lpm · Maks = 174 lpm</span>
+              </div>
+              <span class="text-[11px] font-semibold text-pink-400">Rata2: 144 lpm</span>
+            </div>
+            <div class="relative h-52 sm:h-56">
+              <canvas id="chart-cadence"></canvas>
+            </div>
+          </div>
+
+          <!-- Elevation Chart -->
+          <div class="rounded-xl bg-[#111114] border border-zinc-800 p-3 sm:p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <span class="h-2.5 w-2.5 rounded-full bg-zinc-400"></span>
+                <h4 class="text-sm font-bold text-white">Grafik Elevasi (m dpl)</h4>
+                <span class="text-[11px] text-zinc-400 hidden sm:inline">· Skala absolut 690–705 m (datar di ~691 m)</span>
+              </div>
+              <span class="text-[11px] font-semibold text-zinc-300">Variasi: ±1 m</span>
+            </div>
+            <div class="relative h-44 sm:h-48">
+              <canvas id="chart-elevation"></canvas>
+            </div>
+            <p class="mt-2.5 text-xs text-zinc-400 leading-relaxed">
+              <strong class="text-zinc-200">Catatan Penting Ilusi Visual:</strong> Perhatikan bahwa grafik Elevasi di atas hampir rata di ~691 m, namun latar belakang abu-abu di grafik Pace &amp; Kadens terlihat seperti puncak gunung tinggi. Ini terjadi karena Strava menerapkan <em>min-max auto-scaling</em> pada siluet latar elevasi sehingga perubahan 1 meter pun direntangkan memenuhi tinggi grafik.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LIVE TRACKER, IMPORT & SARAN PELATIH ==================== -->
+    <section id="panel-coach" class="hidden space-y-6">
+      <!-- Bagian 0: Koneksi Langsung Strava API v3 (OAuth 2.0) -->
+      <div class="strava-card rounded-2xl p-4 sm:p-5 border-orange-500/40 bg-gradient-to-r from-[#1a1412] via-[#16161a] to-[#16161a] space-y-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#fc4c02]/20 px-2.5 py-0.5 text-xs font-semibold text-orange-300 border border-[#fc4c02]/40">
+              <i data-lucide="link-2" class="h-3.5 w-3.5"></i>
+              Koneksi Langsung Strava API v3 (OAuth 2.0)
+            </span>
+            <h3 class="mt-1.5 text-base font-bold text-white">Sinkronisasi Otomatis Akun Strava Anda</h3>
+            <p id="strava-oauth-subtitle" class="text-xs text-zinc-400 mt-0.5">
+              Hubungkan akun Strava Anda untuk menarik aktivitas lari terbaru (Pace, Kadens, Elevasi &amp; Split) secara langsung.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <a id="btn-strava-connect" href="/api/auth-login" class="inline-flex items-center gap-2 rounded-xl bg-[#fc4c02] hover:bg-orange-600 px-4 py-2 text-xs font-bold text-white shadow-lg shadow-orange-600/30 transition">
+              <i data-lucide="log-in" class="h-4 w-4"></i>
+              Hubungkan Akun Strava
+            </a>
+            <button id="btn-strava-sync" type="button" class="hidden inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-3.5 py-2 text-xs font-bold text-white transition">
+              <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
+              Sinkronkan Sekarang
+            </button>
+            <button id="btn-strava-logout" type="button" class="hidden inline-flex items-center gap-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 px-3 py-2 text-xs font-semibold text-zinc-300 transition">
+              Putuskan
+            </button>
+          </div>
+        </div>
+
+        <div id="strava-connected-controls" class="hidden flex-col sm:flex-row sm:items-center gap-2.5 pt-1 border-t border-zinc-800/80">
+          <label for="strava-activity-select" class="text-xs font-semibold text-zinc-300 shrink-0">Pilih Aktivitas Strava:</label>
+          <select id="strava-activity-select" class="flex-1 rounded-lg bg-zinc-950 border border-zinc-700 px-3 py-2 text-xs text-white focus:border-orange-500 focus:outline-none"></select>
+          <button id="btn-load-strava-activity" type="button" class="rounded-lg bg-blue-600 hover:bg-blue-500 px-3.5 py-2 text-xs font-semibold text-white transition shrink-0">
+            Muat &amp; Analisis
+          </button>
+        </div>
+        <div id="strava-oauth-status" class="hidden text-xs rounded-lg px-3 py-2 border"></div>
+      </div>
+
+      <!-- Bagian A: Evaluasi & Saran Pelatih Otomatis -->
+      <div class="strava-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-orange-500/15 px-2.5 py-0.5 text-xs font-semibold text-orange-400 border border-orange-500/30">
+              <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+              Analisis Otomatis Berbasis Data &amp; Jurnal Sport Science
+            </span>
+            <h2 class="mt-2 text-lg sm:text-xl font-bold text-white">Saran Latihan: <span id="coach-session-name" class="text-orange-400">Berlari · 5,2 km · Puteran Kiara Park</span></h2>
+          </div>
+          <div class="flex items-center gap-3 rounded-xl bg-zinc-900/95 border border-zinc-800 px-4 py-2.5">
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-zinc-400">Skor Efisiensi</div>
+              <div id="coach-score-label" class="text-xs font-semibold text-amber-400">Cukup Baik</div>
+            </div>
+            <div id="coach-score-val" class="text-2xl font-extrabold text-white">72<span class="text-xs font-normal text-zinc-500">/100</span></div>
+          </div>
+        </div>
+
+        <!-- 3 Pilar Rekomendasi -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Harus Diperbaiki -->
+          <div class="rounded-xl bg-red-950/20 border border-red-500/35 p-4 space-y-2.5">
+            <div class="flex items-center gap-2 text-red-400 font-bold text-sm">
+              <i data-lucide="alert-triangle" class="h-4 w-4 shrink-0"></i>
+              Harus Diperbaiki
+            </div>
+            <ul id="coach-fix-list" class="space-y-2 text-xs text-zinc-300 leading-relaxed list-disc pl-4"></ul>
+          </div>
+
+          <!-- Perlu Ditingkatkan -->
+          <div class="rounded-xl bg-blue-950/20 border border-blue-500/35 p-4 space-y-2.5">
+            <div class="flex items-center gap-2 text-blue-400 font-bold text-sm">
+              <i data-lucide="trending-up" class="h-4 w-4 shrink-0"></i>
+              Perlu Ditingkatkan
+            </div>
+            <ul id="coach-improve-list" class="space-y-2 text-xs text-zinc-300 leading-relaxed list-disc pl-4"></ul>
+          </div>
+
+          <!-- Harus Dipertahankan -->
+          <div class="rounded-xl bg-emerald-950/20 border border-emerald-500/35 p-4 space-y-2.5">
+            <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+              <i data-lucide="shield-check" class="h-4 w-4 shrink-0"></i>
+              Harus Dipertahankan
+            </div>
+            <ul id="coach-keep-list" class="space-y-2 text-xs text-zinc-300 leading-relaxed list-disc pl-4"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian B: Update Aktivitas Real-Time (3 Metode) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Metode 1: Live GPS / Simulasi Real-Time -->
+        <div class="strava-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="radio" class="h-4 w-4 text-orange-500"></i>
+                1. Rekam Aktivitas Live (Real-Time)
+              </h3>
+              <p class="text-xs text-zinc-400 mt-0.5">Rekam langsung pakai GPS HP atau coba mode simulasi live detik-per-detik.</p>
+            </div>
+            <span id="live-status-pill" class="rounded-full bg-zinc-800 px-2.5 py-1 text-[11px] font-semibold text-zinc-400 border border-zinc-700">Siap</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-2.5">
+              <div class="text-[10px] text-zinc-400">Jarak Live</div>
+              <div id="live-dist" class="text-base font-bold text-white">0,00 km</div>
+            </div>
+            <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-2.5">
+              <div class="text-[10px] text-zinc-400">Waktu</div>
+              <div id="live-time" class="text-base font-bold text-orange-400">00:00</div>
+            </div>
+            <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-2.5">
+              <div class="text-[10px] text-zinc-400">Pace Sesaat</div>
+              <div id="live-pace" class="text-base font-bold text-blue-400">--:--</div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#111114] border border-zinc-800 p-2.5">
+            <div class="relative h-36">
+              <canvas id="chart-live-feed"></canvas>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-live-gps" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#fc4c02] hover:bg-orange-600 px-3 py-2 text-xs font-semibold text-white transition">
+              <i data-lucide="navigation" class="h-3.5 w-3.5"></i>
+              Mulai GPS HP
+            </button>
+            <button id="btn-live-sim" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 px-3 py-2 text-xs font-semibold text-white transition">
+              <i data-lucide="play" class="h-3.5 w-3.5"></i>
+              Simulasi Live
+            </button>
+            <button id="btn-live-finish" type="button" disabled class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed px-3.5 py-2 text-xs font-semibold text-white transition">
+              <i data-lucide="check" class="h-3.5 w-3.5"></i>
+              Selesai &amp; Analisis
+            </button>
+          </div>
+          <div id="live-feedback" class="text-[11px] text-zinc-400">
+            Tip: Klik <strong>Simulasi Live</strong> jika Anda sedang membuka di laptop untuk melihat pembaruan grafik real-time, lalu klik <strong>Selesai &amp; Analisis</strong>.
+          </div>
+        </div>
+
+        <!-- Metode 2 & 3: Import File GPX/CSV/JSON + Input Cepat -->
+        <div class="strava-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="upload" class="h-4 w-4 text-blue-400"></i>
+              2. Impor File Strava (.GPX / .CSV / .JSON)
+            </h3>
+            <p class="text-xs text-zinc-400 mt-0.5">Ekspor file GPX dari aktivitas Strava Anda, lalu unggah ke sini untuk analisis instan.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="file-import-input" class="flex-1 cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-dashed border-zinc-600 px-3 py-2.5 text-xs font-semibold text-zinc-200 transition">
+              <i data-lucide="file-up" class="h-4 w-4 text-orange-400"></i>
+              Pilih File GPX / CSV / JSON
+            </label>
+            <input id="file-import-input" type="file" accept=".gpx,.csv,.json" class="hidden" />
+            <button id="btn-download-sample-gpx" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 px-3 py-2.5 text-xs font-semibold text-zinc-200 transition">
+              <i data-lucide="download" class="h-3.5 w-3.5"></i>
+              Contoh GPX
+            </button>
+          </div>
+          <div id="import-status-msg" class="text-[11px] text-zinc-400 hidden rounded-lg bg-zinc-900 px-3 py-2 border border-zinc-800"></div>
+
+          <div class="border-t border-zinc-800 pt-3.5">
+            <h4 class="text-xs font-bold text-white mb-2.5 flex items-center gap-1.5">
+              <i data-lucide="edit-3" class="h-3.5 w-3.5 text-emerald-400"></i>
+              3. Input Cepat Data Latihan Terbaru
+            </h4>
+            <form id="manual-activity-form" class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="col-span-2">
+                <label for="inp-title" class="block text-[11px] text-zinc-400 mb-1">Nama Aktivitas</label>
+                <input id="inp-title" type="text" value="Lari Pagi Progresif" required class="w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2.5 py-1.5 text-white focus:border-orange-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="inp-dist" class="block text-[11px] text-zinc-400 mb-1">Jarak (km)</label>
+                <input id="inp-dist" type="number" step="0.1" min="0.5" max="100" value="5.0" required class="w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2.5 py-1.5 text-white focus:border-orange-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="inp-elev" class="block text-[11px] text-zinc-400 mb-1">Elevasi Rata2 (m)</label>
+                <input id="inp-elev" type="number" step="1" value="690" required class="w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2.5 py-1.5 text-white focus:border-orange-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="inp-moving" class="block text-[11px] text-zinc-400 mb-1">Waktu Bergerak (MM:SS)</label>
+                <input id="inp-moving" type="text" value="35:20" placeholder="35:20" required class="w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2.5 py-1.5 text-white focus:border-orange-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="inp-elapsed" class="block text-[11px] text-zinc-400 mb-1">Waktu Total (MM:SS)</label>
+                <input id="inp-elapsed" type="text" value="36:05" placeholder="36:05" required class="w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2.5 py-1.5 text-white focus:border-orange-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="inp-cad-avg" class="block text-[11px] text-zinc-400 mb-1">Kadens Rata2 (lpm)</label>
+                <input id="inp-cad-avg" type="number" min="80" max="220" value="158" required class="w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2.5 py-1.5 text-white focus:border-orange-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="inp-cad-max" class="block text-[11px] text-zinc-400 mb-1">Kadens Maks (lpm)</label>
+                <input id="inp-cad-max" type="number" min="90" max="240" value="176" required class="w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2.5 py-1.5 text-white focus:border-orange-500 focus:outline-none" />
+              </div>
+              <div class="col-span-2">
+                <label for="inp-splits" class="block text-[11px] text-zinc-400 mb-1">Split per Km (pisah koma, misal: 7:25, 7:15, 7:05, 6:55, 6:40)</label>
+                <input id="inp-splits" type="text" value="7:25, 7:15, 7:05, 6:55, 6:40" required class="w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2.5 py-1.5 text-white focus:border-orange-500 focus:outline-none" />
+              </div>
+              <button type="submit" class="col-span-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 py-2 font-semibold text-white transition">
+                Simpan &amp; Analisis Aktivitas Ini
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian C: Riwayat Aktivitas Tersimpan -->
+      <div class="strava-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-white">Riwayat Aktivitas Tersimpan</h3>
+            <p class="text-xs text-zinc-400">Klik sesi mana saja untuk memuat ulang seluruh grafik dan saran pelatih.</p>
+          </div>
+          <span id="history-count-badge" class="rounded-lg bg-zinc-900 px-2.5 py-1 text-xs font-semibold text-zinc-300 border border-zinc-800">1 Sesi</span>
+        </div>
+        <div id="activity-history-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SIMULATOR MENGAPA PACE BERUBAH SANGAT CEPAT ==================== -->
+    <section id="panel-simulator" class="hidden space-y-6">
+      <!-- Intro Banner -->
+      <div class="strava-card rounded-2xl p-4 sm:p-5">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-500/15 px-2.5 py-0.5 text-xs font-semibold text-blue-400 border border-blue-500/30">
+          <i data-lucide="cpu" class="h-3.5 w-3.5"></i>
+          Laboratorium Sinyal GPS &amp; Matematika Pace
+        </span>
+        <h2 class="mt-2 text-lg sm:text-xl font-bold text-white">Mengapa Grafik Pace Bisa Berubah Sangat Cepat &amp; Tajam?</h2>
+        <p class="mt-1 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+          Fluktuasi tajam pada grafik Pace Strava merupakan gabungan dari <strong>4 mekanisme ilmiah</strong>: (1) <em>Noise</em> posisi &amp; pantulan sinyal GPS (<em>multipath error</em> 4,9 m di langit terbuka hingga 7–13 m di area pepohonan/urban), (2) sensitivitas hiperbolik rumus <code>Pace = 1000 / (60 × v)</code> saat kecepatan rendah, (3) lebar jendela filter perataan (<em>moving average</em>), serta (4) perilaku aktual pelari (jeda jalan/berhenti). Uji sendiri setiap faktor di simulator bawah ini.
+        </p>
+      </div>
+
+      <!-- Simulator 1: GPS Noise & Smoothing -->
+      <div class="strava-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <h3 class="text-base font-bold text-white">1. Simulator Sinyal GPS 1 Hz vs Filter Smoothing</h3>
+          <button id="btn-resample-gps" class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 px-3 py-1.5 text-xs font-semibold text-white transition">
+            <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
+            Acak Noise GPS Baru
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 rounded-xl bg-zinc-900/90 border border-zinc-800 p-4">
+          <!-- Control 1: Scenario -->
+          <div class="space-y-1.5">
+            <label for="sim-scenario" class="block text-xs font-semibold text-zinc-300">Skenario Gerak Pelari</label>
+            <select id="sim-scenario" class="w-full rounded-lg bg-zinc-950 border border-zinc-700 px-3 py-2 text-xs text-white focus:border-orange-500 focus:outline-none">
+              <option value="runwalk">Interval Lari–Jalan (Mirip Data Foto)</option>
+              <option value="steady">Lari Stabil Konstan (6:30 /km)</option>
+              <option value="stop">Lari Lalu Berhenti Mendadak (3,95 km)</option>
+            </select>
+            <p class="text-[11px] text-zinc-400">Mengubah kecepatan sejati pelari sebelum direkam GPS.</p>
+          </div>
+
+          <!-- Control 2: GPS Error -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="sim-noise" class="text-xs font-semibold text-zinc-300">Error Posisi GPS (Multipath)</label>
+              <span id="sim-noise-val" class="text-xs font-bold text-orange-400">±5,0 m</span>
+            </div>
+            <input id="sim-noise" type="range" min="0" max="12" step="0.5" value="5" class="w-full h-2 cursor-pointer" />
+            <div class="flex justify-between text-[10px] text-zinc-500">
+              <span>0 m (Ideal)</span>
+              <span>4,9 m (GPS.gov)</span>
+              <span>12 m (Urban/Pohon)</span>
+            </div>
+          </div>
+
+          <!-- Control 3: Smoothing Window -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="sim-smooth" class="text-xs font-semibold text-zinc-300">Jendela Smoothing (Moving Avg)</label>
+              <span id="sim-smooth-val" class="text-xs font-bold text-blue-400">5 detik</span>
+            </div>
+            <input id="sim-smooth" type="range" min="1" max="15" step="1" value="5" class="w-full h-2 cursor-pointer" />
+            <div class="flex justify-between text-[10px] text-zinc-500">
+              <span>1 dtk (Mentah)</span>
+              <span>5–8 dtk (Strava)</span>
+              <span>15 dtk (Halus)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sim Metrics -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="strava-card-soft rounded-xl p-3">
+            <div class="text-[11px] text-zinc-400">Error Pace Mentah (1 Hz)</div>
+            <div id="sim-stat-raw-err" class="mt-1 text-base font-bold text-red-400">±2:18 /km</div>
+          </div>
+          <div class="strava-card-soft rounded-xl p-3">
+            <div class="text-[11px] text-zinc-400">Error Setelah Smoothing</div>
+            <div id="sim-stat-smooth-err" class="mt-1 text-base font-bold text-blue-400">±0:42 /km</div>
+          </div>
+          <div class="strava-card-soft rounded-xl p-3">
+            <div class="text-[11px] text-zinc-400">Jumlah Drop &gt; 18:44 /km</div>
+            <div id="sim-stat-drops" class="mt-1 text-base font-bold text-amber-400">4 titik</div>
+          </div>
+          <div class="strava-card-soft rounded-xl p-3">
+            <div class="text-[11px] text-zinc-400">Kualitas Lingkungan GPS</div>
+            <div id="sim-stat-env" class="mt-1 text-sm font-bold text-emerald-400">Langit Terbuka</div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[#111114] border border-zinc-800 p-3 sm:p-4">
+          <div class="relative h-64 sm:h-72">
+            <canvas id="chart-gps-sim"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulator 2: Non-Linear Hyperbolic Sensitivity -->
+      <div class="strava-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div>
+          <h3 class="text-base font-bold text-white">2. Mengapa Melambat Sedikit Membuat Grafik Pace "Anjlok" Tajam?</h3>
+          <p class="mt-1 text-xs text-zinc-400 leading-relaxed">
+            Secara matematis, <strong>Pace adalah kebalikan dari kecepatan</strong>: <code>Pace (mnt/km) = 1000 / (60 × v)</code>. Karena berbentuk kurva <strong>hiperbolik (1/v)</strong>, penurunan kecepatan sebesar <strong>0,5 m/dtk</strong> saat berlari cepat nyaris tidak terlihat, tetapi penurunan 0,5 m/dtk saat berjalan pelan membuat grafik Pace jatuh vertikal menembus <code>&gt; 18:44 /km</code>!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-5 space-y-3 rounded-xl bg-zinc-900/90 border border-zinc-800 p-4">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-zinc-300">Kecepatan Saat Ini (v)</span>
+                <span id="hyp-v-label" class="text-orange-400 font-bold">1,50 m/dtk (5,4 km/jam)</span>
+              </div>
+              <input id="hyp-v-slider" type="range" min="0.8" max="4.5" step="0.05" value="1.5" class="w-full h-2 cursor-pointer" />
+              <div class="flex justify-between text-[10px] text-zinc-500 mt-1">
+                <span>0,8 m/dtk (Jalan Lambat)</span>
+                <span>2,5 m/dtk (Jogging)</span>
+                <span>4,5 m/dtk (Sprint)</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <div class="rounded-lg bg-zinc-950 border border-zinc-800 p-2.5">
+                <div class="text-[11px] text-zinc-400">Pace Terhitung</div>
+                <div id="hyp-pace-val" class="text-base font-bold text-blue-400">11:07 /km</div>
+              </div>
+              <div class="rounded-lg bg-zinc-950 border border-zinc-800 p-2.5">
+                <div class="text-[11px] text-zinc-400">Jika v Turun 0,4 m/dtk</div>
+                <div id="hyp-drop-val" class="text-base font-bold text-red-400">+4:02 /km</div>
+              </div>
+            </div>
+
+            <div id="hyp-explanation" class="text-xs text-zinc-300 leading-relaxed bg-zinc-950/80 border border-zinc-800 rounded-lg p-3">
+              Pada kecepatan <strong>1,50 m/dtk</strong>, gangguan GPS kecil atau perlambatan 0,4 m/dtk langsung menggeser Pace lebih dari 4 menit/km. Inilah sebabnya grafik Pace tampak sangat tajam/bergerigi setiap kali Anda melambat ke fase jalan!
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 rounded-xl bg-[#111114] border border-zinc-800 p-3 sm:p-4">
+            <div class="relative h-60 sm:h-64">
+              <canvas id="chart-hyperbolic"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: KADENS & ELEVASI ==================== -->
+    <section id="panel-biomech" class="hidden space-y-6">
+      <!-- Modul 1: Simulator Kadens & Metronom -->
+      <div class="strava-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-pink-500/15 px-2.5 py-0.5 text-xs font-semibold text-pink-400 border border-pink-500/30">
+              <i data-lucide="footprints" class="h-3.5 w-3.5"></i>
+              Biomekanika Kadens (Jurnal NIH/PMC)
+            </span>
+            <h2 class="mt-2 text-lg font-bold text-white">Simulator Kadens &amp; Metronom Langkah (lpm)</h2>
+          </div>
+          <button id="btn-metronome" class="inline-flex items-center justify-center gap-2 rounded-xl bg-pink-600 hover:bg-pink-500 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-pink-600/25 transition">
+            <i data-lucide="volume-2" class="h-4 w-4"></i>
+            <span id="metronome-btn-text">Putar Metronom Suara</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-7 space-y-4 rounded-xl bg-zinc-900/90 border border-zinc-800 p-4">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="cadence-slider" class="text-xs font-semibold text-zinc-300">Atur Kadens (Langkah per Menit)</label>
+                <span id="cadence-slider-val" class="text-lg font-extrabold text-pink-400">144 lpm</span>
+              </div>
+              <input id="cadence-slider" type="range" min="85" max="190" step="1" value="144" class="w-full h-2 cursor-pointer" />
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <button data-cad="95" class="cad-preset-btn rounded-md bg-zinc-800 hover:bg-zinc-700 px-2 py-1 text-[11px] text-zinc-300 border border-zinc-700">&lt;100 (Drop Foto)</button>
+                <button data-cad="144" class="cad-preset-btn rounded-md bg-pink-500/20 hover:bg-pink-500/30 px-2 py-1 text-[11px] text-pink-300 border border-pink-500/40">144 (Rata2 Foto)</button>
+                <button data-cad="174" class="cad-preset-btn rounded-md bg-emerald-500/20 hover:bg-emerald-500/30 px-2 py-1 text-[11px] text-emerald-300 border border-emerald-500/40">174 (Maks Foto)</button>
+                <button data-cad="180" class="cad-preset-btn rounded-md bg-zinc-800 hover:bg-zinc-700 px-2 py-1 text-[11px] text-zinc-300 border border-zinc-700">180 (Optimal)</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <div class="rounded-lg bg-zinc-950 border border-zinc-800 p-2.5">
+                <div class="text-[11px] text-zinc-400">Status Zona</div>
+                <div id="cad-zone-label" class="text-xs font-bold text-amber-400 mt-0.5">Transisi / Lari Santai</div>
+              </div>
+              <div class="rounded-lg bg-zinc-950 border border-zinc-800 p-2.5">
+                <div class="text-[11px] text-zinc-400">Panjang Langkah (di 7:48/km)</div>
+                <div id="cad-stride-val" class="text-sm font-bold text-white mt-0.5">0,89 m</div>
+              </div>
+              <div class="rounded-lg bg-zinc-950 border border-zinc-800 p-2.5 col-span-2 sm:col-span-1">
+                <div class="text-[11px] text-zinc-400">Beban Impak Sendi</div>
+                <div id="cad-impact-val" class="text-xs font-bold text-amber-300 mt-0.5">Sedang–Tinggi</div>
+              </div>
+            </div>
+
+            <div id="cad-science-note" class="text-xs text-zinc-300 leading-relaxed bg-zinc-950/80 border border-zinc-800 rounded-lg p-3">
+              <strong>Analisis Data Foto Anda (144 lpm rata2, 174 lpm maks):</strong> Angka rata-rata 144 lpm rendah bukan berarti langkah Anda selalu lambat—melainkan karena <strong>sering tercampur fase jalan/berhenti (&lt; 100 lpm)</strong> dan potensi ayunan tangan terhenti (misal mengecek HP). Saat berlari penuh, kadens Anda mencapai <strong>174 lpm</strong> yang sudah masuk rentang efisien menurut studi <em>PMC12222555</em> (169–178 lpm).
+            </div>
+          </div>
+
+          <!-- Visual Footstep Pulse -->
+          <div class="lg:col-span-5 rounded-xl bg-[#111114] border border-zinc-800 p-5 flex flex-col items-center justify-center text-center space-y-4">
+            <div class="text-xs font-semibold text-zinc-400">Visualisasi Ritme Langkah Kiri / Kanan</div>
+            <div class="flex items-center justify-center gap-8 py-3">
+              <div id="foot-left" class="flex h-20 w-20 flex-col items-center justify-center rounded-2xl bg-zinc-900 border-2 border-zinc-700 text-zinc-400 transition-all">
+                <i data-lucide="footprints" class="h-7 w-7"></i>
+                <span class="text-[10px] font-bold mt-1">KIRI</span>
+              </div>
+              <div id="foot-right" class="flex h-20 w-20 flex-col items-center justify-center rounded-2xl bg-zinc-900 border-2 border-zinc-700 text-zinc-400 transition-all">
+                <i data-lucide="footprints" class="h-7 w-7 scale-x-[-1]"></i>
+                <span class="text-[10px] font-bold mt-1">KANAN</span>
+              </div>
+            </div>
+            <p class="text-[11px] text-zinc-400 max-w-xs">
+              Sensor akselerometer ponsel/jam tangan mendeteksi puncak akselerasi tiap hentakan kaki atau ayunan lengan. Jika tangan diam (melihat layar), pembacaan kadens langsung jatuh ke <code>&lt; 100 lpm</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modul 2: Mekanisme Elevasi -->
+      <div class="strava-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-zinc-700/40 px-2.5 py-0.5 text-xs font-semibold text-zinc-300 border border-zinc-600/50">
+              <i data-lucide="mountain" class="h-3.5 w-3.5"></i>
+              Strava Elevation Basemap &amp; DEM
+            </span>
+            <h2 class="mt-2 text-lg font-bold text-white">Perbandingan Elevasi: GPS Mentah vs Koreksi Basemap Strava</h2>
+          </div>
+
+          <div class="inline-flex rounded-xl bg-zinc-900 p-1 border border-zinc-800 text-xs">
+            <button data-elev-mode="basemap" class="elev-mode-btn rounded-lg bg-orange-500 px-3 py-1.5 font-semibold text-white transition">Basemap DEM Strava</button>
+            <button data-elev-mode="gps" class="elev-mode-btn rounded-lg px-3 py-1.5 font-semibold text-zinc-400 hover:text-white transition">GPS Mentah (Tanpa Koreksi)</button>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[#111114] border border-zinc-800 p-3 sm:p-4">
+          <div class="relative h-56 sm:h-64">
+            <canvas id="chart-elev-compare"></canvas>
+          </div>
+        </div>
+
+        <div id="elev-mode-desc" class="rounded-xl bg-zinc-900/90 border border-zinc-800 p-3.5 text-xs text-zinc-300 leading-relaxed">
+          <strong>Mode Aktif — Strava Elevation Basemap (Seperti Foto Anda):</strong> Karena sinyal ketinggian vertikal GPS memiliki error 2–3× lebih buruk daripada posisi horizontal, Strava otomatis mencocokkan koordinat jalur Anda dengan <em>Strava Elevation Basemap</em> (basis data ketinggian komunitas dari perangkat ber-altimeter barometrik) dan DEM publik. Hasilnya, jalur Puteran Kiara Park terbaca akurat datar di sekitar <strong>691 m</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: REFERENSI ILMIAH & SUMBER RESMI ==================== -->
+    <section id="panel-refs" class="hidden space-y-5">
+      <div class="strava-card rounded-2xl p-4 sm:p-5">
+        <h2 class="text-lg sm:text-xl font-bold text-white">Referensi Jurnal Ilmiah, Standar Resmi &amp; Dokumentasi Strava</h2>
+        <p class="mt-1 text-xs sm:text-sm text-zinc-400">
+          Seluruh penjelasan mekanisme fitur dan parameter simulator pada halaman ini bersumber dari publikasi <em>peer-reviewed</em> (NIH/PubMed Central), standar resmi pemerintah (GPS.gov / NOAA), serta dokumentasi resmi Strava Help Center.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="https://www.gps.gov/gps-accuracy" target="_blank" rel="noopener noreferrer" class="strava-card hover:border-orange-500/50 rounded-2xl p-4 transition block">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-md bg-blue-500/15 px-2 py-0.5 text-[11px] font-semibold text-blue-400 border border-blue-500/30">Standar Resmi Pemerintah</span>
+            <i data-lucide="external-link" class="h-4 w-4 text-zinc-500"></i>
+          </div>
+          <h3 class="mt-2 text-sm font-bold text-white">GPS.gov — GPS Accuracy (U.S. Space Force / NOAA)</h3>
+          <p class="mt-1 text-xs text-zinc-400 leading-relaxed">
+            Menetapkan standar akurasi GPS smartphone tipikal dalam radius <strong>4,9 m (16 ft)</strong> di bawah langit terbuka, serta menjelaskan penurunan akurasi akibat bangunan, jembatan, dan pepohonan.
+          </p>
+        </a>
+
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6638960/" target="_blank" rel="noopener noreferrer" class="strava-card hover:border-orange-500/50 rounded-2xl p-4 transition block">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-400 border border-emerald-500/30">Jurnal PLOS ONE · NIH/PMC</span>
+            <i data-lucide="external-link" class="h-4 w-4 text-zinc-500"></i>
+          </div>
+          <h3 class="mt-2 text-sm font-bold text-white">Merry &amp; Bettinger (2019) — Smartphone GPS Accuracy in an Urban Environment</h3>
+          <p class="mt-1 text-xs text-zinc-400 leading-relaxed">
+            Membuktikan kesalahan posisi horizontal GPS smartphone di area urban/pepohonan mencapai <strong>7–13 m</strong> (RMSE 7,42 m ± 0,90 m; 6,74–11,45 m di bawah kanopi berdaun vs 1,90–2,36 m di ruang terbuka) akibat efek <em>multipath</em>.
+          </p>
+        </a>
+
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7039468/" target="_blank" rel="noopener noreferrer" class="strava-card hover:border-orange-500/50 rounded-2xl p-4 transition block">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-400 border border-emerald-500/30">Jurnal Ilmu Olahraga · NIH/PMC</span>
+            <i data-lucide="external-link" class="h-4 w-4 text-zinc-500"></i>
+          </div>
+          <h3 class="mt-2 text-sm font-bold text-white">Accuracy Assessment of a GPS Device for Maximum Sprint Speed (IJES)</h3>
+          <p class="mt-1 text-xs text-zinc-400 leading-relaxed">
+            Melaporkan error kecepatan sesaat GPS tipikal sebesar <strong>1,01 km/jam</strong> bahkan pada perangkat olahraga 10 Hz—menjelaskan fluktuasi kecepatan sesaat yang lebih besar pada GPS ponsel 1 Hz.
+          </p>
+        </a>
+
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8064559/" target="_blank" rel="noopener noreferrer" class="strava-card hover:border-orange-500/50 rounded-2xl p-4 transition block">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-400 border border-emerald-500/30">Jurnal Sport Science · NIH/PMC</span>
+            <i data-lucide="external-link" class="h-4 w-4 text-zinc-500"></i>
+          </div>
+          <h3 class="mt-2 text-sm font-bold text-white">Comparing Accuracy of LPM &amp; GPS for Acceleration and Running Speed</h3>
+          <p class="mt-1 text-xs text-zinc-400 leading-relaxed">
+            Menunjukkan perlunya filter <em>moving average</em> pada turunan pertama/kedua data posisi untuk meredam lonjakan noise kecepatan dan percepatan.
+          </p>
+        </a>
+
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12440572/" target="_blank" rel="noopener noreferrer" class="strava-card hover:border-orange-500/50 rounded-2xl p-4 transition block">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-md bg-pink-500/15 px-2 py-0.5 text-[11px] font-semibold text-pink-400 border border-pink-500/30">Systematic Review 2025 · NIH/PMC</span>
+            <i data-lucide="external-link" class="h-4 w-4 text-zinc-500"></i>
+          </div>
+          <h3 class="mt-2 text-sm font-bold text-white">The Influence of Running Cadence on Biomechanics &amp; Injury Prevention</h3>
+          <p class="mt-1 text-xs text-zinc-400 leading-relaxed">
+            Tinjauan sistematis 18 studi (2009–2025): peningkatan kadens 5–10% menurunkan gaya reaksi tanah vertikal, laju beban, serta stres pada tibia, lutut, dan pinggul.
+          </p>
+        </a>
+
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12222555/" target="_blank" rel="noopener noreferrer" class="strava-card hover:border-orange-500/50 rounded-2xl p-4 transition block">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-md bg-pink-500/15 px-2 py-0.5 text-[11px] font-semibold text-pink-400 border border-pink-500/30">Studi Biomekanika 2025 · NIH/PMC</span>
+            <i data-lucide="external-link" class="h-4 w-4 text-zinc-500"></i>
+          </div>
+          <h3 class="mt-2 text-sm font-bold text-white">The Effect of Running Speed on Cadence and Running Kinetics</h3>
+          <p class="mt-1 text-xs text-zinc-400 leading-relaxed">
+            Menunjukkan kadens meningkat seiring kecepatan (169,2 lpm pada 2,68 m/dtk ke 177,9 lpm pada 3,83 m/dtk) serta mencatat kadens lari &lt; 170 lpm berasosiasi dengan risiko cedera lebih tinggi.
+          </p>
+        </a>
+
+        <a href="https://support.strava.com/id/articles/15401804-perhitungan-waktu-bergerak-kecepatan-dan-pace" target="_blank" rel="noopener noreferrer" class="strava-card hover:border-orange-500/50 rounded-2xl p-4 transition block">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-md bg-orange-500/15 px-2 py-0.5 text-[11px] font-semibold text-orange-400 border border-orange-500/30">Dokumentasi Resmi Strava</span>
+            <i data-lucide="external-link" class="h-4 w-4 text-zinc-500"></i>
+          </div>
+          <h3 class="mt-2 text-sm font-bold text-white">Strava Help Center — Perhitungan Waktu Bergerak, Kecepatan &amp; Pace</h3>
+          <p class="mt-1 text-xs text-zinc-400 leading-relaxed">
+            Menjelaskan perbedaan <em>Moving Time</em> vs <em>Elapsed Time</em>, deteksi istirahat otomatis dari GPS, serta aturan bahwa Segmen dan Usaha Terbaik selalu memakai Waktu Total.
+          </p>
+        </a>
+
+        <a href="https://support.strava.com/id/articles/15401909-elevasi" target="_blank" rel="noopener noreferrer" class="strava-card hover:border-orange-500/50 rounded-2xl p-4 transition block">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-md bg-orange-500/15 px-2 py-0.5 text-[11px] font-semibold text-orange-400 border border-orange-500/30">Dokumentasi Resmi Strava</span>
+            <i data-lucide="external-link" class="h-4 w-4 text-zinc-500"></i>
+          </div>
+          <h3 class="mt-2 text-sm font-bold text-white">Strava Help Center — Elevasi, Basemap &amp; Altimeter Barometrik</h3>
+          <p class="mt-1 text-xs text-zinc-400 leading-relaxed">
+            Menjelaskan bagaimana Strava mengoreksi elevasi GPS yang kurang akurat dengan mencocokkan jalur ke <em>Strava Elevation Basemap</em> dan basis data elevasi publik.
+          </p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mx-auto max-w-6xl px-4 py-6 text-center text-[11px] text-zinc-500 border-t border-zinc-900 mt-8">
+    Simulator Edukasi Analisis Strava · Responsif untuk HP &amp; Desktop · Semua kalkulasi dijalankan lokal di browser Anda.
+  </footer>
+
+  <script>
+    // ==================== DATA AKTUAL DARI 4 FOTO STRAVA ====================
+    const SPLITS_DATA = [
+      { kmLabel: '1', startKm: 0.0, endKm: 1.0, paceStr: '8:25', paceSec: 505, elev: -1, note: 'Km 1 (8:25 /km, Elev -1 m): Fase pemanasan dengan beberapa kali jeda/melambat yang terlihat dari lembah tajam di grafik Pace & Kadens.' },
+      { kmLabel: '2', startKm: 1.0, endKm: 2.0, paceStr: '8:35', paceSec: 515, elev: 0, note: 'Km 2 (8:35 /km, Elev 0 m): Pace berfluktuasi antara 8:00–14:00 /km disertai beberapa titik turun kadens mendekati 100 lpm (pola lari-jalan).' },
+      { kmLabel: '3', startKm: 2.0, endKm: 3.0, paceStr: '6:43', paceSec: 403, elev: 0, note: 'Km 3 (6:43 /km, Elev 0 m): Mulai akselerasi kuat menjelang 2,5–3,0 km (masuk rentang 5:30–6:30 /km), walau sempat terjadi satu drop singkat di 2,95 km (< 100 lpm).' },
+      { kmLabel: '4', startKm: 3.0, endKm: 4.0, paceStr: '6:04', paceSec: 364, elev: 0, isFastest: true, note: 'Km 4 (6:04 /km — Split Tercepat): Batang biru paling panjang! Mencakup fase cepat segmen Puteran Kiara Park (4:41 /km), sebelum tiba-tiba berhenti/melambat di 3,95 km (> 18:44 /km).' },
+      { kmLabel: '5', startKm: 4.0, endKm: 5.0, paceStr: '9:25', paceSec: 565, elev: 0, note: 'Km 5 (9:25 /km, Elev 0 m): Split paling lambat karena mengandung jeda istirahat/jalan paling panjang di awal Km 5 (4,0–4,4 km) sebelum kembali berlari di 4,5–5,0 km.' },
+      { kmLabel: '0,2', startKm: 5.0, endKm: 5.2, paceStr: '6:57', paceSec: 417, elev: 0, note: 'Sisa 0,2 km (6:57 /km, Elev 0 m): Penutup lari yang cukup kuat kembali ke bawah 7:00 /km.' }
+    ];
+
+    const RESULT_EXPLANATIONS = {
+      segment: {
+        title: 'Mekanisme Segmen (Puteran Kiara Park · PR #2)',
+        body: 'Segmen adalah potongan rute GPS buatan komunitas. Strava mencocokkan jejak GPS Anda dengan titik awal–akhir segmen dan <strong>selalu memakai Waktu Total (Elapsed Time)</strong>—bukan Waktu Bergerak—agar adil seperti lomba. Medali angka "2" menandakan catatan tercepat ke-2 pribadi Anda (PR #2) dengan pace <strong>4:41 /km</strong>.'
+      },
+      '5k': {
+        title: 'Mekanisme Usaha Terbaik 5K (40:36 · 8:07 /km)',
+        body: 'Strava otomatis memindai potongan 5.000 meter tercepat di dalam seluruh aktivitas 5,2 km Anda menggunakan <strong>Waktu Total (Elapsed Time)</strong>. Karena itu pace 5K (8:07 /km) lebih dekat ke <em>Pace Total Rata2</em> (8:09 /km) daripada <em>Pace Rata2 Bergerak</em> (7:48 /km).'
+      },
+      '2mile': {
+        title: 'Mekanisme Usaha Terbaik 2 Mil / 3,22 km (22:50 · 7:06 /km)',
+        body: 'Algoritma <em>sliding window</em> Strava menemukan blok 3,22 km tercepat secara kontinyu di dalam sesi Anda (sekitar Km 1,8 hingga Km 4,0 yang banyak berisi pace 6:00–6:43 /km), sehingga rata-ratanya jauh lebih cepat (<strong>7:06 /km</strong>).'
+      },
+      runna: {
+        title: 'Integrasi Program Latihan Runna',
+        body: 'Kartu hijau bertuliskan <strong>Runna</strong> adalah rekomendasi program latihan lari terstruktur yang terintegrasi dengan ekosistem Strava untuk membantu menjaga konsistensi pace, ritme kadens, dan progres jarak.'
+      }
+    };
+
+    // Bangun 105 titik data (0.00 km s/d 5.20 km, step 0.05 km) yang mencerminkan bentuk visual 4 foto
+    const DIST_POINTS = [];
+    const PACE_MIN_PER_KM = []; // menit per km (4.7 s/d 19.0; >=18.73 = >18:44)
+    const CADENCE_SPM = [];     // 95 s/d 174 (<100 = <100 lpm)
+    const ELEV_M = [];          // 690.5 s/d 691.5 m
+
+    function buildPhotoAlignedSeries() {
+      for (let i = 0; i <= 104; i++) {
+        const km = +(i * 0.05).toFixed(2);
+        DIST_POINTS.push(km);
+
+        // Profil elevasi datar Kiara Park (~690.6 - 691.4 m) dengan variasi mikro 0.8 m
+        const elev = 691.0 + 0.35 * Math.sin(km * 7.2) + 0.18 * Math.cos(km * 14.5) - (km < 1.0 ? (1 - km) * 0.2 : 0);
+        ELEV_M.push(+elev.toFixed(2));
+
+        // Pace & Cadence mendekati pola aktual pada screenshot 2, 3, 4
+        let pace = 8.2;
+        let cad = 148;
+
+        if (km < 1.0) {
+          pace = 7.4 + 2.8 * Math.abs(Math.sin(km * 9.5));
+          cad = 156 - 24 * Math.abs(Math.sin(km * 9.5));
+          if (Math.abs(km - 0.55) < 0.06) { pace = 16.5; cad = 98; }
+          if (Math.abs(km - 0.85) < 0.04) { pace = 14.8; cad = 104; }
+        } else if (km < 2.0) {
+          pace = 8.0 + 3.5 * Math.abs(Math.sin(km * 10.2));
+          cad = 152 - 30 * Math.abs(Math.sin(km * 10.2));
+          if (Math.abs(km - 1.35) < 0.06) { pace = 17.2; cad = 96; }
+          if (Math.abs(km - 1.75) < 0.05) { pace = 15.6; cad = 99; }
+        } else if (km < 3.0) {
+          pace = 6.9 - (km - 2.0) * 1.4 + 1.2 * Math.sin(km * 11);
+          cad = 150 + (km - 2.0) * 12;
+          if (Math.abs(km - 2.55) < 0.06) { pace = 18.2; cad = 97; }
+          if (Math.abs(km - 2.95) < 0.05) { pace = 16.4; cad = 95; } // Titik < 100 lpm di 2,95 km
+        } else if (km < 3.85) {
+          // Fase cepat Km 4 (termasuk segmen Puteran Kiara Park)
+          pace = 5.1 + 0.7 * Math.sin(km * 13);
+          cad = 166 + 8 * Math.abs(Math.sin(km * 7));
+          if (Math.abs(km - 3.25) < 0.05) { pace = 16.8; cad = 98; }
+          if (Math.abs(km - 3.55) < 0.04) { pace = 15.9; cad = 102; }
+        } else if (km < 4.50) {
+          // Zona berhenti / drop tajam sekitar 3.95 - 4.45 km
+          pace = 18.9;
+          cad = 96;
+          if (Math.abs(km - 4.10) < 0.06) { pace = 13.8; cad = 112; }
+          if (Math.abs(km - 4.30) < 0.05) { pace = 14.5; cad = 108; }
+        } else {
+          // Bangkit lagi 4.50 - 5.20 km
+          pace = 6.7 + 1.1 * Math.abs(Math.sin(km * 12));
+          cad = 144 + 14 * Math.sin(km * 10);
+          if (Math.abs(km - 4.80) < 0.05) { pace = 16.2; cad = 98; }
+        }
+
+        // Pastikan titik persis sesuai foto
+        if (Math.abs(km - 3.95) < 0.01) { pace = 19.0; cad = 95; }
+        if (Math.abs(km - 2.95) < 0.01) { pace = 16.8; cad = 95; }
+        if (Math.abs(km - 3.40) < 0.01) { pace = 4.68; cad = 174; } // 4:41 /km & 174 lpm maks
+
+        PACE_MIN_PER_KM.push(+Math.min(19.0, Math.max(4.6, pace)).toFixed(2));
+        CADENCE_SPM.push(Math.round(Math.min(174, Math.max(95, cad))));
+      }
+    }
+    buildPhotoAlignedSeries();
+
+    // Helper format menit desimal -> MM:SS
+    function formatPace(minFloat, capStrava = true) {
+      if (!isFinite(minFloat) || minFloat <= 0) return '--:--';
+      if (capStrava && minFloat >= 18.73) return '> 18:44';
+      const totalSec = Math.round(minFloat * 60);
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return `${m}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function formatKmID(val) {
+      return val.toFixed(2).replace('.', ',');
+    }
+
+    // ==================== STATE ====================
+    let activeScrubberIdx = 79; // 3.95 km
+    let activeSplitIndex = 3;   // Km 4
+    let showElevSilhouette = true;
+    let paceChart, cadenceChart, elevChart, gpsSimChart, hypChart, elevCompareChart;
+
+    // Plugin garis vertikal scrubber putih + sorotan split
+    const scrubberPlugin = {
+      id: 'scrubberLine',
+      afterDatasetsDraw(chart) {
+        const { ctx, chartArea, scales } = chart;
+        if (!chartArea || !scales.x) return;
+
+        // Highlight active split range
+        if (activeSplitIndex !== null && SPLITS_DATA[activeSplitIndex]) {
+          const sp = SPLITS_DATA[activeSplitIndex];
+          const xStart = scales.x.getPixelForValue(Math.round(sp.startKm / 0.05));
+          const xEnd = scales.x.getPixelForValue(Math.round(sp.endKm / 0.05));
+          ctx.save();
+          ctx.fillStyle = 'rgba(252, 76, 2, 0.08)';
+          ctx.fillRect(xStart, chartArea.top, xEnd - xStart, chartArea.bottom - chartArea.top);
+          ctx.restore();
+        }
+
+        // Draw vertical white scrubber line
+        const x = scales.x.getPixelForValue(activeScrubberIdx);
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(x, chartArea.top);
+        ctx.lineTo(x, chartArea.bottom);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        // Dot at bottom
+        ctx.beginPath();
+        ctx.arc(x, chartArea.bottom, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.restore();
+      }
+    };
+
+    // ==================== RENDER SPLITS TABLE ====================
+    function renderSplits() {
+      const container = document.getElementById('splits-container');
+      container.innerHTML = '';
+      // Hitung kecepatan (m/s) untuk panjang bar terbalik terhadap pace
+      const maxSpeed = Math.max(...SPLITS_DATA.map(s => 1000 / s.paceSec));
+
+      SPLITS_DATA.forEach((s, idx) => {
+        const speed = 1000 / s.paceSec;
+        const pct = Math.max(18, Math.round((speed / maxSpeed) * 100));
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = `split-row w-full grid grid-cols-12 items-center px-2 py-2 rounded-lg border border-transparent text-left text-xs ${idx === activeSplitIndex ? 'active-split' : 'hover:bg-zinc-800/50'}`;
+        row.innerHTML = `
+          <div class="col-span-2 font-semibold text-zinc-200">${s.kmLabel}</div>
+          <div class="col-span-2 font-bold ${s.isFastest ? 'text-emerald-400' : 'text-white'}">${s.paceStr}</div>
+          <div class="col-span-6 pr-3">
+            <div class="h-4 w-full rounded bg-zinc-900 overflow-hidden">
+              <div class="h-full rounded ${s.isFastest ? 'bg-blue-400' : 'bg-blue-500/85'}" style="width: ${pct}%"></div>
+            </div>
+          </div>
+          <div class="col-span-2 text-right font-mono text-zinc-400">${s.elev}</div>
+        `;
+        row.addEventListener('click', () => {
+          activeSplitIndex = idx;
+          renderSplits();
+          document.getElementById('split-detail-box').innerHTML = `
+            <div class="font-semibold text-blue-400 mb-1">Analisis Split Km ${s.kmLabel} (${s.paceStr} /km)</div>
+            ${s.note}
+          `;
+          // Pindahkan scrubber ke tengah split
+          const midKm = (s.startKm + s.endKm) / 2;
+          setScrubberByKm(midKm);
+        });
+        container.appendChild(row);
+      });
+    }
+
+    // ==================== INIT TAB 1 CHARTS ====================
+    function getNormalizedElevFor(minY, maxY, invert = false) {
+      const eMin = Math.min(...ELEV_M);
+      const eMax = Math.max(...ELEV_M);
+      const span = eMax - eMin || 1;
+      return ELEV_M.map(e => {
+        const ratio = (e - eMin) / span; // 0..1
+        // Jika sumbu Y terbalik (Pace: min di atas, max di bawah), tinggi siluet dari bawah ke atas
+        if (invert) {
+          return maxY - ratio * (maxY - minY) * 0.92;
+        }
+        return minY + ratio * (maxY - minY) * 0.92;
+      });
+    }
+
+    function initOverviewCharts() {
+      const labels = DIST_POINTS.map(k => (k % 1 === 0 && k > 0 ? `${k} km` : ''));
+      const avgPaceLine = DIST_POINTS.map(() => 7.8); // 7:48 /km
+      const avgCadLine = DIST_POINTS.map(() => 144);
+
+      const commonXAxis = {
+        grid: { color: 'rgba(255,255,255,0.06)' },
+        ticks: {
+          color: '#a1a1aa',
+          maxRotation: 0,
+          autoSkip: false,
+          callback: function(val, idx) {
+            const km = DIST_POINTS[idx];
+            return (km === 1 || km === 2 || km === 3 || km === 4 || km === 5) ? `${km} km` : '';
+          }
+        }
+      };
+
+      // 1. Pace Chart
+      paceChart = new Chart(document.getElementById('chart-pace'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Pace (/km)',
+              data: PACE_MIN_PER_KM,
+              borderColor: '#60a5fa',
+              backgroundColor: 'rgba(59, 130, 246, 0.58)',
+              borderWidth: 1.5,
+              pointRadius: 0,
+              fill: 'end',
+              tension: 0.15,
+              order: 2
+            },
+            {
+              label: 'Pace Rata2 (7:48)',
+              data: avgPaceLine,
+              borderColor: 'rgba(255,255,255,0.75)',
+              borderDash: [5, 5],
+              borderWidth: 1.2,
+              pointRadius: 0,
+              fill: false,
+              order: 1
+            },
+            {
+              label: 'Siluet Elevasi (Auto-Scale)',
+              data: getNormalizedElevFor(4.5, 19.0, true),
+              borderColor: 'transparent',
+              backgroundColor: 'rgba(113, 113, 122, 0.25)',
+              pointRadius: 0,
+              fill: 'end',
+              tension: 0.35,
+              hidden: !showElevSilhouette,
+              order: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: { enabled: false }
+          },
+          scales: {
+            x: commonXAxis,
+            y: {
+              reverse: true,
+              min: 4.5,
+              max: 19.0,
+              grid: { color: 'rgba(255,255,255,0.06)' },
+              ticks: {
+                color: '#a1a1aa',
+                stepSize: 2,
+                callback: v => (v >= 6 && v <= 18 ? `${v}:00` : '')
+              }
+            }
+          },
+          onClick: (e, elements, chart) => {
+            const idx = chart.scales.x.getValueForPixel(e.x);
+            if (idx >= 0 && idx <= 104) updateScrubber(Math.round(idx));
+          }
+        },
+        plugins: [scrubberPlugin]
+      });
+
+      // 2. Cadence Chart
+      cadenceChart = new Chart(document.getElementById('chart-cadence'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Kadens (lpm)',
+              data: CADENCE_SPM,
+              borderColor: '#f472b6',
+              backgroundColor: 'rgba(236, 72, 153, 0.55)',
+              borderWidth: 1.5,
+              pointRadius: 0,
+              fill: 'start',
+              tension: 0.12,
+              order: 2
+            },
+            {
+              label: 'Kadens Rata2 (144)',
+              data: avgCadLine,
+              borderColor: 'rgba(255,255,255,0.75)',
+              borderDash: [5, 5],
+              borderWidth: 1.2,
+              pointRadius: 0,
+              fill: false,
+              order: 1
+            },
+            {
+              label: 'Siluet Elevasi (Auto-Scale)',
+              data: getNormalizedElevFor(95, 178, false),
+              borderColor: 'transparent',
+              backgroundColor: 'rgba(113, 113, 122, 0.25)',
+              pointRadius: 0,
+              fill: 'start',
+              tension: 0.35,
+              hidden: !showElevSilhouette,
+              order: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          plugins: { legend: { display: false }, tooltip: { enabled: false } },
+          scales: {
+            x: commonXAxis,
+            y: {
+              min: 95,
+              max: 178,
+              grid: { color: 'rgba(255,255,255,0.06)' },
+              ticks: {
+                color: '#a1a1aa',
+                stepSize: 10,
+                callback: v => (v >= 110 && v <= 170 ? `${v}` : '')
+              }
+            }
+          },
+          onClick: (e, elements, chart) => {
+            const idx = chart.scales.x.getValueForPixel(e.x);
+            if (idx >= 0 && idx <= 104) updateScrubber(Math.round(idx));
+          }
+        },
+        plugins: [scrubberPlugin]
+      });
+
+      // 3. Elevation Chart (Absolute scale like screenshot 4: 690-705 m)
+      elevChart = new Chart(document.getElementById('chart-elevation'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Elevasi (m)',
+              data: ELEV_M,
+              borderColor: '#a1a1aa',
+              backgroundColor: 'rgba(161, 161, 170, 0.45)',
+              borderWidth: 1.5,
+              pointRadius: 0,
+              fill: 'start',
+              tension: 0.35
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          plugins: { legend: { display: false }, tooltip: { enabled: false } },
+          scales: {
+            x: commonXAxis,
+            y: {
+              min: 690,
+              max: 705,
+              grid: { color: 'rgba(255,255,255,0.06)' },
+              ticks: { color: '#a1a1aa', stepSize: 2 }
+            }
+          },
+          onClick: (e, elements, chart) => {
+            const idx = chart.scales.x.getValueForPixel(e.x);
+            if (idx >= 0 && idx <= 104) updateScrubber(Math.round(idx));
+          }
+        },
+        plugins: [scrubberPlugin]
+      });
+    }
+
+    function updateScrubber(idx) {
+      activeScrubberIdx = Math.max(0, Math.min(104, idx));
+      document.getElementById('distance-scrubber').value = activeScrubberIdx;
+
+      const km = DIST_POINTS[activeScrubberIdx];
+      const pace = PACE_MIN_PER_KM[activeScrubberIdx];
+      const cad = CADENCE_SPM[activeScrubberIdx];
+      const elev = ELEV_M[activeScrubberIdx];
+
+      document.getElementById('scrubber-km-label').textContent = `${formatKmID(km)} km`;
+      document.getElementById('readout-pace').textContent = `${formatPace(pace, true)} /km`;
+      document.getElementById('readout-cadence').textContent = cad < 100 ? '< 100 lpm' : `${cad} lpm`;
+      document.getElementById('readout-elev').textContent = `${elev.toFixed(1).replace('.', ',')} m`;
+
+      // Diagnosis kontekstual
+      const diag = document.getElementById('scrubber-diagnosis');
+      if (pace >= 18.73) {
+        diag.innerHTML = `<strong>Diagnosis Titik ${formatKmID(km)} km:</strong> Pace menyentuh batas bawah <code>&gt; 18:44 /km</code> (ambang gerak Strava) dengan kadens <code>${cad < 100 ? '&lt; 100' : cad} lpm</code>. Menandakan jeda berhenti/jalan sangat pelan yang memicu perbedaan Waktu Bergerak (40:46) vs Waktu Total (42:34).`;
+      } else if (cad < 100) {
+        diag.innerHTML = `<strong>Diagnosis Titik ${formatKmID(km)} km:</strong> Kadens jatuh ke <code>&lt; 100 lpm</code> sementara pace melambat ke <strong>${formatPace(pace)} /km</strong>. Biasanya disebabkan transisi singkat ke jalan kaki atau ayunan tangan/sensor akselerometer terhenti sesaat (misal mengecek ponsel).`;
+      } else if (pace <= 5.5) {
+        diag.innerHTML = `<strong>Diagnosis Titik ${formatKmID(km)} km:</strong> Fase lari cepat (<strong>${formatPace(pace)} /km</strong>) dengan kadens tinggi (<strong>${cad} lpm</strong>), selaras dengan performa segmen <em>Puteran Kiara Park</em> dan <em>Split Tercepat</em> di Km 4.`;
+      } else {
+        diag.innerHTML = `<strong>Diagnosis Titik ${formatKmID(km)} km:</strong> Lari ritme sedang (<strong>${formatPace(pace)} /km</strong>, kadens <strong>${cad} lpm</strong>) di permukaan datar (~${elev.toFixed(1).replace('.', ',')} m).`;
+      }
+
+      if (paceChart) paceChart.update('none');
+      if (cadenceChart) cadenceChart.update('none');
+      if (elevChart) elevChart.update('none');
+    }
+
+    function setScrubberByKm(km) {
+      updateScrubber(Math.round(km / 0.05));
+    }
+
+    // ==================== TAB 2: SIMULATOR GPS & HIPERBOLIK ====================
+    let gpsNoiseSeed = [];
+    function regenerateNoiseSeed() {
+      gpsNoiseSeed = [];
+      for (let i = 0; i < 65; i++) {
+        // Box-Muller normal approx
+        const u1 = Math.max(0.0001, Math.random());
+        const u2 = Math.random();
+        const z = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+        gpsNoiseSeed.push(z);
+      }
+    }
+    regenerateNoiseSeed();
+
+    function runGpsSimulation() {
+      const scenario = document.getElementById('sim-scenario').value;
+      const noiseMeters = parseFloat(document.getElementById('sim-noise').value);
+      const smoothWin = parseInt(document.getElementById('sim-smooth').value, 10);
+
+      document.getElementById('sim-noise-val').textContent = `±${noiseMeters.toFixed(1).replace('.', ',')} m`;
+      document.getElementById('sim-smooth-val').textContent = `${smoothWin} detik`;
+
+      const envEl = document.getElementById('sim-stat-env');
+      if (noiseMeters <= 1.5) {
+        envEl.textContent = 'Ideal / Lab';
+        envEl.className = 'mt-1 text-sm font-bold text-emerald-400';
+      } else if (noiseMeters <= 5.5) {
+        envEl.textContent = 'Langit Terbuka (GPS.gov)';
+        envEl.className = 'mt-1 text-sm font-bold text-blue-400';
+      } else {
+        envEl.textContent = 'Urban / Kanopi Pohon';
+        envEl.className = 'mt-1 text-sm font-bold text-amber-400';
+      }
+
+      const N = 60; // 60 detik simulasi 1 Hz
+      const trueV = [];
+      const truePos = [0];
+      const measuredPos = [0];
+
+      for (let t = 0; t < N; t++) {
+        let v = 2.56; // ~6:30 /km
+        if (scenario === 'runwalk') {
+          if (t >= 15 && t <= 25) v = 1.25;      // jalan
+          else if (t >= 40 && t <= 47) v = 0.95; // jalan pelan
+          else v = 2.85;                         // lari ~5:50 /km
+        } else if (scenario === 'stop') {
+          if (t >= 24 && t <= 35) v = 0.25;      // berhenti mendadak
+          else v = 2.95;
+        }
+        trueV.push(v);
+        if (t > 0) {
+          truePos.push(truePos[t - 1] + v); // dt = 1 s
+          // Noise posisi horizontal (skala realistis per detik dengan korelasi parsial)
+          const jitter = gpsNoiseSeed[t] * (noiseMeters * 0.35);
+          measuredPos.push(truePos[t] + jitter);
+        }
+      }
+
+      const rawPace = [];
+      const truePace = [];
+      const rawV = [];
+
+      for (let t = 0; t < N; t++) {
+        const tp = 1000 / (60 * trueV[t]);
+        truePace.push(+Math.min(19.0, tp).toFixed(2));
+
+        const dv = t === 0 ? trueV[0] : (measuredPos[t] - measuredPos[t - 1]);
+        const clampedV = Math.max(0.2, dv);
+        rawV.push(clampedV);
+        rawPace.push(+Math.min(19.0, 1000 / (60 * clampedV)).toFixed(2));
+      }
+
+      // Moving average pada kecepatan (seperti post-processing GPS)
+      const smoothPace = [];
+      let sumRawErr = 0;
+      let sumSmoothErr = 0;
+      let dropCount = 0;
+
+      for (let t = 0; t < N; t++) {
+        const half = Math.floor(smoothWin / 2);
+        let acc = 0, cnt = 0;
+        for (let k = Math.max(0, t - half); k <= Math.min(N - 1, t + half); k++) {
+          acc += rawV[k];
+          cnt++;
+        }
+        const avgV = Math.max(0.25, acc / cnt);
+        const sp = Math.min(19.0, 1000 / (60 * avgV));
+        smoothPace.push(+sp.toFixed(2));
+
+        sumRawErr += Math.abs(rawPace[t] - truePace[t]);
+        sumSmoothErr += Math.abs(sp - truePace[t]);
+        if (sp >= 18.73) dropCount++;
+      }
+
+      document.getElementById('sim-stat-raw-err').textContent = `±${formatPace(sumRawErr / N, false)} /km`;
+      document.getElementById('sim-stat-smooth-err').textContent = `±${formatPace(sumSmoothErr / N, false)} /km`;
+      document.getElementById('sim-stat-drops').textContent = `${dropCount} titik`;
+
+      const labels = Array.from({ length: N }, (_, i) => `${i} dtk`);
+      if (!gpsSimChart) {
+        gpsSimChart = new Chart(document.getElementById('chart-gps-sim'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Pace GPS Mentah (1 Hz)',
+                data: rawPace,
+                borderColor: 'rgba(248, 113, 113, 0.55)',
+                borderWidth: 1.3,
+                pointRadius: 0,
+                tension: 0.1
+              },
+              {
+                label: 'Pace Terfilter (Smoothing)',
+                data: smoothPace,
+                borderColor: '#3b82f6',
+                backgroundColor: 'rgba(59, 130, 246, 0.18)',
+                borderWidth: 2.5,
+                pointRadius: 0,
+                fill: 'end',
+                tension: 0.2
+              },
+              {
+                label: 'Pace Sebenarnya (Ground Truth)',
+                data: truePace,
+                borderColor: '#10b981',
+                borderDash: [6, 4],
+                borderWidth: 2,
+                pointRadius: 0,
+                tension: 0.1
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: { duration: 180 },
+            plugins: {
+              legend: { labels: { color: '#d4d4d8', boxWidth: 14, font: { size: 11 } } },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `${ctx.dataset.label}: ${formatPace(ctx.parsed.y)} /km`
+                }
+              }
+            },
+            scales: {
+              x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#a1a1aa', maxTicksLimit: 7 } },
+              y: {
+                reverse: true,
+                min: 4,
+                max: 19,
+                grid: { color: 'rgba(255,255,255,0.06)' },
+                ticks: { color: '#a1a1aa', callback: v => `${v}:00` }
+              }
+            }
+          }
+        });
+      } else {
+        gpsSimChart.data.datasets[0].data = rawPace;
+        gpsSimChart.data.datasets[1].data = smoothPace;
+        gpsSimChart.data.datasets[2].data = truePace;
+        gpsSimChart.update();
+      }
+    }
+
+    // Simulator Hiperbolik Pace = 1000 / (60 * v)
+    function updateHyperbolic() {
+      const v = parseFloat(document.getElementById('hyp-v-slider').value);
+      const kmh = v * 3.6;
+      const pace = 1000 / (60 * v);
+      const vDrop = Math.max(0.4, v - 0.4);
+      const paceDrop = 1000 / (60 * vDrop);
+      const deltaPace = paceDrop - pace;
+
+      document.getElementById('hyp-v-label').textContent = `${v.toFixed(2).replace('.', ',')} m/dtk (${kmh.toFixed(1).replace('.', ',')} km/jam)`;
+      document.getElementById('hyp-pace-val').textContent = `${formatPace(pace, false)} /km`;
+      document.getElementById('hyp-drop-val').textContent = `+${formatPace(deltaPace, false)} /km`;
+
+      const exp = document.getElementById('hyp-explanation');
+      if (v <= 1.6) {
+        exp.innerHTML = `Pada kecepatan lambat (<strong>${v.toFixed(2).replace('.', ',')} m/dtk</strong>), penurunan 0,4 m/dtk langsung memperburuk Pace sebesar <strong>+${formatPace(deltaPace, false)} /km</strong>! Kemiringan kurva sangat curam—inilah sebabnya grafik Strava jatuh vertikal saat Anda berjalan/berhenti.`;
+      } else if (v <= 2.8) {
+        exp.innerHTML = `Pada kecepatan jogging (<strong>${v.toFixed(2).replace('.', ',')} m/dtk</strong>), penurunan 0,4 m/dtk mengubah Pace sebesar <strong>+${formatPace(deltaPace, false)} /km</strong>. Grafik masih cukup sensitif terhadap fluktuasi GPS.`;
+      } else {
+        exp.innerHTML = `Pada kecepatan lari cepat (<strong>${v.toFixed(2).replace('.', ',')} m/dtk</strong>), penurunan 0,4 m/dtk hanya menggeser Pace sebesar <strong>+${formatPace(deltaPace, false)} /km</strong> karena kurva 1/v sudah jauh lebih landai.`;
+      }
+
+      const curvePoints = [];
+      for (let spd = 0.7; spd <= 4.6; spd += 0.1) {
+        curvePoints.push({ x: +spd.toFixed(2), y: +(1000 / (60 * spd)).toFixed(2) });
+      }
+      const activePoint = [{ x: v, y: +pace.toFixed(2) }];
+
+      if (!hypChart) {
+        hypChart = new Chart(document.getElementById('chart-hyperbolic'), {
+          type: 'scatter',
+          data: {
+            datasets: [
+              {
+                label: 'Kurva Pace = 1000 / (60 × v)',
+                data: curvePoints,
+                showLine: true,
+                borderColor: '#60a5fa',
+                backgroundColor: 'rgba(59, 130, 246, 0.12)',
+                borderWidth: 2,
+                pointRadius: 0,
+                fill: true
+              },
+              {
+                label: 'Posisi Kecepatan Anda',
+                data: activePoint,
+                backgroundColor: '#fc4c02',
+                borderColor: '#ffffff',
+                borderWidth: 2,
+                pointRadius: 7
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            plugins: {
+              legend: { labels: { color: '#d4d4d8', font: { size: 11 } } },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `v = ${ctx.parsed.x.toFixed(2)} m/dtk → Pace ${formatPace(ctx.parsed.y, false)} /km`
+                }
+              }
+            },
+            scales: {
+              x: {
+                title: { display: true, text: 'Kecepatan (m/dtk)', color: '#a1a1aa', font: { size: 11 } },
+                min: 0.7, max: 4.6,
+                grid: { color: 'rgba(255,255,255,0.05)' },
+                ticks: { color: '#a1a1aa' }
+              },
+              y: {
+                title: { display: true, text: 'Pace (menit / km)', color: '#a1a1aa', font: { size: 11 } },
+                min: 3, max: 24,
+                grid: { color: 'rgba(255,255,255,0.06)' },
+                ticks: { color: '#a1a1aa', callback: val => `${val}:00` }
+              }
+            }
+          }
+        });
+      } else {
+        hypChart.data.datasets[1].data = activePoint;
+        hypChart.update('none');
+      }
+    }
+
+    // ==================== TAB 3: KADENS METRONOM & ELEVASI COMPARE ====================
+    let metroTimer = null;
+    let audioCtx = null;
+    let isLeftFoot = true;
+
+    function playClickSound(high) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = high ? 880 : 620;
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.065);
+      } catch (err) {
+        // Fallback senyap jika audio diblokir
+      }
+    }
+
+    function triggerFootPulse() {
+      const left = document.getElementById('foot-left');
+      const right = document.getElementById('foot-right');
+      const target = isLeftFoot ? left : right;
+      const other = isLeftFoot ? right : left;
+
+      target.classList.add('border-pink-500', 'bg-pink-500/20', 'text-pink-300', 'step-active');
+      target.classList.remove('border-zinc-700', 'bg-zinc-900', 'text-zinc-400');
+
+      other.classList.remove('border-pink-500', 'bg-pink-500/20', 'text-pink-300', 'step-active');
+      other.classList.add('border-zinc-700', 'bg-zinc-900', 'text-zinc-400');
+
+      playClickSound(isLeftFoot);
+      isLeftFoot = !isLeftFoot;
+    }
+
+    function stopMetronome() {
+      if (metroTimer) {
+        clearInterval(metroTimer);
+        metroTimer = null;
+      }
+      document.getElementById('metronome-btn-text').textContent = 'Putar Metronom Suara';
+      ['foot-left', 'foot-right'].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.remove('border-pink-500', 'bg-pink-500/20', 'text-pink-300', 'step-active');
+        el.classList.add('border-zinc-700', 'bg-zinc-900', 'text-zinc-400');
+      });
+    }
+
+    function startMetronome(spm) {
+      stopMetronome();
+      const intervalMs = Math.max(250, Math.round(60000 / spm));
+      document.getElementById('metronome-btn-text').textContent = `Hentikan Metronom (${spm} lpm)`;
+      triggerFootPulse();
+      metroTimer = setInterval(triggerFootPulse, intervalMs);
+    }
+
+    function updateCadenceUI(spm) {
+      document.getElementById('cadence-slider').value = spm;
+      document.getElementById('cadence-slider-val').textContent = `${spm} lpm`;
+
+      // Panjang langkah pada kecepatan rata2 foto (7:48 /km = 1000 / 468 = 2.137 m/s)
+      const speedAvg = 1000 / 468;
+      const stride = (speedAvg * 60) / spm;
+      document.getElementById('cad-stride-val').textContent = `${stride.toFixed(2).replace('.', ',')} m`;
+
+      const zoneEl = document.getElementById('cad-zone-label');
+      const impEl = document.getElementById('cad-impact-val');
+      const noteEl = document.getElementById('cad-science-note');
+
+      if (spm < 100) {
+        zoneEl.textContent = 'Berhenti / Drop Sensor';
+        zoneEl.className = 'text-xs font-bold text-red-400 mt-0.5';
+        impEl.textContent = 'Minimal (Diam)';
+        impEl.className = 'text-xs font-bold text-zinc-400 mt-0.5';
+        noteEl.innerHTML = '<strong>Zona &lt; 100 lpm (Seperti titik 2,95 km di foto):</strong> Strava memotong tampilan grafik di batas bawah 100 lpm. Ini menandakan Anda berhenti, berjalan sangat pelan, atau ayunan tangan/akselerometer ponsel terhenti.';
+      } else if (spm <= 130) {
+        zoneEl.textContent = 'Jalan Kaki / Pemulihan';
+        zoneEl.className = 'text-xs font-bold text-blue-400 mt-0.5';
+        impEl.textContent = 'Rendah';
+        impEl.className = 'text-xs font-bold text-blue-300 mt-0.5';
+        noteEl.innerHTML = '<strong>Zona 100–130 lpm:</strong> Ritme khas berjalan kaki biasa hingga jalan cepat. Pencampuran fase ini dengan fase lari menurunkan nilai <em>Kadens Rata2</em> keseluruhan di Strava.';
+      } else if (spm < 165) {
+        zoneEl.textContent = 'Transisi / Lari Santai';
+        zoneEl.className = 'text-xs font-bold text-amber-400 mt-0.5';
+        impEl.textContent = 'Sedang–Tinggi';
+        impEl.className = 'text-xs font-bold text-amber-300 mt-0.5';
+        noteEl.innerHTML = '<strong>Zona 131–164 lpm (Rata-rata foto Anda: 144 lpm):</strong> Menurut tinjauan sistematis <em>PMC12440572</em> &amp; <em>PMC12222555</em>, kadens lari di bawah 170 lpm cenderung menghasilkan langkah terlalu panjang (<em>overstriding</em>) dan gaya impak lutut/tibia lebih tinggi. Menaikkan kadens 5–10% terbukti mengurangi stres sendi.';
+      } else {
+        zoneEl.textContent = 'Zona Lari Efisien';
+        zoneEl.className = 'text-xs font-bold text-emerald-400 mt-0.5';
+        impEl.textContent = 'Lebih Rendah / Optimal';
+        impEl.className = 'text-xs font-bold text-emerald-300 mt-0.5';
+        noteEl.innerHTML = '<strong>Zona 165–190 lpm (Maks foto Anda: 174 lpm):</strong> Selaras dengan temuan <em>PMC12222555</em> (169,2–177,9 lpm pada pelari berpengalaman). Langkah lebih pendek dan cepat membantu meredam benturan vertikal dan meningkatkan efisiensi lari.';
+      }
+
+      if (metroTimer) {
+        startMetronome(spm);
+      }
+    }
+
+    function initElevationCompareChart(mode = 'basemap') {
+      const gpsRawElev = ELEV_M.map((e, i) => +(e + 4.8 * Math.sin(i * 0.45) + 3.2 * Math.cos(i * 1.15) + 2.1 * Math.sin(i * 2.3)).toFixed(1));
+      const dataToUse = mode === 'basemap' ? ELEV_M : gpsRawElev;
+      const labels = DIST_POINTS.map(k => (k % 1 === 0 && k > 0 ? `${k} km` : ''));
+
+      if (!elevCompareChart) {
+        elevCompareChart = new Chart(document.getElementById('chart-elev-compare'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Elevasi Terukur (m dpl)',
+                data: dataToUse,
+                borderColor: mode === 'basemap' ? '#a1a1aa' : '#f59e0b',
+                backgroundColor: mode === 'basemap' ? 'rgba(161, 161, 170, 0.35)' : 'rgba(245, 158, 11, 0.25)',
+                borderWidth: 2,
+                pointRadius: 0,
+                fill: 'start',
+                tension: 0.3
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: { duration: 220 },
+            plugins: { legend: { display: false } },
+            scales: {
+              x: {
+                grid: { color: 'rgba(255,255,255,0.05)' },
+                ticks: {
+                  color: '#a1a1aa',
+                  autoSkip: false,
+                  callback: (v, i) => ([1, 2, 3, 4, 5].includes(DIST_POINTS[i]) ? `${DIST_POINTS[i]} km` : '')
+                }
+              },
+              y: {
+                min: 680,
+                max: 706,
+                grid: { color: 'rgba(255,255,255,0.06)' },
+                ticks: { color: '#a1a1aa', callback: v => `${v} m` }
+              }
+            }
+          }
+        });
+      } else {
+        elevCompareChart.data.datasets[0].data = dataToUse;
+        elevCompareChart.data.datasets[0].borderColor = mode === 'basemap' ? '#a1a1aa' : '#f59e0b';
+        elevCompareChart.data.datasets[0].backgroundColor = mode === 'basemap' ? 'rgba(161, 161, 170, 0.35)' : 'rgba(245, 158, 11, 0.25)';
+        elevCompareChart.update();
+      }
+
+      const desc = document.getElementById('elev-mode-desc');
+      if (mode === 'basemap') {
+        desc.innerHTML = '<strong>Mode Aktif — Strava Elevation Basemap (Seperti Foto Anda):</strong> Karena sinyal ketinggian vertikal GPS memiliki error 2–3× lebih buruk daripada posisi horizontal, Strava otomatis mencocokkan koordinat jalur Anda dengan <em>Strava Elevation Basemap</em> (basis data ketinggian komunitas dari perangkat ber-altimeter barometrik) dan DEM publik. Hasilnya, jalur Puteran Kiara Park terbaca akurat datar di sekitar <strong>691 m</strong>.';
+      } else {
+        desc.innerHTML = '<strong>Mode Aktif — Elevasi GPS Mentah (Tanpa Koreksi DEM):</strong> Sinyal satelit GPS secara geometris lemah pada sumbu vertikal (VDOP tinggi), sehingga di lintasan taman datar sekalipun elevasi mentah dapat melompat ±8 hingga ±12 meter dan memunculkan angka tanjakan palsu.';
+      }
+    }
+
+    // ==================== TAB SWITCHING & EVENT LISTENERS ====================
+    function switchTab(tabId) {
+      ['overview', 'coach', 'simulator', 'biomech', 'refs'].forEach(id => {
+        const panel = document.getElementById(`panel-${id}`);
+        const btn = document.getElementById(`tab-btn-${id}`);
+        if (id === tabId) {
+          panel.classList.remove('hidden');
+          btn.classList.add('active');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.remove('active');
+        }
+      });
+
+      if (tabId !== 'biomech') stopMetronome();
+      if (tabId === 'simulator') {
+        runGpsSimulation();
+        updateHyperbolic();
+      }
+      if (tabId === 'biomech') {
+        initElevationCompareChart('basemap');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      renderSplits();
+      initOverviewCharts();
+      updateScrubber(79); // Default tepat di 3,95 km seperti foto 3
+
+      // Nav tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Result items click
+      document.querySelectorAll('.result-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const info = RESULT_EXPLANATIONS[btn.dataset.result];
+          if (!info) return;
+          document.getElementById('result-detail-box').innerHTML = `
+            <div class="font-semibold text-orange-400 mb-1">${info.title}</div>
+            ${info.body}
+          `;
+        });
+      });
+
+      // Scrubber controls
+      document.getElementById('distance-scrubber').addEventListener('input', e => {
+        updateScrubber(parseInt(e.target.value, 10));
+      });
+
+      document.querySelectorAll('.preset-km-btn').forEach(btn => {
+        btn.addEventListener('click', () => setScrubberByKm(parseFloat(btn.dataset.presetKm)));
+      });
+
+      document.getElementById('toggle-elev-silhouette').addEventListener('change', e => {
+        showElevSilhouette = e.target.checked;
+        if (paceChart) {
+          paceChart.data.datasets[2].hidden = !showElevSilhouette;
+          paceChart.update('none');
+        }
+        if (cadenceChart) {
+          cadenceChart.data.datasets[2].hidden = !showElevSilhouette;
+          cadenceChart.update('none');
+        }
+      });
+
+      // Tab 2 Simulator controls
+      ['sim-scenario', 'sim-noise', 'sim-smooth'].forEach(id => {
+        document.getElementById(id).addEventListener('input', runGpsSimulation);
+      });
+      document.getElementById('btn-resample-gps').addEventListener('click', () => {
+        regenerateNoiseSeed();
+        runGpsSimulation();
+      });
+      document.getElementById('hyp-v-slider').addEventListener('input', updateHyperbolic);
+
+      // Tab 3 Cadence & Elevation controls
+      document.getElementById('cadence-slider').addEventListener('input', e => {
+        updateCadenceUI(parseInt(e.target.value, 10));
+      });
+      document.querySelectorAll('.cad-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => updateCadenceUI(parseInt(btn.dataset.cad, 10)));
+      });
+      document.getElementById('btn-metronome').addEventListener('click', () => {
+        if (metroTimer) {
+          stopMetronome();
+        } else {
+          startMetronome(parseInt(document.getElementById('cadence-slider').value, 10));
+        }
+      });
+
+      document.querySelectorAll('.elev-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.elev-mode-btn').forEach(b => {
+            b.classList.remove('bg-orange-500', 'text-white');
+            b.classList.add('text-zinc-400');
+          });
+          btn.classList.add('bg-orange-500', 'text-white');
+          btn.classList.remove('text-zinc-400');
+          initElevationCompareChart(btn.dataset.elevMode);
+        });
+      });
+    });
+
+    // ==================== ENGINE REAL-TIME, IMPORT GPX & SARAN PELATIH ====================
+    const STORAGE_KEY = 'strava_analyzer_sessions_v1';
+
+    function parseMMSS(str) {
+      const clean = String(str || '').trim();
+      const parts = clean.split(':').map(Number);
+      if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+        return parts[0] * 60 + parts[1];
+      }
+      if (parts.length === 3 && !isNaN(parts[0]) && !isNaN(parts[1]) && !isNaN(parts[2])) {
+        return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      }
+      return 0;
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.round(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r.toString().padStart(2, '0')}`;
+    }
+
+    const DEFAULT_SESSION = {
+      id: 'default-kiara-52k',
+      title: 'Berlari · 5,2 km · Puteran Kiara Park',
+      sourceLabel: 'Replika Interaktif Data Foto Strava Anda',
+      dateLabel: 'Data Foto Awal',
+      distKm: 5.2,
+      movingSec: 40 * 60 + 46,
+      elapsedSec: 42 * 60 + 34,
+      avgCad: 144,
+      maxCad: 174,
+      avgElev: 691,
+      splits: SPLITS_DATA.map(s => ({ ...s })),
+      distPoints: [...DIST_POINTS],
+      paceSeries: [...PACE_MIN_PER_KM],
+      cadSeries: [...CADENCE_SPM],
+      elevSeries: [...ELEV_M]
+    };
+
+    let savedSessions = [DEFAULT_SESSION];
+    let currentSessionId = DEFAULT_SESSION.id;
+
+    function loadSessionsFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            savedSessions = parsed;
+          }
+        }
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function persistSessionsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedSessions.slice(0, 12)));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    // Evaluasi Otomatis: Diperbaiki, Ditingkatkan, Dipertahankan
+    function computeCoachRecommendations(session) {
+      const fixes = [];
+      const improves = [];
+      const keeps = [];
+      let score = 85;
+
+      const pauseSec = Math.max(0, session.elapsedSec - session.movingSec);
+      const pausePct = session.elapsedSec > 0 ? (pauseSec / session.elapsedSec) * 100 : 0;
+      const dropPaceCount = session.paceSeries.filter(p => p >= 18.73).length;
+      const dropCadCount = session.cadSeries.filter(c => c < 100).length;
+      const splitSecs = session.splits.filter(s => s.kmLabel !== '0,2').map(s => s.paceSec);
+      const fastestSplit = splitSecs.length ? Math.min(...splitSecs) : Math.round((session.movingSec / Math.max(0.1, session.distKm)));
+      const slowestSplit = splitSecs.length ? Math.max(...splitSecs) : fastestSplit;
+      const splitSpread = slowestSplit - fastestSplit;
+
+      // 1. Evaluasi Jeda & Drop Pace
+      if (pauseSec >= 45 || dropPaceCount >= 3) {
+        score -= 10;
+        fixes.push(`<strong>Kurangi jeda berhenti mendadak (${formatMMSS(pauseSec)} / ${pausePct.toFixed(1)}% dari waktu total):</strong> Terdeteksi <strong>${dropPaceCount} titik</strong> drop pace ekstrem (&gt; 18:44 /km). Jika butuh pemulihan, ubah berhenti total menjadi jalan cepat berirama agar ritme kardiovaskular tidak anjlok.`);
+      } else {
+        keeps.push(`<strong>Kontinuitas gerak sangat baik:</strong> Rasio jeda berhenti rendah (${formatMMSS(pauseSec)}), menjaga aliran aerobik tetap stabil sepanjang sesi.`);
+      }
+
+      // 2. Evaluasi Pacing / Variabilitas Split
+      if (splitSpread > 75) {
+        score -= 10;
+        fixes.push(`<strong>Stabilitas pacing antar-kilometer (selisih ${formatMMSS(splitSpread)} /km):</strong> Split tercepat (${formatMMSS(fastestSplit)}/km) terpaut sangat jauh dari split terlambat (${formatMMSS(slowestSplit)}/km). Hindari akselerasi terlalu agresif di pertengahan agar tenaga tidak habis di kilometer akhir.`);
+        improves.push(`<strong>Latih strategi <em>Even Pace</em> atau <em>Negative Split</em>:</strong> Targetkan variasi antar-km maksimal 20–30 detik dengan memulai lebih terkontrol di Km 1–2 lalu mempercepat bertahap di Km akhir.`);
+      } else if (splitSpread > 35) {
+        score -= 4;
+        improves.push(`<strong>Rapatkan konsistensi split (selisih ${formatMMSS(splitSpread)} /km):</strong> Sudah cukup baik; coba jaga rentang pace di bawah 30 detik per km untuk efisiensi energi optimal.`);
+      } else {
+        keeps.push(`<strong>Pacing sangat konsisten:</strong> Selisih split tercepat dan terlambat hanya ${formatMMSS(splitSpread)} /km, menunjukkan kontrol tenaga yang matang.`);
+      }
+
+      // 3. Evaluasi Kadens (Berdasarkan PMC12222555 & PMC12440572)
+      if (dropCadCount >= 4) {
+        fixes.push(`<strong>Hindari drop kadens berulang (${dropCadCount} titik &lt; 100 lpm):</strong> Penurunan tajam ini menandakan transisi jalan mendadak atau lengan berhenti mengayun (misal melihat layar HP) yang mengganggu konsistensi ritme langkah.`);
+      }
+
+      if (session.avgCad < 160) {
+        score -= 8;
+        const targetLow = Math.min(172, Math.round(session.avgCad * 1.05));
+        const targetHigh = Math.min(178, Math.round(session.avgCad * 1.10));
+        improves.push(`<strong>Naikkan kadens rata-rata +5% hingga +10% (dari ${session.avgCad} lpm menuju ${targetLow}–${targetHigh} lpm):</strong> Menurut tinjauan sistematis <em>NIH PMC12440572</em>, kenaikan kadens bertahap 5–10% memperpendek <em>overstriding</em> dan menurunkan beban impak pada lutut serta tibia.`);
+      } else if (session.avgCad < 170) {
+        improves.push(`<strong>Dekati zona efisien 170–175 lpm:</strong> Kadens rata-rata Anda (${session.avgCad} lpm) sudah solid; sedikit peningkatan ritme langkah dapat semakin meningkatkan ekonomi lari.`);
+      } else {
+        keeps.push(`<strong>Kadens rata-rata sudah sangat efisien (${session.avgCad} lpm):</strong> Masuk dalam rentang optimal pelari berpengalaman (169–178 lpm menurut <em>PMC12222555</em>).`);
+      }
+
+      // 4. Evaluasi Kekuatan / Dipertahankan
+      if (session.maxCad >= 170) {
+        keeps.push(`<strong>Kapasitas kadens puncak sangat baik (${session.maxCad} lpm):</strong> Tubuh Anda sudah mampu mencapai ritme kaki cepat yang efisien saat berlari penuh—tinggal memperpanjang durasi fase ini.`);
+      }
+      if (fastestSplit <= 390) {
+        keeps.push(`<strong>Kecepatan puncak kuat (Split Tercepat ${formatMMSS(fastestSplit)} /km):</strong> Menunjukkan potensi kecepatan anaerobik yang bagus; jadikan kecepatan ini acuan untuk sesi latihan interval terstruktur.`);
+      }
+      if (session.distKm >= 5.0) {
+        keeps.push(`<strong>Ketuntasan jarak 5K+ (${session.distKm.toFixed(1).replace('.', ',')} km):</strong> Pertahankan volume lari minimal 5 km secara rutin 2–3 kali per minggu untuk membangun fondasi daya tahan aerobik.`);
+      } else {
+        improves.push(`<strong>Tingkatkan volume jarak bertahap (+10% per minggu):</strong> Dari ${session.distKm.toFixed(1).replace('.', ',')} km menuju target 5 km kontinyu tanpa jeda berhenti.`);
+      }
+
+      if (fixes.length === 0) {
+        fixes.push(`<strong>Tidak ada anomali kritis terdeteksi:</strong> Pastikan sinyal GPS terkunci penuh sebelum menekan Start untuk meminimalkan <em>multipath error</em> di 200 meter pertama.`);
+      }
+      if (improves.length === 0) {
+        improves.push(`<strong>Tambahkan variasi latihan tempo / interval 1× seminggu:</strong> Untuk mendorong batas ambang laktat dan mempercepat pace rata-rata keseluruhan.`);
+      }
+
+      score = Math.max(40, Math.min(98, score));
+      return { score, fixes, improves, keeps };
+    }
+
+    function renderCoachPanel(session) {
+      const rec = computeCoachRecommendations(session);
+      document.getElementById('coach-session-name').textContent = session.title;
+      document.getElementById('coach-score-val').innerHTML = `${rec.score}<span class="text-xs font-normal text-zinc-500">/100</span>`;
+      const lbl = document.getElementById('coach-score-label');
+      if (rec.score >= 85) { lbl.textContent = 'Sangat Baik'; lbl.className = 'text-xs font-semibold text-emerald-400'; }
+      else if (rec.score >= 70) { lbl.textContent = 'Cukup Baik'; lbl.className = 'text-xs font-semibold text-amber-400'; }
+      else { lbl.textContent = 'Perlu Perbaikan Ritme'; lbl.className = 'text-xs font-semibold text-red-400'; }
+
+      document.getElementById('coach-fix-list').innerHTML = rec.fixes.map(t => `<li>${t}</li>`).join('');
+      document.getElementById('coach-improve-list').innerHTML = rec.improves.map(t => `<li>${t}</li>`).join('');
+      document.getElementById('coach-keep-list').innerHTML = rec.keeps.map(t => `<li>${t}</li>`).join('');
+    }
+
+    function renderHistoryList() {
+      const listEl = document.getElementById('activity-history-list');
+      document.getElementById('history-count-badge').textContent = `${savedSessions.length} Sesi`;
+      listEl.innerHTML = '';
+
+      savedSessions.forEach(sess => {
+        const isActive = sess.id === currentSessionId;
+        const avgPaceMin = (sess.movingSec / 60) / Math.max(0.1, sess.distKm);
+        const card = document.createElement('div');
+        card.className = `rounded-xl p-3 border transition cursor-pointer flex items-center justify-between gap-2 ${isActive ? 'bg-orange-500/15 border-orange-500/60' : 'bg-zinc-900/80 border-zinc-800 hover:border-zinc-600'}`;
+        card.innerHTML = `
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-white truncate">${sess.title}</div>
+            <div class="text-[11px] text-zinc-400 mt-0.5">${sess.distKm.toFixed(2).replace('.', ',')} km · ${formatPace(avgPaceMin, false)} /km · ${sess.avgCad} lpm</div>
+            <div class="text-[10px] text-zinc-500 mt-0.5">${sess.dateLabel}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${isActive ? '<span class="rounded bg-orange-500 px-1.5 py-0.5 text-[10px] font-bold text-white">Aktif</span>' : ''}
+            ${sess.id !== DEFAULT_SESSION.id ? `<button type="button" data-del-id="${sess.id}" class="del-session-btn rounded-lg p-1.5 text-zinc-400 hover:text-red-400 hover:bg-red-500/10" title="Hapus sesi"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>` : ''}
+          </div>
+        `;
+        card.addEventListener('click', e => {
+          if (e.target.closest('.del-session-btn')) return;
+          applySessionToDashboard(sess);
+        });
+        listEl.appendChild(card);
+      });
+
+      listEl.querySelectorAll('.del-session-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const delId = btn.dataset.delId;
+          savedSessions = savedSessions.filter(s => s.id !== delId);
+          persistSessionsToStorage();
+          if (currentSessionId === delId) {
+            applySessionToDashboard(savedSessions[0]);
+          } else {
+            renderHistoryList();
+          }
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function applySessionToDashboard(session) {
+      currentSessionId = session.id;
+
+      // Mutate active series arrays used by Charts & Splits
+      SPLITS_DATA.length = 0;
+      session.splits.forEach(s => SPLITS_DATA.push(s));
+
+      DIST_POINTS.length = 0;
+      session.distPoints.forEach(d => DIST_POINTS.push(d));
+
+      PACE_MIN_PER_KM.length = 0;
+      session.paceSeries.forEach(p => PACE_MIN_PER_KM.push(p));
+
+      CADENCE_SPM.length = 0;
+      session.cadSeries.forEach(c => CADENCE_SPM.push(c));
+
+      ELEV_M.length = 0;
+      session.elevSeries.forEach(e => ELEV_M.push(e));
+
+      // Update Header & 6 Metrics
+      const avgPaceMin = (session.movingSec / 60) / Math.max(0.1, session.distKm);
+      const elapsedPaceMin = (session.elapsedSec / 60) / Math.max(0.1, session.distKm);
+      const pauseSec = Math.max(0, session.elapsedSec - session.movingSec);
+      const fastestSplit = Math.min(...session.splits.map(s => s.paceSec));
+
+      document.getElementById('active-source-badge').innerHTML = `<i data-lucide="check-circle-2" class="h-3.5 w-3.5"></i> ${session.sourceLabel}`;
+      document.getElementById('active-session-title').textContent = session.title;
+      document.getElementById('active-pause-badge').textContent = formatMMSS(pauseSec);
+      document.getElementById('active-elev-badge').textContent = `~${Math.round(session.avgElev)} m`;
+
+      document.getElementById('metric-avg-pace').textContent = formatPace(avgPaceMin, false);
+      document.getElementById('metric-moving-time').textContent = formatMMSS(session.movingSec);
+      document.getElementById('metric-elapsed-pace').textContent = formatPace(elapsedPaceMin, false);
+      document.getElementById('metric-elapsed-time').textContent = formatMMSS(session.elapsedSec);
+      document.getElementById('metric-fastest-split').textContent = formatMMSS(fastestSplit);
+      document.getElementById('metric-avg-cad').textContent = `${session.avgCad}`;
+      document.getElementById('metric-max-cad').textContent = `${session.maxCad}`;
+
+      // Rebuild Overview Charts safely
+      activeSplitIndex = 0;
+      renderSplits();
+
+      const scrubber = document.getElementById('distance-scrubber');
+      scrubber.max = Math.max(1, DIST_POINTS.length - 1);
+      const targetIdx = session.id === DEFAULT_SESSION.id ? 79 : Math.floor(DIST_POINTS.length / 2);
+
+      if (paceChart) {
+        const labels = DIST_POINTS.map(k => (Number.isInteger(k) && k > 0 ? `${k} km` : ''));
+        paceChart.data.labels = labels;
+        paceChart.data.datasets[0].data = PACE_MIN_PER_KM;
+        paceChart.data.datasets[1].data = DIST_POINTS.map(() => +avgPaceMin.toFixed(2));
+        paceChart.data.datasets[2].data = getNormalizedElevFor(4.5, 19.0, true);
+        paceChart.update();
+      }
+      if (cadenceChart) {
+        const labels = DIST_POINTS.map(k => (Number.isInteger(k) && k > 0 ? `${k} km` : ''));
+        cadenceChart.data.labels = labels;
+        cadenceChart.data.datasets[0].data = CADENCE_SPM;
+        cadenceChart.data.datasets[1].data = DIST_POINTS.map(() => session.avgCad);
+        cadenceChart.data.datasets[2].data = getNormalizedElevFor(95, 178, false);
+        cadenceChart.update();
+      }
+      if (elevChart) {
+        const labels = DIST_POINTS.map(k => (Number.isInteger(k) && k > 0 ? `${k} km` : ''));
+        const minE = Math.floor(Math.min(...ELEV_M) - 2);
+        const maxE = Math.ceil(Math.max(...ELEV_M) + 12);
+        elevChart.data.labels = labels;
+        elevChart.data.datasets[0].data = ELEV_M;
+        elevChart.options.scales.y.min = minE;
+        elevChart.options.scales.y.max = maxE;
+        elevChart.update();
+      }
+
+      updateScrubber(Math.min(targetIdx, DIST_POINTS.length - 1));
+      renderCoachPanel(session);
+      renderHistoryList();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== LIVE GPS & SIMULASI REAL-TIME ====================
+    let liveWatchId = null;
+    let liveSimInterval = null;
+    let liveStartTs = 0;
+    let livePoints = []; // { km, pace, cad, elev, tSec }
+    let liveLastCoord = null;
+    let liveDistKm = 0;
+    let liveFeedChart = null;
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function initLiveFeedChart() {
+      if (liveFeedChart) return;
+      liveFeedChart = new Chart(document.getElementById('chart-live-feed'), {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [{
+            label: 'Pace Live (/km)',
+            data: [],
+            borderColor: '#3b82f6',
+            backgroundColor: 'rgba(59, 130, 246, 0.25)',
+            borderWidth: 2,
+            pointRadius: 0,
+            fill: 'end',
+            tension: 0.25
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { display: false },
+            y: {
+              reverse: true,
+              min: 4,
+              max: 16,
+              grid: { color: 'rgba(255,255,255,0.06)' },
+              ticks: { color: '#a1a1aa', callback: v => `${v}:00`, maxTicksLimit: 4 }
+            }
+          }
+        }
+      });
+    }
+
+    function stopLiveTracking() {
+      if (liveWatchId !== null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(liveWatchId);
+        liveWatchId = null;
+      }
+      if (liveSimInterval) {
+        clearInterval(liveSimInterval);
+        liveSimInterval = null;
+      }
+    }
+
+    function pushLivePoint(km, paceMin, cad, elev, tSec) {
+      livePoints.push({ km: +km.toFixed(3), pace: +Math.min(19, Math.max(4.5, paceMin)).toFixed(2), cad: Math.round(cad), elev: +elev.toFixed(1), tSec });
+      document.getElementById('live-dist').textContent = `${km.toFixed(2).replace('.', ',')} km`;
+      document.getElementById('live-time').textContent = formatMMSS(tSec);
+      document.getElementById('live-pace').textContent = `${formatPace(paceMin, true)} /km`;
+      document.getElementById('btn-live-finish').disabled = livePoints.length < 3;
+
+      initLiveFeedChart();
+      liveFeedChart.data.labels.push(`${tSec}s`);
+      liveFeedChart.data.datasets[0].data.push(+Math.min(16, Math.max(4.5, paceMin)).toFixed(2));
+      if (liveFeedChart.data.labels.length > 40) {
+        liveFeedChart.data.labels.shift();
+        liveFeedChart.data.datasets[0].data.shift();
+      }
+      liveFeedChart.update('none');
+    }
+
+    function startLiveSimulation() {
+      stopLiveTracking();
+      livePoints = [];
+      liveDistKm = 0;
+      let simTick = 0;
+      initLiveFeedChart();
+      liveFeedChart.data.labels = [];
+      liveFeedChart.data.datasets[0].data = [];
+      liveFeedChart.update('none');
+
+      const pill = document.getElementById('live-status-pill');
+      pill.textContent = 'Live Simulasi';
+      pill.className = 'rounded-full bg-blue-500/20 px-2.5 py-1 text-[11px] font-semibold text-blue-300 border border-blue-500/40';
+      document.getElementById('live-feedback').textContent = 'Simulasi aktif: mempercepat waktu (1 detik = ~40 m) agar Anda bisa langsung menguji pembaruan real-time & analisis pelatih.';
+
+      liveSimInterval = setInterval(() => {
+        simTick++;
+        // Simulasi pola lari realistis dengan 1 fase melambat singkat
+        const basePace = (simTick >= 14 && simTick <= 18) ? 11.2 : (6.6 + 0.6 * Math.sin(simTick * 0.5) + (Math.random() - 0.5) * 0.5);
+        const stepKm = 0.045;
+        liveDistKm += stepKm;
+        const cad = basePace > 10 ? 118 : Math.round(162 + 8 * Math.sin(simTick * 0.4));
+        const elev = 691 + 0.8 * Math.sin(simTick * 0.3);
+        pushLivePoint(liveDistKm, basePace, cad, elev, Math.round(liveDistKm * basePace * 60));
+      }, 650);
+    }
+
+    function startRealGpsLive() {
+      stopLiveTracking();
+      if (!navigator.geolocation) {
+        document.getElementById('live-feedback').textContent = 'GPS browser tidak didukung di perangkat ini — beralih otomatis ke Mode Simulasi Live.';
+        startLiveSimulation();
+        return;
+      }
+      livePoints = [];
+      liveDistKm = 0;
+      liveLastCoord = null;
+      liveStartTs = Date.now();
+      initLiveFeedChart();
+      liveFeedChart.data.labels = [];
+      liveFeedChart.data.datasets[0].data = [];
+
+      const pill = document.getElementById('live-status-pill');
+      pill.textContent = 'Mencari GPS...';
+      pill.className = 'rounded-full bg-orange-500/20 px-2.5 py-1 text-[11px] font-semibold text-orange-300 border border-orange-500/40';
+      document.getElementById('live-feedback').textContent = 'Menunggu kunci sinyal GPS HP Anda. Pastikan izin lokasi aktif dan bergerak di area terbuka.';
+
+      liveWatchId = navigator.geolocation.watchPosition(
+        pos => {
+          pill.textContent = 'GPS Aktif';
+          pill.className = 'rounded-full bg-emerald-500/20 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 border border-emerald-500/40';
+          const { latitude, longitude, altitude, speed } = pos.coords;
+          const tSec = Math.max(1, Math.round((Date.now() - liveStartTs) / 1000));
+          if (liveLastCoord) {
+            const delta = haversineKm(liveLastCoord.lat, liveLastCoord.lon, latitude, longitude);
+            if (delta > 0.002 && delta < 0.2) liveDistKm += delta;
+          }
+          liveLastCoord = { lat: latitude, lon: longitude };
+          const spdMs = (speed && speed > 0.3) ? speed : (liveDistKm * 1000 / tSec);
+          const paceMin = spdMs > 0.4 ? (1000 / (60 * spdMs)) : 19.0;
+          const estCad = paceMin >= 15 ? 98 : Math.min(182, Math.max(135, Math.round(195 - paceMin * 4.5)));
+          pushLivePoint(liveDistKm, paceMin, estCad, altitude || 691, tSec);
+        },
+        () => {
+          document.getElementById('live-feedback').textContent = 'Izin GPS ditolak atau tidak tersedia di browser ini. Anda bisa langsung klik "Simulasi Live" atau unggah file GPX Strava.';
+          pill.textContent = 'GPS Nonaktif';
+          pill.className = 'rounded-full bg-red-500/20 px-2.5 py-1 text-[11px] font-semibold text-red-300 border border-red-500/40';
+        },
+        { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 }
+      );
+    }
+
+    function finalizeLiveSession() {
+      stopLiveTracking();
+      if (livePoints.length < 3) return;
+      const totalKm = Math.max(0.2, livePoints[livePoints.length - 1].km);
+      const totalSec = Math.max(30, livePoints[livePoints.length - 1].tSec);
+      const movingPts = livePoints.filter(p => p.pace < 18.73);
+      const movingSec = Math.round(totalSec * (movingPts.length / livePoints.length));
+      const avgCad = Math.round(livePoints.reduce((a, b) => a + b.cad, 0) / livePoints.length);
+      const maxCad = Math.max(...livePoints.map(p => p.cad));
+      const avgElev = livePoints.reduce((a, b) => a + b.elev, 0) / livePoints.length;
+
+      // Build splits per km (or single split if < 1 km)
+      const splits = [];
+      const wholeKms = Math.max(1, Math.ceil(totalKm));
+      for (let k = 1; k <= wholeKms; k++) {
+        const start = k - 1;
+        const end = Math.min(k, totalKm);
+        const segPts = livePoints.filter(p => p.km >= start && p.km <= end);
+        const avgP = segPts.length ? (segPts.reduce((a, b) => a + b.pace, 0) / segPts.length) : (totalSec / 60 / totalKm);
+        const paceSec = Math.round(avgP * 60);
+        splits.push({
+          kmLabel: end < k ? (end - start).toFixed(1).replace('.', ',') : String(k),
+          startKm: start,
+          endKm: end,
+          paceStr: formatMMSS(paceSec),
+          paceSec,
+          elev: 0,
+          note: `Split Km ${k} hasil rekaman live (${formatMMSS(paceSec)} /km).`
+        });
+      }
+      const minSp = Math.min(...splits.map(s => s.paceSec));
+      splits.forEach(s => { if (s.paceSec === minSp) s.isFastest = true; });
+
+      const newSess = {
+        id: 'live-' + Date.now(),
+        title: `Sesi Live · ${totalKm.toFixed(2).replace('.', ',')} km`,
+        sourceLabel: 'Rekaman Real-Time Terbaru',
+        dateLabel: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB',
+        distKm: totalKm,
+        movingSec,
+        elapsedSec: totalSec,
+        avgCad,
+        maxCad,
+        avgElev,
+        splits,
+        distPoints: livePoints.map(p => p.km),
+        paceSeries: livePoints.map(p => p.pace),
+        cadSeries: livePoints.map(p => p.cad),
+        elevSeries: livePoints.map(p => p.elev)
+      };
+
+      savedSessions.unshift(newSess);
+      persistSessionsToStorage();
+      applySessionToDashboard(newSess);
+
+      const pill = document.getElementById('live-status-pill');
+      pill.textContent = 'Tersimpan';
+      pill.className = 'rounded-full bg-emerald-500/20 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 border border-emerald-500/40';
+      document.getElementById('btn-live-finish').disabled = true;
+      document.getElementById('live-feedback').textContent = 'Sesi live berhasil disimpan! Saran pelatih di atas dan seluruh grafik pada tab "Grafik" telah diperbarui.';
+    }
+
+    // ==================== PARSER GPX / CSV / JSON ====================
+    function buildSessionFromManual({ title, distKm, movingSec, elapsedSec, avgCad, maxCad, avgElev, splitPacesSec, sourceLabel }) {
+      const splits = splitPacesSec.map((sec, idx) => ({
+        kmLabel: String(idx + 1),
+        startKm: idx,
+        endKm: Math.min(distKm, idx + 1),
+        paceStr: formatMMSS(sec),
+        paceSec: sec,
+        elev: 0,
+        note: `Split Km ${idx + 1} (${formatMMSS(sec)} /km).`
+      }));
+      const minSp = Math.min(...splits.map(s => s.paceSec));
+      splits.forEach(s => { if (s.paceSec === minSp) s.isFastest = true; });
+
+      const steps = 60;
+      const distPoints = [];
+      const paceSeries = [];
+      const cadSeries = [];
+      const elevSeries = [];
+
+      for (let i = 0; i <= steps; i++) {
+        const km = +(distKm * (i / steps)).toFixed(2);
+        distPoints.push(km);
+        const spIdx = Math.min(splits.length - 1, Math.floor(km));
+        const basePaceMin = splits[spIdx].paceSec / 60;
+        const p = Math.min(19.0, Math.max(4.5, basePaceMin + 0.35 * Math.sin(i * 0.9)));
+        paceSeries.push(+p.toFixed(2));
+        const c = Math.round(Math.min(maxCad, Math.max(98, avgCad + 6 * Math.cos(i * 0.7))));
+        cadSeries.push(c);
+        elevSeries.push(+(avgElev + 0.6 * Math.sin(i * 0.4)).toFixed(1));
+      }
+
+      return {
+        id: 'sess-' + Date.now(),
+        title,
+        sourceLabel: sourceLabel || 'Input Aktivitas Terbaru',
+        dateLabel: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) + ' · ' + new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+        distKm,
+        movingSec,
+        elapsedSec: Math.max(movingSec, elapsedSec),
+        avgCad,
+        maxCad: Math.max(avgCad, maxCad),
+        avgElev,
+        splits,
+        distPoints,
+        paceSeries,
+        cadSeries,
+        elevSeries
+      };
+    }
+
+    function parseGpxText(xmlText, fileName) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xmlText, 'application/xml');
+      const pts = Array.from(doc.querySelectorAll('trkpt'));
+      if (pts.length < 3) throw new Error('File GPX tidak memiliki cukup titik koordinat (<trkpt>).');
+
+      let totalKm = 0;
+      const distPoints = [];
+      const paceSeries = [];
+      const cadSeries = [];
+      const elevSeries = [];
+      let prevLat = null, prevLon = null, prevTime = null, firstTime = null, lastTime = null;
+      let movingSec = 0;
+
+      pts.forEach(pt => {
+        const lat = parseFloat(pt.getAttribute('lat'));
+        const lon = parseFloat(pt.getAttribute('lon'));
+        const eleNode = pt.querySelector('ele');
+        const timeNode = pt.querySelector('time');
+        const cadNode = pt.querySelector('cad, gpxtpx\\:cad');
+        const elev = eleNode ? parseFloat(eleNode.textContent) : 690;
+        const ts = timeNode ? Date.parse(timeNode.textContent) : null;
+        if (ts && !firstTime) firstTime = ts;
+        if (ts) lastTime = ts;
+
+        let paceMin = 7.0;
+        if (prevLat !== null && prevLon !== null) {
+          const dKm = haversineKm(prevLat, prevLon, lat, lon);
+          const dtSec = (ts && prevTime) ? Math.max(1, (ts - prevTime) / 1000) : 1;
+          totalKm += dKm;
+          const vMs = (dKm * 1000) / dtSec;
+          paceMin = vMs > 0.5 ? Math.min(19.0, 1000 / (60 * vMs)) : 19.0;
+          if (paceMin < 18.73) movingSec += dtSec;
+        }
+        prevLat = lat; prevLon = lon; prevTime = ts;
+
+        const cadVal = cadNode ? parseInt(cadNode.textContent, 10) * (parseInt(cadNode.textContent, 10) < 110 ? 2 : 1) : Math.round(paceMin > 14 ? 98 : 165);
+        distPoints.push(+totalKm.toFixed(3));
+        paceSeries.push(+paceMin.toFixed(2));
+        cadSeries.push(Math.min(200, Math.max(95, cadVal)));
+        elevSeries.push(+elev.toFixed(1));
+      });
+
+      const elapsedSec = (firstTime && lastTime && lastTime > firstTime) ? Math.round((lastTime - firstTime) / 1000) : Math.round(totalKm * 420);
+      const finalMoving = movingSec > 10 ? Math.round(movingSec) : elapsedSec;
+      const avgCad = Math.round(cadSeries.reduce((a, b) => a + b, 0) / cadSeries.length);
+      const maxCad = Math.max(...cadSeries);
+      const avgElev = elevSeries.reduce((a, b) => a + b, 0) / elevSeries.length;
+
+      const wholeKms = Math.max(1, Math.ceil(totalKm));
+      const splits = [];
+      for (let k = 1; k <= wholeKms; k++) {
+        const seg = paceSeries.filter((_, i) => distPoints[i] >= k - 1 && distPoints[i] <= k);
+        const avgP = seg.length ? seg.reduce((a, b) => a + b, 0) / seg.length : (finalMoving / 60 / Math.max(0.1, totalKm));
+        const pSec = Math.round(avgP * 60);
+        splits.push({ kmLabel: String(k), startKm: k - 1, endKm: Math.min(k, totalKm), paceStr: formatMMSS(pSec), paceSec: pSec, elev: 0, note: `Split Km ${k} dari GPX (${formatMMSS(pSec)} /km).` });
+      }
+      const minSp = Math.min(...splits.map(s => s.paceSec));
+      splits.forEach(s => { if (s.paceSec === minSp) s.isFastest = true; });
+
+      return {
+        id: 'gpx-' + Date.now(),
+        title: `Impor GPX · ${fileName.replace(/\.gpx$/i, '')} (${totalKm.toFixed(2).replace('.', ',')} km)`,
+        sourceLabel: 'Impor File GPX Strava',
+        dateLabel: 'Impor Baru',
+        distKm: Math.max(0.2, totalKm),
+        movingSec: finalMoving,
+        elapsedSec: Math.max(finalMoving, elapsedSec),
+        avgCad,
+        maxCad,
+        avgElev,
+        splits,
+        distPoints,
+        paceSeries,
+        cadSeries,
+        elevSeries
+      };
+    }
+
+    function downloadSampleGpx() {
+      let trkpts = '';
+      const baseTime = Date.now() - 2400 * 1000;
+      let lat = -6.9175, lon = 107.6432;
+      for (let i = 0; i <= 50; i++) {
+        lat += 0.00085;
+        lon += 0.00018 * Math.sin(i * 0.25);
+        const ele = (691 + 0.5 * Math.sin(i * 0.3)).toFixed(1);
+        const dt = i * 42;
+        const iso = new Date(baseTime + dt * 1000).toISOString();
+        trkpts += `      <trkpt lat="${lat.toFixed(6)}" lon="${lon.toFixed(6)}"><ele>${ele}</ele><time>${iso}</time></trkpt>\n`;
+      }
+      const gpx = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="StravaAnalyzerSim">\n  <trk><name>Contoh Lari 5K Stabil</name><trkseg>\n${trkpts}  </trkseg></trk>\n</gpx>`;
+      const blob = new Blob([gpx], { type: 'application/gpx+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'contoh_lari_5k_strava.gpx';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Wire up Coach & Live events after DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSessionsFromStorage();
+      renderCoachPanel(savedSessions[0]);
+      renderHistoryList();
+
+      document.getElementById('btn-jump-coach').addEventListener('click', () => switchTab('coach'));
+      document.getElementById('btn-live-gps').addEventListener('click', startRealGpsLive);
+      document.getElementById('btn-live-sim').addEventListener('click', startLiveSimulation);
+      document.getElementById('btn-live-finish').addEventListener('click', finalizeLiveSession);
+      document.getElementById('btn-download-sample-gpx').addEventListener('click', downloadSampleGpx);
+
+      document.getElementById('file-import-input').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const statusEl = document.getElementById('import-status-msg');
+        statusEl.classList.remove('hidden');
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const text = String(reader.result || '');
+            let sess;
+            if (file.name.toLowerCase().endsWith('.gpx')) {
+              sess = parseGpxText(text, file.name);
+            } else if (file.name.toLowerCase().endsWith('.json')) {
+              const obj = JSON.parse(text);
+              const splitSecs = Array.isArray(obj.splits) ? obj.splits.map(s => typeof s === 'number' ? s : parseMMSS(s)) : [420, 415, 410, 405, 400];
+              sess = buildSessionFromManual({
+                title: obj.title || file.name,
+                distKm: Number(obj.distKm) || 5.0,
+                movingSec: Number(obj.movingSec) || parseMMSS(obj.movingTime) || 2100,
+                elapsedSec: Number(obj.elapsedSec) || parseMMSS(obj.elapsedTime) || 2150,
+                avgCad: Number(obj.avgCad) || 160,
+                maxCad: Number(obj.maxCad) || 176,
+                avgElev: Number(obj.avgElev) || 690,
+                splitPacesSec: splitSecs,
+                sourceLabel: 'Impor JSON'
+              });
+            } else {
+              // CSV sederhana: km,pace(MM:SS),cadence,elev
+              const lines = text.trim().split(/\r?\n/).slice(1);
+              const splitSecs = lines.map(l => parseMMSS(l.split(',')[1])).filter(v => v > 0);
+              const dist = Math.max(1, splitSecs.length);
+              const totalS = splitSecs.reduce((a, b) => a + b, 0) || 2100;
+              sess = buildSessionFromManual({
+                title: `Impor CSV · ${file.name.replace(/\.csv$/i, '')}`,
+                distKm: dist,
+                movingSec: totalS,
+                elapsedSec: totalS + 25,
+                avgCad: 158,
+                maxCad: 174,
+                avgElev: 690,
+                splitPacesSec: splitSecs.length ? splitSecs : [420, 415, 410],
+                sourceLabel: 'Impor CSV'
+              });
+            }
+
+            savedSessions.unshift(sess);
+            persistSessionsToStorage();
+            applySessionToDashboard(sess);
+            statusEl.textContent = `Berhasil mengimpor "${file.name}"! Grafik dan saran pelatih telah diperbarui.`;
+            statusEl.className = 'text-[11px] text-emerald-300 rounded-lg bg-emerald-950/40 px-3 py-2 border border-emerald-700/50';
+          } catch (err) {
+            statusEl.textContent = `Gagal membaca file: ${err.message}`;
+            statusEl.className = 'text-[11px] text-red-300 rounded-lg bg-red-950/40 px-3 py-2 border border-red-700/50';
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('manual-activity-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('inp-title').value.trim() || 'Sesi Lari Baru';
+        const distKm = Math.max(0.5, parseFloat(document.getElementById('inp-dist').value) || 5.0);
+        const movingSec = Math.max(60, parseMMSS(document.getElementById('inp-moving').value) || 2100);
+        const elapsedSec = Math.max(movingSec, parseMMSS(document.getElementById('inp-elapsed').value) || movingSec);
+        const avgCad = Math.max(80, parseInt(document.getElementById('inp-cad-avg').value, 10) || 155);
+        const maxCad = Math.max(avgCad, parseInt(document.getElementById('inp-cad-max').value, 10) || 175);
+        const avgElev = parseFloat(document.getElementById('inp-elev').value) || 690;
+        const splitPacesSec = document.getElementById('inp-splits').value
+          .split(',')
+          .map(s => parseMMSS(s))
+          .filter(v => v >= 120 && v <= 1500);
+
+        const finalSplits = splitPacesSec.length ? splitPacesSec : [Math.round(movingSec / distKm)];
+        const newSess = buildSessionFromManual({
+          title: `${title} · ${distKm.toFixed(1).replace('.', ',')} km`,
+          distKm,
+          movingSec,
+          elapsedSec,
+          avgCad,
+          maxCad,
+          avgElev,
+          splitPacesSec: finalSplits,
+          sourceLabel: 'Input Cepat Terbaru'
+        });
+
+        savedSessions.unshift(newSess);
+        persistSessionsToStorage();
+        applySessionToDashboard(newSess);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // ==================== STRAVA API OAUTH CLIENT (VERCEL DEPLOY) ====================
+    function showStravaStatus(msg, type = 'info') {
+      const el = document.getElementById('strava-oauth-status');
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.textContent = msg;
+      if (type === 'ok') el.className = 'text-xs rounded-lg px-3 py-2 border bg-emerald-950/40 border-emerald-700/50 text-emerald-300';
+      else if (type === 'err') el.className = 'text-xs rounded-lg px-3 py-2 border bg-red-950/40 border-red-700/50 text-red-300';
+      else el.className = 'text-xs rounded-lg px-3 py-2 border bg-zinc-900 border-zinc-700 text-zinc-300';
+    }
+
+    async function fetchStravaActivities(autoLoadLatest = false) {
+      try {
+        const resp = await fetch('/api/activities');
+        if (resp.status === 401) {
+          document.getElementById('btn-strava-connect').classList.remove('hidden');
+          document.getElementById('btn-strava-sync').classList.add('hidden');
+          document.getElementById('btn-strava-logout').classList.add('hidden');
+          document.getElementById('strava-connected-controls').classList.add('hidden');
+          return;
+        }
+        if (!resp.ok) throw new Error('Server API belum aktif (pastikan sudah deploy di Vercel).');
+        const data = await resp.json();
+        if (!data.connected) return;
+
+        document.getElementById('btn-strava-connect').classList.add('hidden');
+        document.getElementById('btn-strava-sync').classList.remove('hidden');
+        document.getElementById('btn-strava-logout').classList.remove('hidden');
+        const ctrl = document.getElementById('strava-connected-controls');
+        ctrl.classList.remove('hidden');
+        ctrl.classList.add('flex');
+
+        const athleteName = data.athlete ? `${data.athlete.firstname || ''} ${data.athlete.lastname || ''}`.trim() : 'Atlet Strava';
+        document.getElementById('strava-oauth-subtitle').textContent = `Terhubung sebagai ${athleteName}. Pilih aktivitas terbaru di bawah untuk analisis & saran otomatis.`;
+
+        const sel = document.getElementById('strava-activity-select');
+        sel.innerHTML = '';
+        (data.activities || []).forEach(a => {
+          const opt = document.createElement('option');
+          opt.value = a.id;
+          const dt = new Date(a.start_date_local).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+          opt.textContent = `${dt} · ${a.name} (${a.distance_km} km · ${a.type})`;
+          sel.appendChild(opt);
+        });
+
+        if (autoLoadLatest && data.activities && data.activities.length > 0) {
+          await loadStravaActivityById(data.activities[0].id);
+        } else if (data.activities && data.activities.length > 0) {
+          showStravaStatus(`Ditemukan ${data.activities.length} aktivitas terbaru dari Strava.`, 'ok');
+        }
+      } catch (err) {
+        // Silent in offline static file open
+      }
+    }
+
+    async function loadStravaActivityById(activityId) {
+      if (!activityId) return;
+      showStravaStatus('Mengunduh detail streams Pace, Kadens & Elevasi dari Strava...', 'info');
+      try {
+        const resp = await fetch(`/api/activity-detail?id=${encodeURIComponent(activityId)}`);
+        if (!resp.ok) throw new Error('Gagal memuat detail aktivitas Strava.');
+        const sess = await resp.json();
+        savedSessions = savedSessions.filter(s => s.id !== sess.id);
+        savedSessions.unshift(sess);
+        persistSessionsToStorage();
+        applySessionToDashboard(sess);
+        showStravaStatus(`Berhasil menyinkronkan "${sess.title}"! Grafik dan saran pelatih telah diperbarui.`, 'ok');
+      } catch (err) {
+        showStravaStatus(err.message, 'err');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const btnSync = document.getElementById('btn-strava-sync');
+      const btnLoad = document.getElementById('btn-load-strava-activity');
+      const btnLogout = document.getElementById('btn-strava-logout');
+
+      if (btnSync) btnSync.addEventListener('click', () => fetchStravaActivities(true));
+      if (btnLoad) btnLoad.addEventListener('click', () => {
+        const id = document.getElementById('strava-activity-select').value;
+        loadStravaActivityById(id);
+      });
+      if (btnLogout) btnLogout.addEventListener('click', async () => {
+        try { await fetch('/api/auth-logout', { method: 'POST' }); } catch {}
+        showStravaStatus('Koneksi akun Strava telah diputuskan.', 'info');
+        fetchStravaActivities(false);
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('strava_connected') === '1') {
+        switchTab('coach');
+        fetchStravaActivities(true);
+      } else if (params.get('strava_error')) {
+        switchTab('coach');
+        showStravaStatus('Login Strava dibatalkan atau gagal. Periksa STRAVA_CLIENT_ID & Callback Domain Anda.', 'err');
+      } else {
+        fetchStravaActivities(false);
+      }
+    });
+  </script>
+</body>
+</html>
