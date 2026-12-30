@@ -415,6 +415,52 @@
         </div>
       </div>
 
+      <!-- Row 2B: Validated Metric Breakdown (Cadence · Splits · Heart Rate) -->
+      <div class="surface-card overflow-hidden">
+        <div class="px-5 py-4 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5" style="border-color: var(--border-hairline);">
+          <div>
+            <h2 class="font-display text-base font-bold" data-i18n="mb_title">Validasi Kadens, Split, dan Heart Rate</h2>
+            <p class="text-xs" style="color: var(--ink-secondary);" data-i18n="mb_sub">Ringkasan status tiap metrik berdasarkan angka sesi aktif dan rujukan riset yang terverifikasi.</p>
+          </div>
+          <span class="font-num text-[11px] font-semibold" style="color: var(--ink-muted);" data-i18n="mb_note_src">NIH/PMC · ACSM · AHA</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x" style="border-color: var(--border-hairline);">
+          <!-- Cadence -->
+          <div class="p-5 space-y-2.5" style="border-color: var(--border-hairline);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold tracking-wide" style="color: var(--ink-primary);" data-i18n="mb_cad_h">KADENS</span>
+              <span id="mb-cad-badge" class="rounded-md px-2 py-0.5 text-[11px] font-semibold"></span>
+            </div>
+            <div id="mb-cad-val" class="font-num text-xl font-bold" style="color: var(--kpi-cad);">144 lpm</div>
+            <p id="mb-cad-verdict" class="text-xs leading-relaxed" style="color: var(--ink-primary);"></p>
+            <p id="mb-cad-science" class="text-[11px] leading-relaxed" style="color: var(--ink-secondary);"></p>
+          </div>
+
+          <!-- Splits / Pacing -->
+          <div class="p-5 space-y-2.5" style="border-color: var(--border-hairline);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold tracking-wide" style="color: var(--ink-primary);" data-i18n="mb_split_h">SPLIT &amp; PACING</span>
+              <span id="mb-split-badge" class="rounded-md px-2 py-0.5 text-[11px] font-semibold"></span>
+            </div>
+            <div id="mb-split-val" class="font-num text-xl font-bold" style="color: var(--kpi-pace);">CV 0,0%</div>
+            <p id="mb-split-verdict" class="text-xs leading-relaxed" style="color: var(--ink-primary);"></p>
+            <p id="mb-split-science" class="text-[11px] leading-relaxed" style="color: var(--ink-secondary);"></p>
+          </div>
+
+          <!-- Heart Rate (only evaluated if detected) -->
+          <div class="p-5 space-y-2.5" style="border-color: var(--border-hairline);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold tracking-wide" style="color: var(--ink-primary);" data-i18n="mb_hr_h">HEART RATE</span>
+              <span id="mb-hr-badge" class="rounded-md px-2 py-0.5 text-[11px] font-semibold"></span>
+            </div>
+            <div id="mb-hr-val" class="font-num text-xl font-bold" style="color: var(--kpi-cal);">-- bpm</div>
+            <p id="mb-hr-verdict" class="text-xs leading-relaxed" style="color: var(--ink-primary);"></p>
+            <p id="mb-hr-science" class="text-[11px] leading-relaxed" style="color: var(--ink-secondary);"></p>
+          </div>
+        </div>
+      </div>
+
       <!-- Row 3: Splits + Synced Telemetry Inspector -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <!-- Splits Breakdown (4 cols) -->
@@ -611,8 +657,8 @@
               <input id="f-cad-max" type="number" min="60" max="240" value="178" class="field-input w-full px-3 py-2 font-num" />
             </div>
             <div>
-              <label for="f-hr-avg" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);" data-i18n="f_hr_lbl">Detak Jantung Rata2 (bpm)</label>
-              <input id="f-hr-avg" type="number" min="40" max="220" value="154" class="field-input w-full px-3 py-2 font-num" />
+              <label for="f-hr-avg" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);" data-i18n="f_hr_lbl">Detak Jantung Rata2 (bpm · opsional)</label>
+              <input id="f-hr-avg" type="number" min="40" max="220" placeholder="Kosong jika tidak ada" class="field-input w-full px-3 py-2 font-num" />
             </div>
 
             <!-- WHOOP Biometrics Block (visible when WHOOP or filled) -->
@@ -834,6 +880,16 @@
           <div class="font-display text-sm font-bold mt-1">Elevation Basemap &amp; Barometric Altimeter Correction</div>
           <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);" data-i18n="ref6_p">Strava mencocokkan jalur GPS ke Elevation Basemap komunitas untuk mengganti sinyal elevasi vertikal GPS yang kurang stabil.</p>
         </a>
+        <a href="https://acsm.org/wp-content/uploads/2025/02/Exercise-intensity-infographic-PDF.pdf" target="_blank" rel="noopener noreferrer" class="surface-card p-4 hover:opacity-90 transition block">
+          <div class="text-[11px] font-bold" style="color: var(--accent-fix);" data-i18n="ref7_k">STANDAR INTENSITAS · ACSM / AHA</div>
+          <div class="font-display text-sm font-bold mt-1">Aerobic Exercise Intensity &amp; Heart Rate Zones</div>
+          <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);" data-i18n="ref7_p">ACSM mendefinisikan intensitas moderat di 65–75% HRmax dan berat di 76–96% HRmax (AHA: 50–70% moderat, 70–85% berat).</p>
+        </a>
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13379030/" target="_blank" rel="noopener noreferrer" class="surface-card p-4 hover:opacity-90 transition block">
+          <div class="text-[11px] font-bold" style="color: var(--accent-pace);" data-i18n="ref8_k">JURNAL · NIH PMC13379030</div>
+          <div class="font-display text-sm font-bold mt-1">Pacing Strategy Patterns &amp; CV Pace Variability</div>
+          <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);" data-i18n="ref8_p">Kelompok even pacing memiliki koefisien variasi (CV) pace 3,7% ± 1,8%, dibanding mild positive split 8,7% ± 2,3% dan variable pacing 19,8% ± 6,1%.</p>
+        </a>
       </div>
     </section>
   </main>
@@ -1048,7 +1104,7 @@
       const pauseSec = Math.max(0, s.elapsedSec - s.movingSec);
       const dropPaceCount = s.paceSeries.filter(p => p >= 18.73).length;
       const dropCadCount = s.cadSeries.filter(c => c < 100).length;
-      const fullSplits = s.splits.filter(sp => sp.kmLabel !== '0,2').map(sp => sp.paceSec);
+      const fullSplits = s.splits.filter(sp => (sp.endKm - sp.startKm) >= 0.85).map(sp => sp.paceSec);
       const fastest = fullSplits.length ? Math.min(...fullSplits) : Math.round(s.movingSec / Math.max(0.1, s.distKm));
       const slowest = fullSplits.length ? Math.max(...fullSplits) : fastest;
       const spread = slowest - fastest;
@@ -1402,6 +1458,157 @@
       if (elevChart) elevChart.update('none');
     }
 
+    function setStatusBadge(el, tone, label) {
+      if (!el) return;
+      el.textContent = label;
+      const styles = {
+        good: { bg: 'rgba(5, 150, 105, 0.12)', color: 'var(--accent-recovery)' },
+        warn: { bg: 'rgba(217, 119, 6, 0.14)', color: 'var(--accent-caution)' },
+        fix:  { bg: 'rgba(220, 38, 38, 0.12)', color: 'var(--accent-fix)' },
+        muted:{ bg: 'var(--bg-subtle)', color: 'var(--ink-muted)' }
+      }[tone] || { bg: 'var(--bg-subtle)', color: 'var(--ink-muted)' };
+      el.style.backgroundColor = styles.bg;
+      el.style.color = styles.color;
+    }
+
+    function renderMetricBreakdown(s, ev) {
+      const isEn = currentLang === 'en';
+      const u = cadUnit();
+
+      // 1. CADENCE
+      const cadValEl = document.getElementById('mb-cad-val');
+      const cadVerdictEl = document.getElementById('mb-cad-verdict');
+      const cadSciEl = document.getElementById('mb-cad-science');
+      const cadBadgeEl = document.getElementById('mb-cad-badge');
+      const cadEstimated = s.hasCadSensor === false;
+      if (cadValEl) cadValEl.textContent = `${s.avgCad} ${u}${cadEstimated ? (isEn ? ' (est.)' : ' (est.)') : ''}`;
+      if (cadEstimated) {
+        setStatusBadge(cadBadgeEl, 'muted', isEn ? 'No Sensor Data' : 'Tanpa Sensor');
+        cadVerdictEl.textContent = isEn
+          ? 'Cadence sensor data was not found in this GPX file. Upload a TCX/watch export or fill cadence manually for accurate form feedback.'
+          : 'Data sensor kadens tidak ditemukan di file GPX ini. Unggah file TCX/jam tangan atau isi kadens secara manual agar koreksi lebih akurat.';
+      } else if (s.avgCad >= 169 && s.avgCad <= 185) {
+        setStatusBadge(cadBadgeEl, 'good', isEn ? 'Good' : 'Sudah Bagus');
+        cadVerdictEl.textContent = isEn
+          ? `Already in the experienced runner range (${s.avgCad} ${u}, peak ${s.maxCad} ${u}). Keep your current rhythm.`
+          : `Sudah berada di rentang pelari berpengalaman (${s.avgCad} ${u}, puncak ${s.maxCad} ${u}). Pertahankan ritme langkah ini.`;
+      } else if (s.avgCad >= 160) {
+        setStatusBadge(cadBadgeEl, 'warn', isEn ? 'Almost There' : 'Perlu Ditingkatkan');
+        cadVerdictEl.textContent = isEn
+          ? `Solid base at ${s.avgCad} ${u}, slightly below 169–178 ${u}. Add 3–5 ${u} gradually during easy runs.`
+          : `Sudah cukup baik di ${s.avgCad} ${u}, namun masih sedikit di bawah 169–178 ${u}. Naikkan 3–5 ${u} bertahap saat lari santai.`;
+      } else {
+        setStatusBadge(cadBadgeEl, 'fix', isEn ? 'Needs Correction' : 'Perlu Koreksi');
+        const tLow = Math.min(172, Math.round(s.avgCad * 1.05));
+        const tHigh = Math.min(178, Math.round(s.avgCad * 1.10));
+        cadVerdictEl.textContent = isEn
+          ? `Too low at ${s.avgCad} ${u} (peak ${s.maxCad} ${u}). Aim for ${tLow}–${tHigh} ${u} (+5–10%) to shorten overstriding.`
+          : `Masih rendah di ${s.avgCad} ${u} (puncak ${s.maxCad} ${u}). Targetkan ${tLow}–${tHigh} ${u} (+5–10%) untuk mengurangi langkah terlalu panjang.`;
+      }
+      cadSciEl.textContent = isEn
+        ? 'Research: experienced runners average 169.2–177.9 spm, and a 5–10% increase lowers knee/tibial impact loading (NIH PMC12440572, PMC12222555).'
+        : 'Rujukan: pelari berpengalaman rata-rata 169,2–177,9 lpm; kenaikan 5–10% menekan beban impak vertikal pada lutut dan tibia (NIH PMC12440572, PMC12222555).';
+
+      // 2. SPLITS & PACING (Full splits >= 0.85 km only)
+      const fullSplits = s.splits.filter(sp => (sp.endKm - sp.startKm) >= 0.85);
+      const spSecs = fullSplits.map(sp => sp.paceSec);
+      const splitValEl = document.getElementById('mb-split-val');
+      const splitVerdictEl = document.getElementById('mb-split-verdict');
+      const splitSciEl = document.getElementById('mb-split-science');
+      const splitBadgeEl = document.getElementById('mb-split-badge');
+
+      if (spSecs.length >= 2) {
+        const mean = spSecs.reduce((a, b) => a + b, 0) / spSecs.length;
+        const variance = spSecs.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / spSecs.length;
+        const cvPct = (Math.sqrt(variance) / mean) * 100;
+        const spreadSec = Math.max(...spSecs) - Math.min(...spSecs);
+        const half = Math.floor(spSecs.length / 2);
+        const firstHalf = spSecs.slice(0, half).reduce((a, b) => a + b, 0) / half;
+        const secondHalf = spSecs.slice(half).reduce((a, b) => a + b, 0) / (spSecs.length - half);
+        const deltaHalf = secondHalf - firstHalf; // positive = slower second half (positive split)
+        const pattern = Math.abs(deltaHalf) <= 8
+          ? (isEn ? 'even split' : 'even split')
+          : deltaHalf < 0
+            ? (isEn ? 'negative split' : 'negative split')
+            : (isEn ? 'positive split' : 'positive split');
+
+        splitValEl.textContent = `CV ${fmtNum(cvPct, 1)}%`;
+        if (cvPct <= 5.5 && spreadSec <= 35) {
+          setStatusBadge(splitBadgeEl, 'good', isEn ? 'Good' : 'Sudah Bagus');
+          splitVerdictEl.textContent = isEn
+            ? `Controlled ${pattern} with ${formatMMSS(spreadSec)} /km spread across ${spSecs.length} full km. Energy distribution is well managed.`
+            : `Pacing ${pattern} sudah terkontrol dengan selisih ${formatMMSS(spreadSec)} /km dari ${spSecs.length} km penuh. Distribusi energi sangat rapi.`;
+        } else if (cvPct <= 10.5 && spreadSec <= 65) {
+          setStatusBadge(splitBadgeEl, 'warn', isEn ? 'Moderate Drift' : 'Perlu Ditingkatkan');
+          splitVerdictEl.textContent = isEn
+            ? `Mild ${pattern} (${formatMMSS(spreadSec)} /km spread). Trim variation towards 20–30 s/km by starting slightly calmer.`
+            : `Pola ${pattern} sedang (selisih ${formatMMSS(spreadSec)} /km). Rapatkan ke 20–30 dtk/km dengan menjaga awal lari tetap tenang.`;
+        } else {
+          setStatusBadge(splitBadgeEl, 'fix', isEn ? 'Needs Correction' : 'Perlu Koreksi');
+          splitVerdictEl.textContent = isEn
+            ? `Wide ${pattern} (${formatMMSS(spreadSec)} /km spread). Avoid abrupt mid-run surges or full stops that inflate variance.`
+            : `Variasi ${pattern} terlalu lebar (selisih ${formatMMSS(spreadSec)} /km). Kurangi akselerasi mendadak atau berhenti total di tengah sesi.`;
+        }
+        splitSciEl.textContent = isEn
+          ? 'Research: even-pacing runners show CV 3.7% ± 1.8%, mild positive split 8.7% ± 2.3%, and variable pacing 19.8% ± 6.1% (NIH PMC13379030).'
+          : 'Rujukan: pola even pacing memiliki CV 3,7% ± 1,8%, mild positive split 8,7% ± 2,3%, dan variable pacing 19,8% ± 6,1% (NIH PMC13379030).';
+      } else {
+        setStatusBadge(splitBadgeEl, 'muted', isEn ? 'Too Short' : 'Data Singkat');
+        splitValEl.textContent = `${spSecs.length} km`;
+        splitVerdictEl.textContent = isEn
+          ? 'At least 2 full kilometres are required to evaluate split consistency.'
+          : 'Minimal 2 kilometer penuh diperlukan untuk menilai konsistensi split.';
+        splitSciEl.textContent = isEn
+          ? 'Partial final tails under 0.85 km are excluded so they do not skew pace variance.'
+          : 'Sisa kilometer di bawah 0,85 km dikecualikan agar tidak mendistorsi perhitungan variasi pace.';
+      }
+
+      // 3. HEART RATE (strictly only evaluated when detected)
+      const hrValEl = document.getElementById('mb-hr-val');
+      const hrVerdictEl = document.getElementById('mb-hr-verdict');
+      const hrSciEl = document.getElementById('mb-hr-science');
+      const hrBadgeEl = document.getElementById('mb-hr-badge');
+
+      if (s.avgHr && s.avgHr >= 40) {
+        const refMax = Math.max(190, s.maxHr || 195);
+        const pct = Math.round((s.avgHr / refMax) * 100);
+        hrValEl.textContent = `${s.avgHr} bpm${s.maxHr ? ` (max ${s.maxHr})` : ''}`;
+        if (pct < 65) {
+          setStatusBadge(hrBadgeEl, 'good', isEn ? 'Recovery / Z1–Z2' : 'Pemulihan / Z1–Z2');
+          hrVerdictEl.textContent = isEn
+            ? `Light aerobic effort (~${pct}% of ${refMax} bpm ref). Good for recovery or base endurance without heavy fatigue.`
+            : `Intensitas aerobik ringan (~${pct}% dari acuan ${refMax} bpm). Cocok untuk pemulihan atau membangun dasar daya tahan.`;
+        } else if (pct <= 75) {
+          setStatusBadge(hrBadgeEl, 'good', isEn ? 'Moderate / Good' : 'Moderat / Bagus');
+          hrVerdictEl.textContent = isEn
+            ? `Moderate aerobic zone (~${pct}% of ${refMax} bpm ref). Optimal for sustainable weekly volume and aerobic fitness.`
+            : `Zona aerobik moderat (~${pct}% dari acuan ${refMax} bpm). Ideal untuk volume latihan rutin tanpa memicu kelelahan berlebih.`;
+        } else if (pct <= 88) {
+          setStatusBadge(hrBadgeEl, 'warn', isEn ? 'Vigorous / High' : 'Berat / Tinggi');
+          hrVerdictEl.textContent = isEn
+            ? `Vigorous zone (~${pct}% of ${refMax} bpm ref). Effective for speed/threshold work; follow with an easy or recovery day.`
+            : `Zona berat (~${pct}% dari acuan ${refMax} bpm). Efektif untuk tempo atau ambang laktat, pastikan diikuti hari santai atau pemulihan.`;
+        } else {
+          setStatusBadge(hrBadgeEl, 'fix', isEn ? 'Near Max' : 'Mendekati Maks');
+          hrVerdictEl.textContent = isEn
+            ? `Very high strain (~${pct}% of ${refMax} bpm ref). Reserve this level for short intervals, not everyday steady runs.`
+            : `Beban jantung sangat tinggi (~${pct}% dari acuan ${refMax} bpm). Batasi zona ini untuk interval singkat, bukan lari rutin.`;
+        }
+        hrSciEl.textContent = isEn
+          ? 'ACSM zones: moderate 65–75% HRmax, vigorous 76–96% HRmax (AHA: 50–70% / 70–85%). Exact % depends on your true HRmax.'
+          : 'Acuan ACSM: moderat 65–75% HRmax, berat 76–96% HRmax (AHA: 50–70% / 70–85%). Persentase tepat mengikuti HRmax pribadi Anda.';
+      } else {
+        setStatusBadge(hrBadgeEl, 'muted', isEn ? 'Not Detected' : 'Tidak Terdeteksi');
+        hrValEl.textContent = isEn ? 'No HR data' : 'Tidak ada HR';
+        hrVerdictEl.textContent = isEn
+          ? 'Heart rate was not present in this file or form. Record with a watch/chest strap or enter Avg HR manually to evaluate intensity zones.'
+          : 'Data detak jantung tidak terdeteksi di file atau formulir ini. Gunakan jam tangan/sensor HR atau isi Avg HR manual untuk evaluasi zona.';
+        hrSciEl.textContent = isEn
+          ? 'Without HR, use the talk test: moderate allows full sentences; vigorous limits you to a few words (Mayo Clinic / AHA).'
+          : 'Tanpa data HR, gunakan tes bicara: zona moderat masih bisa bicara kalimat utuh; zona berat hanya beberapa kata (Mayo Clinic / AHA).';
+      }
+    }
+
     function applySession(s) {
       activeSession = s;
       const ev = evaluateWorkout(s);
@@ -1470,6 +1677,9 @@
       document.getElementById('kpi-4-label').textContent = isEn ? 'Active Burn' : 'Kalori Aktif';
       document.getElementById('kpi-4-val').textContent = `${exp.active_calories_kcal} kcal`;
       document.getElementById('kpi-4-sub').textContent = isEn ? 'Session estimate' : 'Estimasi sesi';
+
+      // Validated Metric Breakdown (Cadence, Splits, Heart Rate)
+      renderMetricBreakdown(s, ev);
 
       // Coach lists
       document.getElementById('eval-badge').textContent = isEn ? '3 Action Areas' : '3 Area Aksi';
@@ -1591,6 +1801,12 @@
         btn_copy_json: 'Salin Data JSON',
         eval_title: 'Penilaian Hasil Latihan',
         eval_sub: 'Evaluasi otomatis berdasarkan telemetri sesi aktif, standar GPS.gov, dan riset biomekanika NIH/PMC.',
+        mb_title: 'Validasi Kadens, Split, dan Heart Rate',
+        mb_sub: 'Ringkasan status tiap metrik berdasarkan angka sesi aktif dan rujukan riset yang terverifikasi.',
+        mb_note_src: 'NIH/PMC · ACSM · AHA',
+        mb_cad_h: 'KADENS',
+        mb_split_h: 'SPLIT & PACING',
+        mb_hr_h: 'HEART RATE',
         coach_fix_h: 'PERLU DIPERBAIKI',
         coach_imp_h: 'PERLU DITINGKATKAN',
         coach_keep_h: 'HARUS DIPERTAHANKAN',
@@ -1667,6 +1883,10 @@
         ref5_p: 'Waktu Bergerak menyaring jeda otomatis berbasis ambang GPS; Segmen dan Usaha Terbaik selalu memakai Waktu Total.',
         ref6_k: 'DOKUMENTASI RESMI STRAVA',
         ref6_p: 'Strava mencocokkan jalur GPS ke Elevation Basemap komunitas untuk mengganti sinyal elevasi vertikal GPS yang kurang stabil.',
+        ref7_k: 'STANDAR INTENSITAS · ACSM / AHA',
+        ref7_p: 'ACSM mendefinisikan intensitas moderat di 65–75% HRmax dan berat di 76–96% HRmax (AHA: 50–70% moderat, 70–85% berat).',
+        ref8_k: 'JURNAL · NIH PMC13379030',
+        ref8_p: 'Kelompok even pacing memiliki koefisien variasi (CV) pace 3,7% ± 1,8%, dibanding mild positive split 8,7% ± 2,3% dan variable pacing 19,8% ± 6,1%.',
         footer_text: 'StrideLab · Evaluator Latihan Multi-Perangkat'
       },
       en: {
@@ -1681,6 +1901,12 @@
         btn_copy_json: 'Copy JSON Data',
         eval_title: 'Workout Evaluation',
         eval_sub: 'Automated analysis grounded in session telemetry, GPS.gov standards, and NIH/PMC biomechanics research.',
+        mb_title: 'Cadence, Split & Heart Rate Validation',
+        mb_sub: 'Direct status verdict for each metric against verified biomechanics and exercise-intensity standards.',
+        mb_note_src: 'NIH/PMC · ACSM · AHA',
+        mb_cad_h: 'CADENCE',
+        mb_split_h: 'SPLITS & PACING',
+        mb_hr_h: 'HEART RATE',
         coach_fix_h: 'NEEDS FIXING',
         coach_imp_h: 'ROOM TO IMPROVE',
         coach_keep_h: 'KEEP DOING',
@@ -1757,6 +1983,10 @@
         ref5_p: 'Moving Time filters GPS-threshold stops automatically; Segments and Best Efforts always use total Elapsed Time.',
         ref6_k: 'OFFICIAL STRAVA DOCUMENTATION',
         ref6_p: 'Strava matches GPS tracks to its community Elevation Basemap to replace noisy vertical GPS altitude readings.',
+        ref7_k: 'INTENSITY STANDARD · ACSM / AHA',
+        ref7_p: 'ACSM defines moderate intensity at 65–75% HRmax and vigorous at 76–96% HRmax (AHA: 50–70% moderate, 70–85% vigorous).',
+        ref8_k: 'JOURNAL · NIH PMC13379030',
+        ref8_p: 'Even-pacing runners show a pace CV of 3.7% ± 1.8%, vs mild positive split 8.7% ± 2.3% and variable pacing 19.8% ± 6.1%.',
         footer_text: 'StrideLab · Multi-Wearable Workout Evaluator'
       }
     };
@@ -1964,11 +2194,27 @@ ${t}
             const pts = Array.from(doc.querySelectorAll('trkpt'));
             if (pts.length < 3) throw new Error('Titik GPX terlalu sedikit.');
             let km = 0, pLat = null, pLon = null, pTs = null, fTs = null, lTs = null, mov = 0;
-            const dPts = [], pSer = [], cSer = [], eSer = [];
+            const dPts = [], pSer = [], cSer = [], eSer = [], hrVals = [], cadVals = [];
+            const readExtNum = (el, names) => {
+              const nodes = el.getElementsByTagName('*');
+              for (let j = 0; j < nodes.length; j++) {
+                const local = (nodes[j].localName || nodes[j].nodeName || '').toLowerCase();
+                if (names.includes(local)) {
+                  const n = parseFloat(nodes[j].textContent);
+                  if (isFinite(n) && n > 0) return n;
+                }
+              }
+              return null;
+            };
             pts.forEach(pt => {
               const lat = parseFloat(pt.getAttribute('lat')), lon = parseFloat(pt.getAttribute('lon'));
               const ele = pt.querySelector('ele') ? parseFloat(pt.querySelector('ele').textContent) : 690;
               const ts = pt.querySelector('time') ? Date.parse(pt.querySelector('time').textContent) : null;
+              const hr = readExtNum(pt, ['hr', 'heartrate']);
+              const rawCad = readExtNum(pt, ['cad', 'cadence', 'runcadence']);
+              const spm = rawCad !== null ? (rawCad < 110 ? Math.round(rawCad * 2) : Math.round(rawCad)) : null;
+              if (hr !== null && hr >= 35 && hr <= 230) hrVals.push(hr);
+              if (spm !== null && spm >= 60 && spm <= 240) cadVals.push(spm);
               if (ts && !fTs) fTs = ts;
               if (ts) lTs = ts;
               let pace = 7.0;
@@ -1981,24 +2227,39 @@ ${t}
                 if (pace < 18.73) mov += dt;
               }
               pLat = lat; pLon = lon; pTs = ts;
-              dPts.push(+km.toFixed(2)); pSer.push(+pace.toFixed(2)); cSer.push(pace > 14 ? 98 : 164); eSer.push(+ele.toFixed(1));
+              dPts.push(+km.toFixed(2)); pSer.push(+pace.toFixed(2)); cSer.push(spm !== null ? spm : (pace > 14 ? 98 : 164)); eSer.push(+ele.toFixed(1));
             });
+            const detectedAvgHr = hrVals.length ? Math.round(hrVals.reduce((a, b) => a + b, 0) / hrVals.length) : null;
+            const detectedMaxHr = hrVals.length ? Math.round(Math.max(...hrVals)) : null;
+            const detectedAvgCad = cadVals.length ? Math.round(cadVals.reduce((a, b) => a + b, 0) / cadVals.length) : 162;
+            const detectedMaxCad = cadVals.length ? Math.round(Math.max(...cadVals)) : 174;
             const elap = (fTs && lTs && lTs > fTs) ? Math.round((lTs - fTs) / 1000) : Math.round(km * 420);
             const finMov = mov > 10 ? Math.round(mov) : elap;
-            const whole = Math.max(1, Math.ceil(km));
+            const fullCount = Math.floor(km);
+            const remKm = km - fullCount;
             const splits = [];
-            for (let k = 1; k <= whole; k++) {
+            for (let k = 1; k <= fullCount; k++) {
               const seg = pSer.filter((_, i) => dPts[i] >= k - 1 && dPts[i] <= k);
               const pSec = Math.round((seg.length ? seg.reduce((a, b) => a + b, 0) / seg.length : 7) * 60);
-              splits.push({ kmLabel: String(k), startKm: k - 1, endKm: Math.min(km, k), paceStr: formatMMSS(pSec), paceSec: pSec, elev: 0 });
+              splits.push({ kmLabel: String(k), startKm: k - 1, endKm: k, paceStr: formatMMSS(pSec), paceSec: pSec, elev: 0 });
             }
-            const minS = Math.min(...splits.map(s => s.paceSec));
-            splits.forEach(s => { if (s.paceSec === minS) s.isFastest = true; });
+            if (remKm >= 0.05 || splits.length === 0) {
+              const startKm = splits.length;
+              const seg = pSer.filter((_, i) => dPts[i] >= startKm);
+              const pSec = Math.round((seg.length ? seg.reduce((a, b) => a + b, 0) / seg.length : 7) * 60);
+              const remLabel = remKm >= 0.05 ? remKm.toFixed(1).replace('.', ',') : km.toFixed(2).replace('.', ',');
+              splits.push({ kmLabel: remLabel, startKm, endKm: km, paceStr: formatMMSS(pSec), paceSec: pSec, elev: 0 });
+            }
+            const eligible = splits.filter(s => (s.endKm - s.startKm) >= 0.85);
+            const pool = eligible.length ? eligible : splits;
+            const minS = Math.min(...pool.map(s => s.paceSec));
+            splits.forEach(s => { if (s.paceSec === minS && pool.includes(s)) s.isFastest = true; });
             sess = {
               id: 'gpx-' + Date.now(), source: 'GPX Import', title: file.name.replace(/\.gpx$/i, ''),
               dateLabel: 'Impor GPX', distKm: Math.max(0.2, km), movingSec: finMov, elapsedSec: Math.max(finMov, elap),
-              avgCad: 162, maxCad: 174, avgHr: 155, avgElev: eSer[0] || 690,
-              calories: estimateCalories(km, finMov, 155), whoop: null, splits,
+              avgCad: detectedAvgCad, maxCad: detectedMaxCad, avgHr: detectedAvgHr, maxHr: detectedMaxHr,
+              hasCadSensor: cadVals.length > 0, avgElev: eSer[0] || 690,
+              calories: estimateCalories(km, finMov, detectedAvgHr), whoop: null, splits,
               distPoints: dPts, paceSeries: pSer, cadSeries: cSer, elevSeries: eSer
             };
           } else if (file.name.toLowerCase().endsWith('.json')) {
@@ -2272,7 +2533,7 @@ ${t}
         const elapsedSec = Math.max(movingSec, parseMMSS(document.getElementById('f-elapsed').value) || movingSec);
         const avgCad = parseInt(document.getElementById('f-cad-avg').value, 10) || 160;
         const maxCad = parseInt(document.getElementById('f-cad-max').value, 10) || Math.max(avgCad, 175);
-        const avgHr = parseInt(document.getElementById('f-hr-avg').value, 10) || 152;
+        const avgHrRaw = parseInt(document.getElementById('f-hr-avg').value, 10); const avgHr = isFinite(avgHrRaw) && avgHrRaw >= 40 ? avgHrRaw : null;
         const avgElev = parseFloat(document.getElementById('f-elev').value) || 690;
         const calInput = parseInt(document.getElementById('f-calories').value, 10) || 0;
         const splitSecs = document.getElementById('f-splits').value.split(',').map(parseMMSS).filter(v => v >= 120 && v <= 1500);
