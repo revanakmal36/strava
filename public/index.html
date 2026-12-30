@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StrideLab — Multi-Wearable Workout Evaluator & VibeFuel Bridge</title>
+  <title>StrideLab — Multi-Wearable Workout Evaluator</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -209,7 +209,7 @@
               StrideLab
             </div>
             <div class="text-[11px] truncate" style="color: var(--ink-secondary);">
-              <span data-i18n="brand_sub">Evaluator Latihan Multi-Perangkat · Sinkron VibeFuel</span>
+              <span data-i18n="brand_sub">Evaluator Latihan Multi-Perangkat</span>
             </div>
           </div>
         </div>
@@ -219,10 +219,6 @@
           <button id="btn-lang-mobile" type="button" aria-label="Ganti bahasa" class="btn-secondary px-2 py-1.5 text-[11px] font-num font-bold inline-flex items-center gap-1.5"><span id="lang-flag-mobile" class="inline-flex shrink-0"></span><span id="lang-label-mobile">ID</span></button>
           <button id="btn-theme-mobile" type="button" aria-label="Ganti tema" class="btn-secondary p-2">
             <i data-lucide="moon" class="h-4 w-4"></i>
-          </button>
-          <button id="btn-add-mobile" type="button" class="btn-primary px-3 py-2 text-xs font-semibold inline-flex items-center gap-1">
-            <i data-lucide="plus" class="h-3.5 w-3.5"></i>
-            <span data-i18n="btn_add_short">Tambah</span>
           </button>
         </div>
       </div>
@@ -257,10 +253,6 @@
             <i data-lucide="moon" class="h-3.5 w-3.5"></i>
             <span id="theme-label">Dark</span>
           </button>
-          <button id="btn-add-desktop" type="button" class="btn-primary px-3.5 py-2 text-xs font-semibold inline-flex items-center gap-1.5">
-            <i data-lucide="scan-line" class="h-3.5 w-3.5"></i>
-            <span data-i18n="btn_scan_input">Pindai / Input</span>
-          </button>
         </div>
       </div>
     </div>
@@ -271,10 +263,8 @@
     <!-- ==================== TAB 1: EVALUATE (HYBRID BENTO COCKPIT) ==================== -->
     <section id="panel-overview" class="space-y-6">
 
-      <!-- Row 1: Asymmetric Bento — Dark Wearable Hero (8 cols) + VibeFuel Calorie Bridge (4 cols) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <!-- Dark Wearable Hero Cockpit (Option B) -->
-        <div class="cockpit-card lg:col-span-8 p-5 sm:p-6 flex flex-col justify-between gap-5">
+      <!-- Row 1: Dark Wearable Hero Cockpit (Full Width) -->
+      <div class="cockpit-card p-5 sm:p-6 flex flex-col justify-between gap-5">
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div class="space-y-1.5 min-w-0">
               <div class="flex flex-wrap items-center gap-2">
@@ -300,11 +290,11 @@
                 </svg>
                 <div class="absolute inset-0 flex flex-col items-center justify-center">
                   <span id="hero-score-num" class="font-num text-xl font-bold text-white leading-none">72</span>
-                  <span class="text-[9px] uppercase tracking-wider mt-0.5" style="color: var(--cockpit-muted);">Score</span>
+                  <span class="text-[9px] uppercase tracking-wider mt-0.5" style="color: var(--cockpit-muted);" data-i18n="score_word">Skor</span>
                 </div>
               </div>
               <div class="sm:hidden">
-                <div class="text-xs font-semibold text-white">Kualitas Sesi</div>
+                <div class="text-xs font-semibold text-white" data-i18n="session_quality">Kualitas Sesi</div>
                 <div id="hero-score-status-sm" class="text-xs" style="color: #a3e635;">Cukup Baik</div>
               </div>
             </div>
@@ -330,94 +320,34 @@
             <div class="cockpit-tile p-3">
               <div id="kpi-4-label" class="text-[11px]" style="color: var(--cockpit-muted);">Active Burn</div>
               <div id="kpi-4-val" class="font-num mt-1 text-lg font-bold" style="color: #fb923c;">348 kcal</div>
-              <div id="kpi-4-sub" class="text-[10px] mt-0.5" style="color: var(--cockpit-muted);">Siap kirim VibeFuel</div>
+              <div id="kpi-4-sub" class="text-[10px] mt-0.5" style="color: var(--cockpit-muted);">Estimasi sesi</div>
             </div>
           </div>
 
           <!-- Quick Session Switcher Strip -->
           <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t" style="border-color: var(--cockpit-border);">
             <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-              <span style="color: var(--cockpit-muted);">Uji profil perangkat:</span>
+              <span style="color: var(--cockpit-muted);" data-i18n="try_profiles">Uji profil perangkat:</span>
               <button data-demo="strava" type="button" class="demo-load-btn rounded-md px-2 py-1 font-semibold bg-white/10 hover:bg-white/20 text-white transition">Strava 5,2K</button>
               <button data-demo="whoop" type="button" class="demo-load-btn rounded-md px-2 py-1 font-semibold bg-white/10 hover:bg-white/20 text-white transition">WHOOP Strain</button>
               <button data-demo="watch" type="button" class="demo-load-btn rounded-md px-2 py-1 font-semibold bg-white/10 hover:bg-white/20 text-white transition">Smartwatch 10K</button>
             </div>
-            <span id="hero-score-status" class="hidden sm:inline text-xs font-semibold" style="color: #a3e635;">Evaluasi: Cukup Baik</span>
-          </div>
-        </div>
-
-        <!-- VibeFuel Calorie Sync Card (Editorial Light — Option C) -->
-        <div class="surface-card lg:col-span-4 p-5 flex flex-col justify-between gap-4">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold tracking-wide" style="color: var(--accent-brand);">VIBEFUEL BRIDGE</span>
-              <span class="font-num text-[11px]" style="color: var(--ink-muted);">macro-mate-chi</span>
-            </div>
-
-            <div>
-              <div class="text-xs" style="color: var(--ink-secondary);">Estimasi Kalori Latihan Aktif</div>
-              <div class="flex items-baseline gap-1.5 mt-1">
-                <span id="vf-kcal-big" class="font-num text-3xl font-bold">348</span>
-                <span class="text-xs font-semibold" style="color: var(--ink-secondary);">kcal</span>
-              </div>
-              <p id="vf-kcal-note" class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);">
-                Dihitung dari jarak, durasi gerak, dan intensitas sesi. Langsung sinkronkan ke log harian VibeFuel.
-              </p>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2 pt-1">
-              <div class="surface-subtle p-2.5">
-                <div class="text-[11px]" style="color: var(--ink-secondary);">Refuel Karbo</div>
-                <div id="vf-carbs" class="font-num text-sm font-bold mt-0.5">45 g</div>
-              </div>
-              <div class="surface-subtle p-2.5">
-                <div class="text-[11px]" style="color: var(--ink-secondary);">Refuel Protein</div>
-                <div id="vf-protein" class="font-num text-sm font-bold mt-0.5">22 g</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="space-y-2">
-            <button id="btn-send-vibefuel" type="button" class="btn-primary w-full py-2.5 px-3 text-xs font-semibold inline-flex items-center justify-center gap-1.5">
-              <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
-              <span data-i18n="btn_send_vf">Kirim Kalori ke VibeFuel</span>
-            </button>
-            <div class="grid grid-cols-2 gap-2">
-              <button id="btn-copy-vf-json" type="button" class="btn-secondary py-2 px-2.5 text-xs font-semibold inline-flex items-center justify-center gap-1">
-                <i data-lucide="copy" class="h-3.5 w-3.5"></i>
-                <span data-i18n="btn_copy_json">Salin JSON</span>
-              </button>
-              <button id="btn-toggle-vf-spec" type="button" class="btn-secondary py-2 px-2.5 text-xs font-semibold inline-flex items-center justify-center gap-1">
-                <i data-lucide="code-2" class="h-3.5 w-3.5"></i>
-                <span data-i18n="btn_bridge_code">Kode Integrasi</span>
+            <div class="flex items-center gap-3">
+              <span id="hero-score-status" class="hidden sm:inline text-xs font-semibold" style="color: #a3e635;">Evaluasi: Cukup Baik</span>
+              <button id="btn-copy-json" type="button" class="rounded-md px-2.5 py-1 text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-white inline-flex items-center gap-1.5 transition">
+                <i data-lucide="copy" class="h-3 w-3"></i>
+                <span data-i18n="btn_copy_json">Salin Data JSON</span>
               </button>
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- Collapsible VibeFuel Integration Spec -->
-      <div id="vf-spec-drawer" class="hidden surface-card p-4 sm:p-5 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="font-display text-sm font-bold">Auto-Receive Snippet untuk VibeFuel (macro-mate-chi.vercel.app)</h2>
-            <p class="text-xs mt-0.5" style="color: var(--ink-secondary);">
-              Saat tombol <strong>Send Workout to VibeFuel</strong> diklik, StrideLab mengirim parameter URL <code>?source=stridelab&amp;calories=...&amp;payload=...</code>. Tempel 8 baris ini di VibeFuel agar kalori langsung terbaca otomatis.
-            </p>
-          </div>
-          <button id="btn-close-vf-spec" type="button" class="btn-secondary p-1.5" aria-label="Tutup">
-            <i data-lucide="x" class="h-4 w-4"></i>
-          </button>
-        </div>
-        <pre id="vf-snippet-code" class="surface-subtle p-3 text-[11px] font-num overflow-x-auto leading-relaxed"></pre>
-      </div>
 
       <!-- Row 2: Coach Evaluation (Fix · Improve · Keep) -->
       <div class="surface-card p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <h2 class="font-display text-base sm:text-lg font-bold">Penilaian Hasil Latihan</h2>
-            <p class="text-xs" style="color: var(--ink-secondary);">Evaluasi otomatis berdasarkan telemetri sesi aktif, standar GPS.gov, dan riset biomekanika NIH/PMC.</p>
+            <h2 class="font-display text-base sm:text-lg font-bold" data-i18n="eval_title">Penilaian Hasil Latihan</h2>
+            <p class="text-xs" style="color: var(--ink-secondary);" data-i18n="eval_sub">Evaluasi otomatis berdasarkan telemetri sesi aktif, standar GPS.gov, dan riset biomekanika NIH/PMC.</p>
           </div>
           <span id="eval-badge" class="font-num text-xs font-semibold px-2.5 py-1 rounded-lg surface-subtle">3 Area Aksi</span>
         </div>
@@ -426,7 +356,7 @@
           <div class="p-4 rounded-xl border" style="border-color: rgba(220, 38, 38, 0.3); background-color: rgba(220, 38, 38, 0.04);">
             <div class="flex items-center gap-2 text-xs font-bold mb-2.5" style="color: var(--accent-fix);">
               <i data-lucide="alert-circle" class="h-4 w-4 shrink-0"></i>
-              PERLU DIPERBAIKI
+              <span data-i18n="coach_fix_h">PERLU DIPERBAIKI</span>
             </div>
             <ul id="coach-fix-list" class="space-y-2 text-xs leading-relaxed list-disc pl-4" style="color: var(--ink-secondary);"></ul>
           </div>
@@ -434,7 +364,7 @@
           <div class="p-4 rounded-xl border" style="border-color: rgba(37, 99, 235, 0.3); background-color: rgba(37, 99, 235, 0.04);">
             <div class="flex items-center gap-2 text-xs font-bold mb-2.5" style="color: var(--accent-pace);">
               <i data-lucide="trending-up" class="h-4 w-4 shrink-0"></i>
-              PERLU DITINGKATKAN
+              <span data-i18n="coach_imp_h">PERLU DITINGKATKAN</span>
             </div>
             <ul id="coach-improve-list" class="space-y-2 text-xs leading-relaxed list-disc pl-4" style="color: var(--ink-secondary);"></ul>
           </div>
@@ -442,7 +372,7 @@
           <div class="p-4 rounded-xl border" style="border-color: rgba(5, 150, 105, 0.3); background-color: rgba(5, 150, 105, 0.04);">
             <div class="flex items-center gap-2 text-xs font-bold mb-2.5" style="color: var(--accent-recovery);">
               <i data-lucide="check-circle-2" class="h-4 w-4 shrink-0"></i>
-              HARUS DIPERTAHANKAN
+              <span data-i18n="coach_keep_h">HARUS DIPERTAHANKAN</span>
             </div>
             <ul id="coach-keep-list" class="space-y-2 text-xs leading-relaxed list-disc pl-4" style="color: var(--ink-secondary);"></ul>
           </div>
@@ -455,19 +385,19 @@
         <div class="surface-card lg:col-span-4 p-5 flex flex-col justify-between gap-4">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <h3 class="font-display text-base font-bold">Split per Kilometer</h3>
-              <span class="text-[11px]" style="color: var(--ink-muted);">Klik untuk sorot</span>
+              <h3 class="font-display text-base font-bold" data-i18n="splits_title">Split per Kilometer</h3>
+              <span class="text-[11px]" style="color: var(--ink-muted);" data-i18n="splits_hint">Klik untuk sorot</span>
             </div>
             <div class="grid grid-cols-12 text-[11px] font-semibold pb-2 border-b px-2" style="color: var(--ink-muted); border-color: var(--border-hairline);">
               <div class="col-span-2">Km</div>
               <div class="col-span-3">Pace</div>
-              <div class="col-span-5">Kecepatan</div>
+              <div class="col-span-5" data-i18n="splits_col_speed">Kecepatan</div>
               <div class="col-span-2 text-right">Elev</div>
             </div>
             <div id="splits-container" class="mt-1.5 space-y-1"></div>
           </div>
 
-          <div id="split-note-box" class="surface-subtle p-3 text-xs leading-relaxed" style="color: var(--ink-secondary);">
+          <div id="split-note-box" class="surface-subtle p-3 text-xs leading-relaxed" style="color: var(--ink-secondary);" data-i18n="splits_default_note">
             Batang lebih panjang berarti kecepatan lebih tinggi. Klik salah satu kilometer untuk memindahkan scrubber grafik.
           </div>
         </div>
@@ -476,12 +406,12 @@
         <div class="surface-card lg:col-span-8 p-5 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
-              <h3 class="font-display text-base font-bold">Inspektor Grafik Tersinkronisasi</h3>
-              <p class="text-xs" style="color: var(--ink-secondary);">Geser jarak untuk memeriksa korelasi Pace, Kadens/HR, dan Elevasi pada titik yang sama.</p>
+              <h3 class="font-display text-base font-bold" data-i18n="inspector_title">Inspektor Grafik Tersinkronisasi</h3>
+              <p class="text-xs" style="color: var(--ink-secondary);" data-i18n="inspector_sub">Geser jarak untuk memeriksa korelasi Pace, Kadens/HR, dan Elevasi pada titik yang sama.</p>
             </div>
             <label class="inline-flex items-center gap-2 text-xs cursor-pointer select-none" style="color: var(--ink-secondary);">
               <input id="toggle-elev-silhouette" type="checkbox" checked class="h-3.5 w-3.5" />
-              <span>Siluet Elevasi</span>
+              <span data-i18n="elev_silhouette">Siluet Elevasi</span>
             </label>
           </div>
 
@@ -489,7 +419,7 @@
           <div class="surface-subtle p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="text-xs font-semibold">Titik:</span>
+                <span class="text-xs font-semibold" data-i18n="scrubber_point">Titik:</span>
                 <span id="scrubber-km-label" class="font-num text-xs font-bold px-2 py-0.5 rounded-md text-white" style="background-color: var(--accent-brand);">3,95 km</span>
               </div>
               <div class="flex flex-wrap items-center gap-3 font-num text-xs">
@@ -506,7 +436,7 @@
           <div class="space-y-4">
             <div>
               <div class="flex justify-between text-xs font-semibold mb-1.5">
-                <span>Pace (/km · atas lebih cepat)</span>
+                <span data-i18n="chart_pace_title">Pace (/km · atas lebih cepat)</span>
                 <span id="chart-pace-avg-label" class="font-num" style="color: var(--accent-pace);">Rata2: 7:48 /km</span>
               </div>
               <div class="relative h-52">
@@ -517,7 +447,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <div class="flex justify-between text-xs font-semibold mb-1.5">
-                  <span id="chart-sec-title">Kadens (lpm)</span>
+                  <span id="chart-sec-title" data-i18n="chart_cad_title">Kadens (lpm)</span>
                   <span id="chart-cad-avg-label" class="font-num" style="color: var(--accent-cadence);">Rata2: 144 lpm</span>
                 </div>
                 <div class="relative h-44">
@@ -526,7 +456,7 @@
               </div>
               <div>
                 <div class="flex justify-between text-xs font-semibold mb-1.5">
-                  <span>Elevasi (m dpl)</span>
+                  <span data-i18n="chart_elev_title">Elevasi (m dpl)</span>
                   <span id="chart-elev-avg-label" class="font-num" style="color: var(--ink-muted);">Rata2: 691 m</span>
                 </div>
                 <div class="relative h-44">
@@ -546,10 +476,10 @@
         <!-- Left (5 cols): Direct Photo / Screenshot OCR Reader -->
         <div class="surface-card lg:col-span-5 p-5 space-y-4">
           <div>
-            <span class="text-[11px] font-bold tracking-wide" style="color: var(--accent-brand);">SCREENSHOT READER (OCR LOKAL)</span>
-            <h2 class="font-display text-lg font-bold mt-1">Baca Data Langsung dari Foto</h2>
-            <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);">
-              Unggah tangkapan layar dari <strong>Strava, WHOOP, Apple Fitness, Garmin, atau Smartwatch</strong>. Teks dibaca langsung di browser lalu otomatis mengisi formulir verifikasi di samping.
+            <span class="text-[11px] font-bold tracking-wide" style="color: var(--accent-brand);" data-i18n="ocr_kicker">SCREENSHOT READER (OCR LOKAL)</span>
+            <h2 class="font-display text-lg font-bold mt-1" data-i18n="ocr_heading">Baca Data Langsung dari Foto</h2>
+            <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);" data-i18n="ocr_desc">
+              Unggah tangkapan layar dari Strava, WHOOP, Apple Fitness, Garmin, atau Smartwatch. Teks dibaca langsung di browser lalu otomatis mengisi formulir verifikasi di samping.
             </p>
           </div>
 
@@ -564,7 +494,7 @@
           <div id="ocr-preview-wrap" class="hidden space-y-3">
             <div class="flex items-center justify-between text-xs">
               <span id="ocr-file-count" class="font-semibold">0 foto dipilih</span>
-              <button id="btn-clear-ocr" type="button" class="text-[11px] font-semibold hover:underline" style="color: var(--accent-fix);">Bersihkan foto</button>
+              <button id="btn-clear-ocr" type="button" class="text-[11px] font-semibold hover:underline" style="color: var(--accent-fix);" data-i18n="ocr_clear">Bersihkan foto</button>
             </div>
             <div id="ocr-thumbs-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
             <div class="space-y-1.5">
@@ -577,23 +507,23 @@
               </div>
             </div>
             <details class="text-xs">
-              <summary class="cursor-pointer font-semibold" style="color: var(--ink-secondary);">Lihat teks mentah hasil OCR</summary>
+              <summary class="cursor-pointer font-semibold" style="color: var(--ink-secondary);" data-i18n="ocr_raw_summary">Lihat teks mentah hasil OCR</summary>
               <pre id="ocr-raw-output" class="mt-2 surface-subtle p-2.5 text-[11px] font-num whitespace-pre-wrap max-h-36 overflow-y-auto"></pre>
             </details>
           </div>
 
           <!-- File Import (GPX / TCX / CSV / JSON) -->
           <div class="pt-4 border-t space-y-2.5" style="border-color: var(--border-hairline);">
-            <div class="text-xs font-bold">Atau Impor File Data (.GPX / .TCX / .CSV / .JSON)</div>
+            <div class="text-xs font-bold" data-i18n="file_import_title">Atau Impor File Data (.GPX / .TCX / .CSV / .JSON)</div>
             <div class="flex flex-wrap gap-2">
               <label for="file-import-input" class="btn-secondary flex-1 py-2 px-3 text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer">
                 <i data-lucide="file-up" class="h-3.5 w-3.5"></i>
-                Pilih File Aktivitas
+                <span data-i18n="btn_choose_file">Pilih File Aktivitas</span>
                 <input id="file-import-input" type="file" accept=".gpx,.tcx,.csv,.json" class="hidden" />
               </label>
               <button id="btn-download-sample-gpx" type="button" class="btn-secondary py-2 px-3 text-xs font-semibold inline-flex items-center gap-1.5">
                 <i data-lucide="download" class="h-3.5 w-3.5"></i>
-                Contoh GPX
+                <span data-i18n="btn_sample_gpx">Contoh GPX</span>
               </button>
             </div>
           </div>
@@ -603,8 +533,8 @@
         <div class="surface-card lg:col-span-7 p-5 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
-              <h2 class="font-display text-lg font-bold">Formulir Verifikasi &amp; Input Manual</h2>
-              <p class="text-xs" style="color: var(--ink-secondary);">Pilih sumber perangkat, cek atau isi angka, lalu klik <strong>Save &amp; Evaluate</strong>.</p>
+              <h2 class="font-display text-lg font-bold" data-i18n="form_title">Formulir Verifikasi &amp; Input Manual</h2>
+              <p class="text-xs" style="color: var(--ink-secondary);" data-i18n="form_sub">Pilih sumber perangkat, cek atau isi angka, lalu klik Simpan &amp; Evaluasi Latihan.</p>
             </div>
             <div class="flex flex-wrap gap-1.5" id="source-selector-group">
               <button type="button" data-src="Strava" class="source-pill active rounded-lg px-2.5 py-1 text-xs font-semibold">Strava</button>
@@ -615,37 +545,37 @@
 
           <form id="workout-input-form" class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
             <div class="col-span-2 sm:col-span-2">
-              <label for="f-title" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);">Nama Latihan</label>
+              <label for="f-title" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);" data-i18n="f_title_lbl">Nama Latihan</label>
               <input id="f-title" type="text" value="Morning Tempo Run" required class="field-input w-full px-3 py-2" />
             </div>
             <div class="col-span-2 sm:col-span-1">
-              <label for="f-calories" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);">Kalori Aktif (kcal · opsional)</label>
-              <input id="f-calories" type="number" min="0" max="5000" placeholder="Auto-hitung" class="field-input w-full px-3 py-2 font-num" />
+              <label for="f-calories" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);" data-i18n="f_cal_lbl">Kalori Aktif (kcal · opsional)</label>
+              <input id="f-calories" type="number" min="0" max="5000" placeholder="Auto-hitung" data-i18n-placeholder="f_cal_ph" class="field-input w-full px-3 py-2 font-num" />
             </div>
 
             <div>
-              <label for="f-dist" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);">Jarak (km)</label>
+              <label for="f-dist" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);" data-i18n="f_dist_lbl">Jarak (km)</label>
               <input id="f-dist" type="number" step="0.01" min="0" max="200" value="5.0" required class="field-input w-full px-3 py-2 font-num" />
             </div>
             <div>
-              <label for="f-moving" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);">Waktu Bergerak (MM:SS)</label>
+              <label for="f-moving" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);" data-i18n="f_mov_lbl">Waktu Bergerak (MM:SS)</label>
               <input id="f-moving" type="text" value="34:15" required class="field-input w-full px-3 py-2 font-num" />
             </div>
             <div>
-              <label for="f-elapsed" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);">Waktu Total (MM:SS)</label>
+              <label for="f-elapsed" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);" data-i18n="f_elap_lbl">Waktu Total (MM:SS)</label>
               <input id="f-elapsed" type="text" value="35:00" required class="field-input w-full px-3 py-2 font-num" />
             </div>
 
             <div>
-              <label for="f-cad-avg" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);">Kadens Rata2 (lpm)</label>
+              <label for="f-cad-avg" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);" data-i18n="f_cad_avg_lbl">Kadens Rata2 (lpm)</label>
               <input id="f-cad-avg" type="number" min="60" max="230" value="162" class="field-input w-full px-3 py-2 font-num" />
             </div>
             <div>
-              <label for="f-cad-max" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);">Kadens Maks (lpm)</label>
+              <label for="f-cad-max" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);" data-i18n="f_cad_max_lbl">Kadens Maks (lpm)</label>
               <input id="f-cad-max" type="number" min="60" max="240" value="178" class="field-input w-full px-3 py-2 font-num" />
             </div>
             <div>
-              <label for="f-hr-avg" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);">Avg Heart Rate (bpm)</label>
+              <label for="f-hr-avg" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);" data-i18n="f_hr_lbl">Detak Jantung Rata2 (bpm)</label>
               <input id="f-hr-avg" type="number" min="40" max="220" value="154" class="field-input w-full px-3 py-2 font-num" />
             </div>
 
@@ -670,11 +600,11 @@
             </div>
 
             <div class="col-span-2 sm:col-span-2">
-              <label for="f-splits" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);">Split per Km (pisah koma, opsional)</label>
+              <label for="f-splits" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);" data-i18n="f_splits_lbl">Split per Km (pisah koma, opsional)</label>
               <input id="f-splits" type="text" value="7:05, 6:55, 6:50, 6:45, 6:40" class="field-input w-full px-3 py-2 font-num" />
             </div>
             <div class="col-span-2 sm:col-span-1">
-              <label for="f-elev" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);">Elevasi Rata2 (m)</label>
+              <label for="f-elev" class="block text-[11px] font-semibold mb-1" style="color: var(--ink-secondary);" data-i18n="f_elev_lbl">Elevasi Rata2 (m)</label>
               <input id="f-elev" type="number" value="690" class="field-input w-full px-3 py-2 font-num" />
             </div>
 
@@ -695,8 +625,8 @@
       <div class="surface-card p-5 space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <h3 class="font-display text-base font-bold">Riwayat Sesi Tersimpan</h3>
-            <p class="text-xs" style="color: var(--ink-secondary);">Pilih sesi mana saja untuk membuka evaluasi, grafik, dan kirim kalorinya ke VibeFuel.</p>
+            <h3 class="font-display text-base font-bold" data-i18n="hist_title">Riwayat Sesi Tersimpan</h3>
+            <p class="text-xs" style="color: var(--ink-secondary);" data-i18n="hist_sub">Pilih sesi mana saja untuk membuka evaluasi dan grafik telemetrinya.</p>
           </div>
           <span id="history-count" class="font-num text-xs font-semibold px-2.5 py-1 rounded-lg surface-subtle">1 sesi</span>
         </div>
@@ -710,34 +640,34 @@
       <div class="surface-card p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <h2 class="font-display text-lg font-bold">Simulator Sinyal GPS 1 Hz vs Filter Smoothing</h2>
-            <p class="text-xs mt-0.5" style="color: var(--ink-secondary);">Uji pengaruh error multipath (4,9 m standar GPS.gov hingga 12 m area urban/kanopi) terhadap lonjakan grafik Pace.</p>
+            <h2 class="font-display text-lg font-bold" data-i18n="lab_gps_title">Simulator Sinyal GPS 1 Hz vs Filter Smoothing</h2>
+            <p class="text-xs mt-0.5" style="color: var(--ink-secondary);" data-i18n="lab_gps_sub">Uji pengaruh error multipath (4,9 m standar GPS.gov hingga 12 m area urban/kanopi) terhadap lonjakan grafik Pace.</p>
           </div>
           <button id="btn-resample-gps" type="button" class="btn-secondary px-3 py-2 text-xs font-semibold inline-flex items-center gap-1.5">
             <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
-            Acak Noise GPS
+            <span data-i18n="lab_resample">Acak Noise GPS</span>
           </button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 surface-subtle p-4">
           <div class="space-y-1.5">
-            <label for="sim-scenario" class="block text-xs font-semibold">Skenario Gerak</label>
+            <label for="sim-scenario" class="block text-xs font-semibold" data-i18n="lab_scen_lbl">Skenario Gerak</label>
             <select id="sim-scenario" class="field-input w-full px-3 py-2 text-xs">
-              <option value="runwalk">Interval Lari-Jalan (Pola Foto 5,2 km)</option>
-              <option value="steady">Lari Stabil Konstan (6:30 /km)</option>
-              <option value="stop">Berhenti Mendadak (&gt; 18:44 /km)</option>
+              <option value="runwalk" data-i18n="lab_scen_rw">Interval Lari-Jalan (Pola Foto 5,2 km)</option>
+              <option value="steady" data-i18n="lab_scen_st">Lari Stabil Konstan (6:30 /km)</option>
+              <option value="stop" data-i18n="lab_scen_sp">Berhenti Mendadak (&gt; 18:44 /km)</option>
             </select>
           </div>
           <div class="space-y-1.5">
             <div class="flex justify-between text-xs font-semibold">
-              <label for="sim-noise">Error Posisi GPS</label>
+              <label for="sim-noise" data-i18n="lab_noise_lbl">Error Posisi GPS</label>
               <span id="sim-noise-val" class="font-num" style="color: var(--accent-brand);">±5,0 m</span>
             </div>
             <input id="sim-noise" type="range" min="0" max="12" step="0.5" value="5" class="w-full h-2 cursor-pointer" />
           </div>
           <div class="space-y-1.5">
             <div class="flex justify-between text-xs font-semibold">
-              <label for="sim-smooth">Jendela Smoothing</label>
+              <label for="sim-smooth" data-i18n="lab_smooth_lbl">Jendela Smoothing</label>
               <span id="sim-smooth-val" class="font-num" style="color: var(--accent-pace);">5 dtk</span>
             </div>
             <input id="sim-smooth" type="range" min="1" max="15" step="1" value="5" class="w-full h-2 cursor-pointer" />
@@ -746,15 +676,15 @@
 
         <div class="grid grid-cols-3 gap-3 font-num">
           <div class="surface-subtle p-3">
-            <div class="text-[11px] font-sans" style="color: var(--ink-secondary);">Error Pace Mentah</div>
+            <div class="text-[11px] font-sans" style="color: var(--ink-secondary);" data-i18n="lab_stat_raw">Error Pace Mentah</div>
             <div id="sim-stat-raw" class="text-sm sm:text-base font-bold mt-0.5" style="color: var(--accent-fix);">±2:10 /km</div>
           </div>
           <div class="surface-subtle p-3">
-            <div class="text-[11px] font-sans" style="color: var(--ink-secondary);">Error Terfilter</div>
+            <div class="text-[11px] font-sans" style="color: var(--ink-secondary);" data-i18n="lab_stat_sm">Error Terfilter</div>
             <div id="sim-stat-smooth" class="text-sm sm:text-base font-bold mt-0.5" style="color: var(--accent-pace);">±0:42 /km</div>
           </div>
           <div class="surface-subtle p-3">
-            <div class="text-[11px] font-sans" style="color: var(--ink-secondary);">Drop &gt; 18:44 /km</div>
+            <div class="text-[11px] font-sans" style="color: var(--ink-secondary);" data-i18n="lab_stat_dr">Drop &gt; 18:44 /km</div>
             <div id="sim-stat-drops" class="text-sm sm:text-base font-bold mt-0.5" style="color: var(--accent-caution);">0 titik</div>
           </div>
         </div>
@@ -768,18 +698,18 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="surface-card p-5 space-y-4">
           <div>
-            <h3 class="font-display text-base font-bold">Sensitivitas Hiperbolik: Pace = 1000 / (60 × v)</h3>
-            <p class="text-xs mt-0.5" style="color: var(--ink-secondary);">Penurunan 0,4 m/dtk saat melambat menjatuhkan grafik jauh lebih curam dibanding saat lari cepat.</p>
+            <h3 class="font-display text-base font-bold" data-i18n="hyp_title">Sensitivitas Hiperbolik: Pace = 1000 / (60 × v)</h3>
+            <p class="text-xs mt-0.5" style="color: var(--ink-secondary);" data-i18n="hyp_sub">Penurunan 0,4 m/dtk saat melambat menjatuhkan grafik jauh lebih curam dibanding saat lari cepat.</p>
           </div>
           <div class="surface-subtle p-3.5 space-y-2">
             <div class="flex justify-between text-xs font-semibold">
-              <label for="hyp-v-slider">Kecepatan (v)</label>
+              <label for="hyp-v-slider" data-i18n="hyp_v_lbl">Kecepatan (v)</label>
               <span id="hyp-v-label" class="font-num" style="color: var(--accent-brand);">1,50 m/dtk</span>
             </div>
             <input id="hyp-v-slider" type="range" min="0.8" max="4.5" step="0.05" value="1.5" class="w-full h-2 cursor-pointer" />
             <div class="flex justify-between font-num text-xs pt-1">
               <span>Pace: <strong id="hyp-pace-val">11:07 /km</strong></span>
-              <span>Jika v turun 0,4: <strong id="hyp-drop-val" style="color: var(--accent-fix);">+4:02 /km</strong></span>
+              <span><span data-i18n="hyp_drop_lbl">Jika v turun 0,4:</span> <strong id="hyp-drop-val" style="color: var(--accent-fix);">+4:02 /km</strong></span>
             </div>
           </div>
           <div class="relative h-52">
@@ -791,8 +721,8 @@
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <h3 class="font-display text-base font-bold">Metronom &amp; Zona Kadens</h3>
-                <p class="text-xs mt-0.5" style="color: var(--ink-secondary);">Acuan biomekanika NIH PMC12222555 &amp; PMC12440572.</p>
+                <h3 class="font-display text-base font-bold" data-i18n="metro_title">Metronom &amp; Zona Kadens</h3>
+                <p class="text-xs mt-0.5" style="color: var(--ink-secondary);" data-i18n="metro_sub">Acuan biomekanika NIH PMC12222555 &amp; PMC12440572.</p>
               </div>
               <button id="btn-metronome" type="button" class="btn-primary px-3 py-2 text-xs font-semibold inline-flex items-center gap-1.5">
                 <i data-lucide="volume-2" class="h-3.5 w-3.5"></i>
@@ -802,17 +732,17 @@
 
             <div class="surface-subtle p-3.5 space-y-2">
               <div class="flex justify-between text-xs font-semibold">
-                <label for="cad-slider">Target Kadens</label>
+                <label for="cad-slider" data-i18n="metro_target">Target Kadens</label>
                 <span id="cad-val" class="font-num font-bold" style="color: var(--accent-cadence);">144 lpm</span>
               </div>
               <input id="cad-slider" type="range" min="90" max="190" step="1" value="144" class="w-full h-2 cursor-pointer" />
               <div class="flex justify-between text-xs pt-1">
-                <span>Zona: <strong id="cad-zone">Transisi / Lari Santai</strong></span>
-                <span class="font-num">Langkah: <strong id="cad-stride">0,89 m</strong></span>
+                <span><span data-i18n="metro_zone_lbl">Zona:</span> <strong id="cad-zone">Transisi / Lari Santai</strong></span>
+                <span class="font-num"><span data-i18n="metro_stride_lbl">Langkah:</span> <strong id="cad-stride">0,89 m</strong></span>
               </div>
             </div>
 
-            <p id="cad-note" class="text-xs leading-relaxed" style="color: var(--ink-secondary);">
+            <p id="cad-note" class="text-xs leading-relaxed" style="color: var(--ink-secondary);" data-i18n="metro_note">
               Kenaikan kadens 5–10% dari baseline rendah terbukti menurunkan gaya reaksi tanah vertikal dan stres lutut/tibia.
             </p>
           </div>
@@ -834,50 +764,49 @@
     <!-- ==================== TAB 4: VERIFIED SCIENCE & STANDARDS ==================== -->
     <section id="panel-refs" class="hidden space-y-4">
       <div class="surface-card p-5">
-        <h2 class="font-display text-lg font-bold">Referensi Ilmiah &amp; Standar Teknis</h2>
-        <p class="text-xs mt-1" style="color: var(--ink-secondary);">Seluruh ambang evaluasi Pace, GPS, Kadens, dan Elevasi pada StrideLab bersumber dari dokumentasi resmi dan jurnal peer-reviewed berikut.</p>
+        <h2 class="font-display text-lg font-bold" data-i18n="refs_title">Referensi Ilmiah &amp; Standar Teknis</h2>
+        <p class="text-xs mt-1" style="color: var(--ink-secondary);" data-i18n="refs_sub">Seluruh ambang evaluasi Pace, GPS, Kadens, dan Elevasi pada StrideLab bersumber dari dokumentasi resmi dan jurnal peer-reviewed berikut.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <a href="https://www.gps.gov/gps-accuracy" target="_blank" rel="noopener noreferrer" class="surface-card p-4 hover:opacity-90 transition block">
-          <div class="text-[11px] font-bold" style="color: var(--accent-pace);">STANDAR NASIONAL · GPS.GOV / NOAA</div>
-          <div class="font-display text-sm font-bold mt-1">GPS Accuracy Specification (4,9 m Open Sky)</div>
-          <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);">Akurasi horizontal GPS smartphone di langit terbuka berada dalam radius 4,9 m (16 ft) dan menurun di dekat bangunan atau pepohonan.</p>
+          <div class="text-[11px] font-bold" style="color: var(--accent-pace);" data-i18n="ref1_k">STANDAR NASIONAL · GPS.GOV / NOAA</div>
+          <div class="font-display text-sm font-bold mt-1">GPS Accuracy Specification (4.9 m Open Sky)</div>
+          <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);" data-i18n="ref1_p">Akurasi horizontal GPS smartphone di langit terbuka berada dalam radius 4,9 m (16 ft) dan menurun di dekat bangunan atau pepohonan.</p>
         </a>
         <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6638960/" target="_blank" rel="noopener noreferrer" class="surface-card p-4 hover:opacity-90 transition block">
-          <div class="text-[11px] font-bold" style="color: var(--accent-recovery);">JURNAL PLOS ONE · NIH PMC6638960</div>
+          <div class="text-[11px] font-bold" style="color: var(--accent-recovery);" data-i18n="ref2_k">JURNAL PLOS ONE · NIH PMC6638960</div>
           <div class="font-display text-sm font-bold mt-1">Merry &amp; Bettinger (2019) — Smartphone GPS Multipath Error</div>
-          <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);">Kesalahan posisi GPS ponsel di lingkungan urban/kanopi pohon mencapai 7–13 m (RMSE 7,42 m ± 0,90 m).</p>
+          <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);" data-i18n="ref2_p">Kesalahan posisi GPS ponsel di lingkungan urban/kanopi pohon mencapai 7–13 m (RMSE 7,42 m ± 0,90 m).</p>
         </a>
         <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7039468/" target="_blank" rel="noopener noreferrer" class="surface-card p-4 hover:opacity-90 transition block">
-          <div class="text-[11px] font-bold" style="color: var(--accent-recovery);">JURNAL IJES · NIH PMC7039468 &amp; PMC8064559</div>
+          <div class="text-[11px] font-bold" style="color: var(--accent-recovery);" data-i18n="ref3_k">JURNAL IJES · NIH PMC7039468 &amp; PMC8064559</div>
           <div class="font-display text-sm font-bold mt-1">Instantaneous GPS Velocity Error &amp; Moving Average Smoothing</div>
-          <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);">Kecepatan sesaat GPS memiliki error inheren (tipikal 1,01 km/jam di 10 Hz) sehingga membutuhkan filter perataan agar tidak melonjak ekstrem.</p>
+          <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);" data-i18n="ref3_p">Kecepatan sesaat GPS memiliki error inheren (tipikal 1,01 km/jam di 10 Hz) sehingga membutuhkan filter perataan agar tidak melonjak ekstrem.</p>
         </a>
         <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12440572/" target="_blank" rel="noopener noreferrer" class="surface-card p-4 hover:opacity-90 transition block">
-          <div class="text-[11px] font-bold" style="color: var(--accent-cadence);">BIOMEKANIKA 2025 · NIH PMC12440572 &amp; PMC12222555</div>
+          <div class="text-[11px] font-bold" style="color: var(--accent-cadence);" data-i18n="ref4_k">BIOMEKANIKA 2025 · NIH PMC12440572 &amp; PMC12222555</div>
           <div class="font-display text-sm font-bold mt-1">Running Cadence, Impact Loading &amp; Injury Prevention</div>
-          <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);">Peningkatan kadens 5–10% menurunkan beban impak vertikal lutut/tibia; pelari berpengalaman rata-rata berada di 169–178 lpm.</p>
+          <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);" data-i18n="ref4_p">Peningkatan kadens 5–10% menurunkan beban impak vertikal lutut/tibia; pelari berpengalaman rata-rata berada di 169–178 lpm.</p>
         </a>
         <a href="https://support.strava.com/id/articles/15401804-perhitungan-waktu-bergerak-kecepatan-dan-pace" target="_blank" rel="noopener noreferrer" class="surface-card p-4 hover:opacity-90 transition block">
-          <div class="text-[11px] font-bold" style="color: var(--accent-brand);">DOKUMENTASI RESMI STRAVA</div>
+          <div class="text-[11px] font-bold" style="color: var(--accent-brand);" data-i18n="ref5_k">DOKUMENTASI RESMI STRAVA</div>
           <div class="font-display text-sm font-bold mt-1">Moving Time, Elapsed Time, Pace &amp; Best Efforts</div>
-          <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);">Waktu Bergerak menyaring jeda otomatis berbasis ambang GPS; Segmen dan Usaha Terbaik selalu memakai Waktu Total.</p>
+          <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);" data-i18n="ref5_p">Waktu Bergerak menyaring jeda otomatis berbasis ambang GPS; Segmen dan Usaha Terbaik selalu memakai Waktu Total.</p>
         </a>
         <a href="https://support.strava.com/id/articles/15401909-elevasi" target="_blank" rel="noopener noreferrer" class="surface-card p-4 hover:opacity-90 transition block">
-          <div class="text-[11px] font-bold" style="color: var(--accent-brand);">DOKUMENTASI RESMI STRAVA</div>
+          <div class="text-[11px] font-bold" style="color: var(--accent-brand);" data-i18n="ref6_k">DOKUMENTASI RESMI STRAVA</div>
           <div class="font-display text-sm font-bold mt-1">Elevation Basemap &amp; Barometric Altimeter Correction</div>
-          <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);">Strava mencocokkan jalur GPS ke Elevation Basemap komunitas untuk mengganti sinyal elevasi vertikal GPS yang kurang stabil.</p>
+          <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);" data-i18n="ref6_p">Strava mencocokkan jalur GPS ke Elevation Basemap komunitas untuk mengganti sinyal elevasi vertikal GPS yang kurang stabil.</p>
         </a>
       </div>
     </section>
   </main>
 
-  <footer class="mx-auto max-w-6xl px-4 py-6 text-center text-[11px] border-t mt-8" style="color: var(--ink-muted); border-color: var(--border-hairline);">
-    StrideLab · Multi-Wearable Workout Evaluator · Connected to VibeFuel (macro-mate-chi.vercel.app)
+  <footer class="mx-auto max-w-6xl px-4 py-6 text-center text-[11px] border-t mt-8" style="color: var(--ink-muted); border-color: var(--border-hairline);" data-i18n="footer_text">
+    StrideLab · Evaluator Latihan Multi-Perangkat
   </footer>
 
   <script>
-    const VIBEFUEL_URL = 'https://macro-mate-chi.vercel.app/';
     const STORAGE_KEY = 'stridelab_v2_sessions';
 
     // ==================== HELPERS ====================
@@ -1067,8 +996,16 @@
       } catch {}
     }
 
+    function fmtNum(val, dec = 2) {
+      const s = Number(val).toFixed(dec);
+      return currentLang === 'id' ? s.replace('.', ',') : s;
+    }
+    function cadUnit() { return currentLang === 'id' ? 'lpm' : 'spm'; }
+
     // ==================== EVALUATION ENGINE ====================
     function evaluateWorkout(s) {
+      const isEn = currentLang === 'en';
+      const u = cadUnit();
       const fixes = [], improves = [], keeps = [];
       let score = 86;
 
@@ -1080,69 +1017,102 @@
       const slowest = fullSplits.length ? Math.max(...fullSplits) : fastest;
       const spread = slowest - fastest;
 
-      // WHOOP specific evaluation if present
       if (s.whoop) {
         const { recovery, strain, hrv, sleep } = s.whoop;
         if (recovery < 34 && strain > 14) {
           score -= 12;
-          fixes.push(`Recovery merah (${recovery}%) dengan Strain tinggi (${strain}): turunkan intensitas 24 jam ke depan untuk mencegah overtraining.`);
+          fixes.push(isEn
+            ? `Red recovery (${recovery}%) paired with high Strain (${strain}): reduce intensity for the next 24 hours to avoid overtraining.`
+            : `Recovery merah (${recovery}%) dengan Strain tinggi (${strain}): turunkan intensitas 24 jam ke depan untuk mencegah overtraining.`);
         } else if (recovery >= 67) {
-          keeps.push(`Recovery hijau (${recovery}%, HRV ${hrv} ms, Sleep ${sleep}%): kesiapan fisiologis optimal untuk menampung Strain ${strain}.`);
+          keeps.push(isEn
+            ? `Green recovery (${recovery}%, HRV ${hrv} ms, Sleep ${sleep}%): strong physiological readiness to absorb Strain ${strain}.`
+            : `Recovery hijau (${recovery}%, HRV ${hrv} ms, Sleep ${sleep}%): kesiapan fisiologis optimal untuk menampung Strain ${strain}.`);
         } else {
-          improves.push(`Recovery kuning (${recovery}%): jaga Strain di zona moderat (10–13) dan tambah durasi tidur 30–45 menit.`);
+          improves.push(isEn
+            ? `Yellow recovery (${recovery}%): keep Strain in a moderate zone (10–13) and add 30–45 minutes of sleep.`
+            : `Recovery kuning (${recovery}%): jaga Strain di zona moderat (10–13) dan tambah durasi tidur 30–45 menit.`);
         }
       }
 
       if (pauseSec >= 45 || dropPaceCount >= 3) {
         score -= 10;
-        fixes.push(`Jeda berhenti ${formatMMSS(pauseSec)} dengan ${dropPaceCount} titik drop pace (> 18:44 /km). Ganti berhenti total dengan jalan cepat berirama agar ritme jantung stabil.`);
+        fixes.push(isEn
+          ? `Stopped time of ${formatMMSS(pauseSec)} with ${dropPaceCount} pace drop points (> 18:44 /km). Replace full stops with a brisk rhythmic walk to keep heart rate steady.`
+          : `Jeda berhenti ${formatMMSS(pauseSec)} dengan ${dropPaceCount} titik drop pace (> 18:44 /km). Ganti berhenti total dengan jalan cepat berirama agar ritme jantung stabil.`);
       } else {
-        keeps.push(`Kontinuitas gerak solid: total jeda hanya ${formatMMSS(pauseSec)} dari durasi keseluruhan.`);
+        keeps.push(isEn
+          ? `Solid movement continuity: total stopped time was only ${formatMMSS(pauseSec)} across the session.`
+          : `Kontinuitas gerak solid: total jeda hanya ${formatMMSS(pauseSec)} dari durasi keseluruhan.`);
       }
 
       if (spread > 70) {
         score -= 10;
-        fixes.push(`Selisih split terlalu lebar (${formatMMSS(spread)} /km antara tercepat ${formatMMSS(fastest)} dan terlambat ${formatMMSS(slowest)}). Kurangi akselerasi mendadak di pertengahan rute.`);
-        improves.push(`Latih even pace atau negative split dengan target variasi antar-kilometer di bawah 30 detik.`);
+        fixes.push(isEn
+          ? `Split variance is too wide (${formatMMSS(spread)} /km between fastest ${formatMMSS(fastest)} and slowest ${formatMMSS(slowest)}). Avoid sudden mid-route surges.`
+          : `Selisih split terlalu lebar (${formatMMSS(spread)} /km antara tercepat ${formatMMSS(fastest)} dan terlambat ${formatMMSS(slowest)}). Kurangi akselerasi mendadak di pertengahan rute.`);
+        improves.push(isEn
+          ? `Practise even pacing or a slight negative split, aiming for under 30 seconds variance per kilometre.`
+          : `Latih even pace atau negative split dengan target variasi antar-kilometer di bawah 30 detik.`);
       } else if (spread > 35) {
         score -= 4;
-        improves.push(`Rapatkan variasi split (${formatMMSS(spread)} /km) mendekati 20–25 detik agar energi di kilometer akhir tetap terjaga.`);
+        improves.push(isEn
+          ? `Tighten split spread (${formatMMSS(spread)} /km) towards 20–25 seconds to preserve energy for the final kilometres.`
+          : `Rapatkan variasi split (${formatMMSS(spread)} /km) mendekati 20–25 detik agar energi di kilometer akhir tetap terjaga.`);
       } else {
-        keeps.push(`Pacing sangat merata: selisih antar-kilometer hanya ${formatMMSS(spread)} /km.`);
+        keeps.push(isEn
+          ? `Consistent pacing throughout: split spread stayed within ${formatMMSS(spread)} /km.`
+          : `Pacing sangat merata: selisih antar-kilometer hanya ${formatMMSS(spread)} /km.`);
       }
 
       if (dropCadCount >= 4) {
-        fixes.push(`Terdeteksi ${dropCadCount} titik kadens di bawah 100 lpm akibat fase jalan mendadak atau ayunan tangan terhenti.`);
+        fixes.push(isEn
+          ? `Detected ${dropCadCount} cadence drops below 100 ${u}, caused by abrupt walk transitions or paused arm swing.`
+          : `Terdeteksi ${dropCadCount} titik kadens di bawah 100 ${u} akibat fase jalan mendadak atau ayunan tangan terhenti.`);
       }
 
       if (s.avgCad < 160) {
         score -= 8;
         const tLow = Math.min(172, Math.round(s.avgCad * 1.05));
         const tHigh = Math.min(178, Math.round(s.avgCad * 1.10));
-        improves.push(`Naikkan kadens rata-rata 5–10% dari ${s.avgCad} lpm menuju ${tLow}–${tHigh} lpm (NIH PMC12440572) untuk menekan beban impak lutut dan tibia.`);
+        improves.push(isEn
+          ? `Raise average cadence by 5–10% from ${s.avgCad} ${u} towards ${tLow}–${tHigh} ${u} (NIH PMC12440572) to lower knee and tibial impact.`
+          : `Naikkan kadens rata-rata 5–10% dari ${s.avgCad} ${u} menuju ${tLow}–${tHigh} ${u} (NIH PMC12440572) untuk menekan beban impak lutut dan tibia.`);
       } else if (s.avgCad < 170) {
-        improves.push(`Kadens rata-rata ${s.avgCad} lpm sudah baik; dorong bertahap mendekati 170–175 lpm untuk efisiensi langkah lebih tinggi.`);
+        improves.push(isEn
+          ? `Average cadence of ${s.avgCad} ${u} is solid; build gradually towards 170–175 ${u} for better stride efficiency.`
+          : `Kadens rata-rata ${s.avgCad} ${u} sudah baik; dorong bertahap mendekati 170–175 ${u} untuk efisiensi langkah lebih tinggi.`);
       } else {
-        keeps.push(`Kadens rata-rata ${s.avgCad} lpm masuk zona efisien pelari berpengalaman (169–178 lpm, NIH PMC12222555).`);
+        keeps.push(isEn
+          ? `Average cadence of ${s.avgCad} ${u} sits inside the experienced runner efficiency range (169–178 ${u}, NIH PMC12222555).`
+          : `Kadens rata-rata ${s.avgCad} ${u} masuk zona efisien pelari berpengalaman (169–178 ${u}, NIH PMC12222555).`);
       }
 
-      if (s.maxCad >= 170) keeps.push(`Kadens puncak ${s.maxCad} lpm menunjukkan tubuh sudah mampu menjaga ritme kaki cepat saat berlari penuh.`);
-      if (fastest <= 390) keeps.push(`Kecepatan puncak kuat (Split tercepat ${formatMMSS(fastest)} /km) — bagus dijadikan acuan sesi interval.`);
-      if (s.distKm >= 5) keeps.push(`Volume jarak ${s.distKm.toFixed(1).replace('.', ',')} km membangun fondasi daya tahan aerobik dengan baik.`);
+      if (s.maxCad >= 170) keeps.push(isEn
+        ? `Peak cadence of ${s.maxCad} ${u} confirms strong leg turnover when running at full stride.`
+        : `Kadens puncak ${s.maxCad} ${u} menunjukkan tubuh sudah mampu menjaga ritme kaki cepat saat berlari penuh.`);
+      if (fastest <= 390) keeps.push(isEn
+        ? `Strong peak speed (fastest split ${formatMMSS(fastest)} /km), useful as a benchmark for interval sessions.`
+        : `Kecepatan puncak kuat (Split tercepat ${formatMMSS(fastest)} /km) — bagus dijadikan acuan sesi interval.`);
+      if (s.distKm >= 5) keeps.push(isEn
+        ? `Session volume of ${fmtNum(s.distKm, 1)} km builds a solid aerobic endurance base.`
+        : `Volume jarak ${fmtNum(s.distKm, 1)} km membangun fondasi daya tahan aerobik dengan baik.`);
 
-      if (!fixes.length) fixes.push('Tidak ada anomali kritis. Pastikan kunci GPS penuh sebelum memulai agar 200 m awal bebas multipath error.');
-      if (!improves.length) improves.push('Tambahkan 1 sesi tempo run per minggu untuk meningkatkan efisiensi kecepatan di zona aerobik atas.');
+      if (!fixes.length) fixes.push(isEn
+        ? 'No critical anomalies detected. Wait for full GPS lock before starting so the first 200 m stay free of multipath drift.'
+        : 'Tidak ada anomali kritis. Pastikan kunci GPS penuh sebelum memulai agar 200 m awal bebas multipath error.');
+      if (!improves.length) improves.push(isEn
+        ? 'Add one weekly tempo run to sharpen speed efficiency in your upper aerobic zone.'
+        : 'Tambahkan 1 sesi tempo run per minggu untuk meningkatkan efisiensi kecepatan di zona aerobik atas.');
 
       score = Math.max(42, Math.min(98, score));
       return { score, fixes, improves, keeps, fastest };
     }
 
-    // ==================== VIBEFUEL PAYLOAD & BRIDGE ====================
-    function getVibeFuelPayload(s) {
+    // ==================== STANDARDISED WORKOUT DATA EXPORT ====================
+    function getWorkoutDataPayload(s) {
       const kcal = s.calories || estimateCalories(s.distKm, s.movingSec, s.avgHr);
       const durMin = Math.round(s.movingSec / 60);
-      const carbsG = Math.round(Math.max(20, Math.min(90, durMin * 1.1)));
-      const proteinG = Math.round(Math.max(18, Math.min(35, kcal * 0.06)));
       return {
         source: 'StrideLab',
         device: s.source,
@@ -1155,27 +1125,20 @@
         avg_hr_bpm: s.avgHr || null,
         avg_cadence_spm: s.avgCad || null,
         whoop_strain: s.whoop ? s.whoop.strain : null,
-        whoop_recovery_pct: s.whoop ? s.whoop.recovery : null,
-        refuel_carbs_g: carbsG,
-        refuel_protein_g: proteinG
+        whoop_recovery_pct: s.whoop ? s.whoop.recovery : null
       };
     }
 
-    function sendToVibeFuel() {
-      const payload = getVibeFuelPayload(activeSession);
-      const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
-      const params = new URLSearchParams({
-        source: 'stridelab',
-        activity: payload.activity,
-        calories: String(payload.active_calories_kcal),
-        duration_min: String(payload.duration_min),
-        distance_km: String(payload.distance_km),
-        date: payload.date,
-        payload: b64
-      });
-      window.open(`${VIBEFUEL_URL}?${params.toString()}`, '_blank', 'noopener,noreferrer');
-      showToast(`Membuka VibeFuel dengan ${payload.active_calories_kcal} kcal.`);
-    }
+    // Expose standardised workout data for external apps (e.g. VibeFuel) to pull via window or postMessage
+    window.getStrideLabData = () => ({
+      activeSession: getWorkoutDataPayload(activeSession),
+      sessions: sessions.map(getWorkoutDataPayload)
+    });
+    window.addEventListener('message', e => {
+      if (e.data && e.data.type === 'STRIDELAB_GET_DATA' && e.source && typeof e.source.postMessage === 'function') {
+        e.source.postMessage({ type: 'STRIDELAB_DATA', ...window.getStrideLabData() }, '*');
+      }
+    });
 
     function copyTextFallback(text, okMsg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1275,7 +1238,9 @@
           const midKm = (sp.startKm + sp.endKm) / 2;
           const closestIdx = activeSession.distPoints.reduce((best, val, i) => Math.abs(val - midKm) < Math.abs(activeSession.distPoints[best] - midKm) ? i : best, 0);
           updateScrubber(closestIdx);
-          document.getElementById('split-note-box').textContent = `Km ${sp.kmLabel}: pace ${sp.paceStr} /km, perubahan elevasi ${sp.elev} m${sp.isFastest ? ' (Split tercepat sesi ini)' : ''}.`;
+          document.getElementById('split-note-box').textContent = currentLang === 'en'
+            ? `Km ${sp.kmLabel.replace(',', '.')}: pace ${sp.paceStr} /km, elevation change ${sp.elev} m${sp.isFastest ? ' (Fastest split)' : ''}.`
+            : `Km ${sp.kmLabel}: pace ${sp.paceStr} /km, perubahan elevasi ${sp.elev} m${sp.isFastest ? ' (Split tercepat sesi ini)' : ''}.`;
         });
         box.appendChild(btn);
       });
@@ -1378,15 +1343,23 @@
       const cad = activeSession.cadSeries[activeScrubberIdx];
       const elev = activeSession.elevSeries[activeScrubberIdx];
 
-      document.getElementById('scrubber-km-label').textContent = `${km.toFixed(2).replace('.', ',')} km`;
+      const u = cadUnit();
+      document.getElementById('scrubber-km-label').textContent = `${fmtNum(km, 2)} km`;
       document.getElementById('readout-pace').textContent = `${formatPace(pace, true)} /km`;
-      document.getElementById('readout-cadence').textContent = cad < 100 ? '< 100 lpm' : `${cad} lpm`;
-      document.getElementById('readout-elev').textContent = `${elev.toFixed(1).replace('.', ',')} m`;
+      document.getElementById('readout-sec-label').textContent = currentLang === 'en' ? 'Cadence' : 'Kadens';
+      document.getElementById('readout-cadence').textContent = cad < 100 ? `< 100 ${u}` : `${cad} ${u}`;
+      document.getElementById('readout-elev').textContent = `${fmtNum(elev, 1)} m`;
 
       const diag = document.getElementById('scrubber-diagnosis');
-      if (pace >= 18.73) diag.textContent = `Titik ${km.toFixed(2).replace('.', ',')} km menyentuh batas bawah (> 18:44 /km): jeda berhenti atau transisi jalan sangat pelan.`;
-      else if (cad < 100) diag.textContent = `Titik ${km.toFixed(2).replace('.', ',')} km mencatat kadens < 100 lpm: indikasi jeda langkah atau lengan berhenti mengayun sesaat.`;
-      else diag.textContent = `Titik ${km.toFixed(2).replace('.', ',')} km berjalan stabil di ${formatPace(pace)} /km dengan ritme ${cad} lpm pada elevasi ${elev.toFixed(1).replace('.', ',')} m.`;
+      if (currentLang === 'en') {
+        if (pace >= 18.73) diag.textContent = `At ${fmtNum(km, 2)} km, pace hit the floor (> 18:44 /km): full stop or very slow walk transition.`;
+        else if (cad < 100) diag.textContent = `At ${fmtNum(km, 2)} km, cadence dropped below 100 ${u}: brief walk pause or halted arm swing.`;
+        else diag.textContent = `At ${fmtNum(km, 2)} km, steady running at ${formatPace(pace)} /km with ${cad} ${u} cadence at ${fmtNum(elev, 1)} m elevation.`;
+      } else {
+        if (pace >= 18.73) diag.textContent = `Titik ${fmtNum(km, 2)} km menyentuh batas bawah (> 18:44 /km): jeda berhenti atau transisi jalan sangat pelan.`;
+        else if (cad < 100) diag.textContent = `Titik ${fmtNum(km, 2)} km mencatat kadens < 100 ${u}: indikasi jeda langkah atau lengan berhenti mengayun sesaat.`;
+        else diag.textContent = `Titik ${fmtNum(km, 2)} km berjalan stabil di ${formatPace(pace)} /km dengan ritme ${cad} ${u} pada elevasi ${fmtNum(elev, 1)} m.`;
+      }
 
       if (paceChart) paceChart.update('none');
       if (cadChart) cadChart.update('none');
@@ -1396,15 +1369,24 @@
     function applySession(s) {
       activeSession = s;
       const ev = evaluateWorkout(s);
-      const vf = getVibeFuelPayload(s);
+      const exp = getWorkoutDataPayload(s);
       const avgPace = (s.movingSec / 60) / Math.max(0.1, s.distKm);
       const elapPace = (s.elapsedSec / 60) / Math.max(0.1, s.distKm);
       const pauseSec = Math.max(0, s.elapsedSec - s.movingSec);
 
+      const isEn = currentLang === 'en';
+      const u = cadUnit();
+      const dateLabelsEn = {
+        'default-strava-kiara': 'Baseline Photo Session · 5.20 km',
+        'demo-whoop-strain': 'Sample WHOOP Profile',
+        'demo-watch-10k': 'Sample Smartwatch Profile'
+      };
       document.getElementById('hero-source-tag').textContent = s.source.toUpperCase();
-      document.getElementById('hero-date-tag').textContent = s.dateLabel;
+      document.getElementById('hero-date-tag').textContent = (isEn && dateLabelsEn[s.id]) ? dateLabelsEn[s.id] : s.dateLabel;
       document.getElementById('hero-title').textContent = s.title;
-      document.getElementById('hero-summary-line').textContent = `Waktu bergerak ${formatMMSS(s.movingSec)} (total ${formatMMSS(s.elapsedSec)}, jeda ${formatMMSS(pauseSec)}) · Avg HR ${s.avgHr || '--'} bpm · Elevasi ~${Math.round(s.avgElev)} m.`;
+      document.getElementById('hero-summary-line').textContent = isEn
+        ? `Moving time ${formatMMSS(s.movingSec)} (elapsed ${formatMMSS(s.elapsedSec)}, paused ${formatMMSS(pauseSec)}) · Avg HR ${s.avgHr || '--'} bpm · Elevation ~${Math.round(s.avgElev)} m.`
+        : `Waktu bergerak ${formatMMSS(s.movingSec)} (total ${formatMMSS(s.elapsedSec)}, jeda ${formatMMSS(pauseSec)}) · Avg HR ${s.avgHr || '--'} bpm · Elevasi ~${Math.round(s.avgElev)} m.`;
 
       // Ring gauge (circumference 226.2)
       const offset = 226.2 * (1 - ev.score / 100);
@@ -1413,8 +1395,10 @@
       const ringColor = ev.score >= 82 ? '#a3e635' : ev.score >= 68 ? '#f59e0b' : '#ef4444';
       arc.setAttribute('stroke', ringColor);
       document.getElementById('hero-score-num').textContent = ev.score;
-      const statusTxt = ev.score >= 82 ? 'Sangat Baik' : ev.score >= 68 ? 'Cukup Baik' : 'Perlu Perbaikan';
-      document.getElementById('hero-score-status').textContent = `Evaluasi: ${statusTxt}`;
+      const statusTxt = isEn
+        ? (ev.score >= 82 ? 'Excellent' : ev.score >= 68 ? 'Good' : 'Needs Work')
+        : (ev.score >= 82 ? 'Sangat Baik' : ev.score >= 68 ? 'Cukup Baik' : 'Perlu Perbaikan');
+      document.getElementById('hero-score-status').textContent = `${isEn ? 'Evaluation' : 'Evaluasi'}: ${statusTxt}`;
       document.getElementById('hero-score-status').style.color = ringColor;
       document.getElementById('hero-score-status-sm').textContent = statusTxt;
       document.getElementById('hero-score-status-sm').style.color = ringColor;
@@ -1429,36 +1413,33 @@
         document.getElementById('kpi-2-val').textContent = `${s.whoop.recovery}%`;
         document.getElementById('kpi-2-sub').textContent = `HRV ${s.whoop.hrv} ms · Sleep ${s.whoop.sleep}%`;
       } else {
-        document.getElementById('kpi-1-label').textContent = 'Moving Pace';
+        document.getElementById('kpi-1-label').textContent = isEn ? 'Moving Pace' : 'Pace Bergerak';
         document.getElementById('kpi-1-val').textContent = `${formatPace(avgPace, false)} /km`;
-        document.getElementById('kpi-1-sub').textContent = `Total ${formatPace(elapPace, false)} /km`;
+        document.getElementById('kpi-1-sub').textContent = `${isEn ? 'Elapsed' : 'Total'} ${formatPace(elapPace, false)} /km`;
 
-        document.getElementById('kpi-2-label').textContent = 'Fastest Split';
+        document.getElementById('kpi-2-label').textContent = isEn ? 'Fastest Split' : 'Split Tercepat';
         document.getElementById('kpi-2-val').textContent = `${formatMMSS(ev.fastest)} /km`;
-        document.getElementById('kpi-2-sub').textContent = `Jarak ${s.distKm.toFixed(2).replace('.', ',')} km`;
+        document.getElementById('kpi-2-sub').textContent = `${isEn ? 'Distance' : 'Jarak'} ${fmtNum(s.distKm, 2)} km`;
       }
 
-      document.getElementById('kpi-3-label').textContent = 'Cadence Avg';
-      document.getElementById('kpi-3-val').textContent = `${s.avgCad} lpm`;
-      document.getElementById('kpi-3-sub').textContent = `Maks ${s.maxCad} lpm`;
+      document.getElementById('kpi-3-label').textContent = isEn ? 'Avg Cadence' : 'Kadens Rata2';
+      document.getElementById('kpi-3-val').textContent = `${s.avgCad} ${u}`;
+      document.getElementById('kpi-3-sub').textContent = `${isEn ? 'Max' : 'Maks'} ${s.maxCad} ${u}`;
 
-      document.getElementById('kpi-4-label').textContent = 'Active Burn';
-      document.getElementById('kpi-4-val').textContent = `${vf.active_calories_kcal} kcal`;
-      document.getElementById('kpi-4-sub').textContent = 'Siap kirim VibeFuel';
-
-      // VibeFuel Card
-      document.getElementById('vf-kcal-big').textContent = vf.active_calories_kcal;
-      document.getElementById('vf-carbs').textContent = `${vf.refuel_carbs_g} g`;
-      document.getElementById('vf-protein').textContent = `${vf.refuel_protein_g} g`;
+      document.getElementById('kpi-4-label').textContent = isEn ? 'Active Burn' : 'Kalori Aktif';
+      document.getElementById('kpi-4-val').textContent = `${exp.active_calories_kcal} kcal`;
+      document.getElementById('kpi-4-sub').textContent = isEn ? 'Session estimate' : 'Estimasi sesi';
 
       // Coach lists
+      document.getElementById('eval-badge').textContent = isEn ? '3 Action Areas' : '3 Area Aksi';
       document.getElementById('coach-fix-list').innerHTML = ev.fixes.map(x => `<li>${x}</li>`).join('');
       document.getElementById('coach-improve-list').innerHTML = ev.improves.map(x => `<li>${x}</li>`).join('');
       document.getElementById('coach-keep-list').innerHTML = ev.keeps.map(x => `<li>${x}</li>`).join('');
 
-      document.getElementById('chart-pace-avg-label').textContent = `Rata2: ${formatPace(avgPace, false)} /km`;
-      document.getElementById('chart-cad-avg-label').textContent = `Rata2: ${s.avgCad} lpm`;
-      document.getElementById('chart-elev-avg-label').textContent = `Rata2: ${Math.round(s.avgElev)} m`;
+      const avgPfx = isEn ? 'Avg:' : 'Rata2:';
+      document.getElementById('chart-pace-avg-label').textContent = `${avgPfx} ${formatPace(avgPace, false)} /km`;
+      document.getElementById('chart-cad-avg-label').textContent = `${avgPfx} ${s.avgCad} ${u}`;
+      document.getElementById('chart-elev-avg-label').textContent = `${avgPfx} ${Math.round(s.avgElev)} m`;
 
       activeSplitIdx = 0;
       renderSplits();
@@ -1469,11 +1450,11 @@
 
     function renderHistory() {
       const grid = document.getElementById('history-grid');
-      document.getElementById('history-count').textContent = `${sessions.length} sesi`;
+      document.getElementById('history-count').textContent = currentLang === 'en' ? `${sessions.length} session${sessions.length === 1 ? '' : 's'}` : `${sessions.length} sesi`;
       grid.innerHTML = '';
       sessions.forEach(s => {
         const isAct = s.id === activeSession.id;
-        const vf = getVibeFuelPayload(s);
+        const exp = getWorkoutDataPayload(s);
         const card = document.createElement('div');
         card.className = 'p-3.5 rounded-xl border cursor-pointer transition flex items-center justify-between gap-2';
         card.style.borderColor = isAct ? 'var(--accent-brand)' : 'var(--border-hairline)';
@@ -1484,7 +1465,7 @@
               <span class="font-num text-[10px] font-bold px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface); color: var(--accent-brand);">${s.source}</span>
               <span class="text-xs font-bold truncate">${s.title}</span>
             </div>
-            <div class="font-num text-[11px] mt-1" style="color: var(--ink-secondary);">${s.distKm.toFixed(2).replace('.', ',')} km · ${vf.active_calories_kcal} kcal · ${s.avgCad} lpm</div>
+            <div class="font-num text-[11px] mt-1" style="color: var(--ink-secondary);">${fmtNum(s.distKm, 2)} km · ${exp.active_calories_kcal} kcal · ${s.avgCad} ${cadUnit()}</div>
           </div>
           ${s.id !== DEFAULT_STRAVA.id ? `<button type="button" data-del="${s.id}" class="del-btn p-1.5 rounded-lg hover:opacity-75" style="color: var(--accent-fix);" aria-label="Hapus"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>` : ''}
         `;
@@ -1492,7 +1473,7 @@
           if (e.target.closest('.del-btn')) return;
           applySession(s);
           switchTab('overview');
-          showToast(`Memuat sesi: ${s.title}`);
+          showToast(currentLang === 'en' ? `Loaded session: ${s.title}` : `Memuat sesi: ${s.title}`);
         });
         grid.appendChild(card);
       });
@@ -1503,7 +1484,7 @@
           saveSessions();
           if (activeSession.id === b.dataset.del) applySession(sessions[0]);
           else renderHistory();
-          showToast('Sesi dihapus.');
+          showToast(currentLang === 'en' ? 'Session deleted.' : 'Sesi dihapus.');
         });
       });
       if (window.lucide) lucide.createIcons();
@@ -1558,36 +1539,195 @@
     let currentLang = 'id';
     const I18N = {
       id: {
-        brand_sub: 'Evaluator Latihan Multi-Perangkat · Sinkron VibeFuel',
+        brand_sub: 'Evaluator Latihan Multi-Perangkat',
         nav_eval: 'Evaluasi',
         nav_scan: 'Pindai & Input',
         nav_lab: 'Lab Pace',
         nav_refs: 'Referensi',
-        btn_add_short: 'Tambah',
-        btn_scan_input: 'Pindai / Input',
-        btn_send_vf: 'Kirim Kalori ke VibeFuel',
-        btn_copy_json: 'Salin JSON',
-        btn_bridge_code: 'Kode Integrasi',
-        btn_save_eval: 'Simpan & Evaluasi Latihan',
+        score_word: 'Skor',
+        session_quality: 'Kualitas Sesi',
+        try_profiles: 'Uji profil perangkat:',
+        btn_copy_json: 'Salin Data JSON',
+        eval_title: 'Penilaian Hasil Latihan',
+        eval_sub: 'Evaluasi otomatis berdasarkan telemetri sesi aktif, standar GPS.gov, dan riset biomekanika NIH/PMC.',
+        coach_fix_h: 'PERLU DIPERBAIKI',
+        coach_imp_h: 'PERLU DITINGKATKAN',
+        coach_keep_h: 'HARUS DIPERTAHANKAN',
+        splits_title: 'Split per Kilometer',
+        splits_hint: 'Klik untuk sorot',
+        splits_col_speed: 'Kecepatan',
+        splits_default_note: 'Batang lebih panjang berarti kecepatan lebih tinggi. Klik salah satu kilometer untuk memindahkan scrubber grafik.',
+        inspector_title: 'Inspektor Grafik Tersinkronisasi',
+        inspector_sub: 'Geser jarak untuk memeriksa korelasi Pace, Kadens/HR, dan Elevasi pada titik yang sama.',
+        elev_silhouette: 'Siluet Elevasi',
+        scrubber_point: 'Titik:',
+        chart_pace_title: 'Pace (/km · atas lebih cepat)',
+        chart_cad_title: 'Kadens (lpm)',
+        chart_elev_title: 'Elevasi (m dpl)',
+        ocr_kicker: 'SCREENSHOT READER (OCR LOKAL)',
+        ocr_heading: 'Baca Data Langsung dari Foto',
+        ocr_desc: 'Unggah tangkapan layar dari Strava, WHOOP, Apple Fitness, Garmin, atau Smartwatch. Teks dibaca langsung di browser lalu otomatis mengisi formulir verifikasi di samping.',
         ocr_drop_title: 'Pilih 1 atau Banyak Screenshot Sekaligus',
-        ocr_drop_sub: 'Bisa pilih 2–6 foto (Hasil, Split, Pace, Kadens, WHOOP) · Dipindai & digabung otomatis'
+        ocr_drop_sub: 'Bisa pilih 2–6 foto (Hasil, Split, Pace, Kadens, WHOOP) · Dipindai & digabung otomatis',
+        ocr_clear: 'Bersihkan foto',
+        ocr_raw_summary: 'Lihat teks mentah hasil OCR',
+        file_import_title: 'Atau Impor File Data (.GPX / .TCX / .CSV / .JSON)',
+        btn_choose_file: 'Pilih File Aktivitas',
+        btn_sample_gpx: 'Contoh GPX',
+        form_title: 'Formulir Verifikasi & Input Manual',
+        form_sub: 'Pilih sumber perangkat, cek atau isi angka, lalu klik Simpan & Evaluasi Latihan.',
+        f_title_lbl: 'Nama Latihan',
+        f_cal_lbl: 'Kalori Aktif (kcal · opsional)',
+        f_cal_ph: 'Auto-hitung',
+        f_dist_lbl: 'Jarak (km)',
+        f_mov_lbl: 'Waktu Bergerak (MM:SS)',
+        f_elap_lbl: 'Waktu Total (MM:SS)',
+        f_cad_avg_lbl: 'Kadens Rata2 (lpm)',
+        f_cad_max_lbl: 'Kadens Maks (lpm)',
+        f_hr_lbl: 'Detak Jantung Rata2 (bpm)',
+        f_splits_lbl: 'Split per Km (pisah koma, opsional)',
+        f_elev_lbl: 'Elevasi Rata2 (m)',
+        btn_save_eval: 'Simpan & Evaluasi Latihan',
+        hist_title: 'Riwayat Sesi Tersimpan',
+        hist_sub: 'Pilih sesi mana saja untuk membuka evaluasi dan grafik telemetrinya.',
+        lab_gps_title: 'Simulator Sinyal GPS 1 Hz vs Filter Smoothing',
+        lab_gps_sub: 'Uji pengaruh error multipath (4,9 m standar GPS.gov hingga 12 m area urban/kanopi) terhadap lonjakan grafik Pace.',
+        lab_resample: 'Acak Noise GPS',
+        lab_scen_lbl: 'Skenario Gerak',
+        lab_scen_rw: 'Interval Lari-Jalan (Pola Foto 5,2 km)',
+        lab_scen_st: 'Lari Stabil Konstan (6:30 /km)',
+        lab_scen_sp: 'Berhenti Mendadak (> 18:44 /km)',
+        lab_noise_lbl: 'Error Posisi GPS',
+        lab_smooth_lbl: 'Jendela Smoothing',
+        lab_stat_raw: 'Error Pace Mentah',
+        lab_stat_sm: 'Error Terfilter',
+        lab_stat_dr: 'Drop > 18:44 /km',
+        hyp_title: 'Sensitivitas Hiperbolik: Pace = 1000 / (60 × v)',
+        hyp_sub: 'Penurunan 0,4 m/dtk saat melambat menjatuhkan grafik jauh lebih curam dibanding saat lari cepat.',
+        hyp_v_lbl: 'Kecepatan (v)',
+        hyp_drop_lbl: 'Jika v turun 0,4:',
+        metro_title: 'Metronom & Zona Kadens',
+        metro_sub: 'Acuan biomekanika NIH PMC12222555 & PMC12440572.',
+        metro_target: 'Target Kadens',
+        metro_zone_lbl: 'Zona:',
+        metro_stride_lbl: 'Langkah:',
+        metro_note: 'Kenaikan kadens 5–10% dari baseline rendah terbukti menurunkan gaya reaksi tanah vertikal dan stres lutut/tibia.',
+        refs_title: 'Referensi Ilmiah & Standar Teknis',
+        refs_sub: 'Seluruh ambang evaluasi Pace, GPS, Kadens, dan Elevasi pada StrideLab bersumber dari dokumentasi resmi dan jurnal peer-reviewed berikut.',
+        ref1_k: 'STANDAR NASIONAL · GPS.GOV / NOAA',
+        ref1_p: 'Akurasi horizontal GPS smartphone di langit terbuka berada dalam radius 4,9 m (16 ft) dan menurun di dekat bangunan atau pepohonan.',
+        ref2_k: 'JURNAL PLOS ONE · NIH PMC6638960',
+        ref2_p: 'Kesalahan posisi GPS ponsel di lingkungan urban/kanopi pohon mencapai 7–13 m (RMSE 7,42 m ± 0,90 m).',
+        ref3_k: 'JURNAL IJES · NIH PMC7039468 & PMC8064559',
+        ref3_p: 'Kecepatan sesaat GPS memiliki error inheren (tipikal 1,01 km/jam di 10 Hz) sehingga membutuhkan filter perataan agar tidak melonjak ekstrem.',
+        ref4_k: 'BIOMEKANIKA 2025 · NIH PMC12440572 & PMC12222555',
+        ref4_p: 'Peningkatan kadens 5–10% menurunkan beban impak vertikal lutut/tibia; pelari berpengalaman rata-rata berada di 169–178 lpm.',
+        ref5_k: 'DOKUMENTASI RESMI STRAVA',
+        ref5_p: 'Waktu Bergerak menyaring jeda otomatis berbasis ambang GPS; Segmen dan Usaha Terbaik selalu memakai Waktu Total.',
+        ref6_k: 'DOKUMENTASI RESMI STRAVA',
+        ref6_p: 'Strava mencocokkan jalur GPS ke Elevation Basemap komunitas untuk mengganti sinyal elevasi vertikal GPS yang kurang stabil.',
+        footer_text: 'StrideLab · Evaluator Latihan Multi-Perangkat'
       },
       en: {
-        brand_sub: 'Multi-Wearable Workout Evaluator · VibeFuel Sync',
+        brand_sub: 'Multi-Wearable Workout Evaluator',
         nav_eval: 'Evaluate',
         nav_scan: 'Scan & Input',
         nav_lab: 'Pace Lab',
         nav_refs: 'Science',
-        btn_add_short: 'Add',
-        btn_scan_input: 'Scan / Input',
-        btn_send_vf: 'Send Workout to VibeFuel',
-        btn_copy_json: 'Copy JSON',
-        btn_bridge_code: 'Bridge Code',
-        btn_save_eval: 'Save & Evaluate Workout',
+        score_word: 'Score',
+        session_quality: 'Session Quality',
+        try_profiles: 'Test device profile:',
+        btn_copy_json: 'Copy JSON Data',
+        eval_title: 'Workout Evaluation',
+        eval_sub: 'Automated analysis grounded in session telemetry, GPS.gov standards, and NIH/PMC biomechanics research.',
+        coach_fix_h: 'NEEDS FIXING',
+        coach_imp_h: 'ROOM TO IMPROVE',
+        coach_keep_h: 'KEEP DOING',
+        splits_title: 'Kilometre Splits',
+        splits_hint: 'Click to highlight',
+        splits_col_speed: 'Speed',
+        splits_default_note: 'Longer bars indicate faster speed. Click any kilometre row to move the chart scrubber.',
+        inspector_title: 'Synchronised Telemetry Inspector',
+        inspector_sub: 'Drag across distance to inspect Pace, Cadence/HR, and Elevation at the exact same point.',
+        elev_silhouette: 'Elevation Silhouette',
+        scrubber_point: 'Point:',
+        chart_pace_title: 'Pace (/km · higher is faster)',
+        chart_cad_title: 'Cadence (spm)',
+        chart_elev_title: 'Elevation (m ASL)',
+        ocr_kicker: 'SCREENSHOT READER (LOCAL OCR)',
+        ocr_heading: 'Read Metrics Directly from Photos',
+        ocr_desc: 'Upload screenshots from Strava, WHOOP, Apple Fitness, Garmin, or any Smartwatch. Text is scanned locally in your browser and populates the verification form beside it.',
         ocr_drop_title: 'Select 1 or Multiple Screenshots at Once',
-        ocr_drop_sub: 'Upload 2–6 photos (Results, Splits, Pace, Cadence, WHOOP) · Merged automatically'
+        ocr_drop_sub: 'Upload 2–6 photos (Results, Splits, Pace, Cadence, WHOOP) · Scanned & merged automatically',
+        ocr_clear: 'Clear photos',
+        ocr_raw_summary: 'View raw OCR text output',
+        file_import_title: 'Or Import Activity File (.GPX / .TCX / .CSV / .JSON)',
+        btn_choose_file: 'Choose Activity File',
+        btn_sample_gpx: 'Sample GPX',
+        form_title: 'Verification & Manual Entry Form',
+        form_sub: 'Pick your source device, verify or enter metrics, then click Save & Evaluate Workout.',
+        f_title_lbl: 'Workout Name',
+        f_cal_lbl: 'Active Calories (kcal · optional)',
+        f_cal_ph: 'Auto-calc',
+        f_dist_lbl: 'Distance (km)',
+        f_mov_lbl: 'Moving Time (MM:SS)',
+        f_elap_lbl: 'Elapsed Time (MM:SS)',
+        f_cad_avg_lbl: 'Avg Cadence (spm)',
+        f_cad_max_lbl: 'Max Cadence (spm)',
+        f_hr_lbl: 'Avg Heart Rate (bpm)',
+        f_splits_lbl: 'Km Splits (comma-separated, optional)',
+        f_elev_lbl: 'Avg Elevation (m)',
+        btn_save_eval: 'Save & Evaluate Workout',
+        hist_title: 'Saved Session History',
+        hist_sub: 'Select any saved session to open its evaluation and telemetry charts.',
+        lab_gps_title: '1 Hz GPS Signal vs Smoothing Filter Simulator',
+        lab_gps_sub: 'Test how multipath error (4.9 m GPS.gov open-sky standard up to 12 m urban/tree canopy) affects Pace spikes.',
+        lab_resample: 'Resample GPS Noise',
+        lab_scen_lbl: 'Movement Scenario',
+        lab_scen_rw: 'Run-Walk Intervals (5.2 km Photo Pattern)',
+        lab_scen_st: 'Steady Constant Run (6:30 /km)',
+        lab_scen_sp: 'Sudden Stop (> 18:44 /km)',
+        lab_noise_lbl: 'GPS Position Error',
+        lab_smooth_lbl: 'Smoothing Window',
+        lab_stat_raw: 'Raw Pace Error',
+        lab_stat_sm: 'Filtered Error',
+        lab_stat_dr: 'Drops > 18:44 /km',
+        hyp_title: 'Hyperbolic Sensitivity: Pace = 1000 / (60 × v)',
+        hyp_sub: 'A 0.4 m/s drop at slower speeds pulls the pace curve down far more steeply than at faster speeds.',
+        hyp_v_lbl: 'Speed (v)',
+        hyp_drop_lbl: 'If v drops 0.4:',
+        metro_title: 'Cadence Metronome & Zones',
+        metro_sub: 'Grounded in NIH PMC12222555 & PMC12440572 biomechanics.',
+        metro_target: 'Target Cadence',
+        metro_zone_lbl: 'Zone:',
+        metro_stride_lbl: 'Stride:',
+        metro_note: 'Increasing cadence by 5–10% from a low baseline reduces vertical ground reaction forces and knee/tibial stress.',
+        refs_title: 'Scientific References & Technical Standards',
+        refs_sub: 'All Pace, GPS, Cadence, and Elevation thresholds in StrideLab are grounded in official documentation and peer-reviewed studies.',
+        ref1_k: 'NATIONAL STANDARD · GPS.GOV / NOAA',
+        ref1_p: 'Smartphone GPS horizontal accuracy under open sky is within a 4.9 m (16 ft) radius and degrades near buildings or tree cover.',
+        ref2_k: 'PLOS ONE JOURNAL · NIH PMC6638960',
+        ref2_p: 'Smartphone GPS horizontal error under urban or tree canopy reaches 7–13 m (RMSE 7.42 m ± 0.90 m) due to multipath.',
+        ref3_k: 'IJES JOURNAL · NIH PMC7039468 & PMC8064559',
+        ref3_p: 'Instantaneous GPS velocity carries inherent error (typically 1.01 km/h at 10 Hz), requiring moving-average smoothing to curb spikes.',
+        ref4_k: '2025 BIOMECHANICS · NIH PMC12440572 & PMC12222555',
+        ref4_p: 'A 5–10% cadence increase reduces vertical knee/tibial loading; experienced runners average 169–178 spm.',
+        ref5_k: 'OFFICIAL STRAVA DOCUMENTATION',
+        ref5_p: 'Moving Time filters GPS-threshold stops automatically; Segments and Best Efforts always use total Elapsed Time.',
+        ref6_k: 'OFFICIAL STRAVA DOCUMENTATION',
+        ref6_p: 'Strava matches GPS tracks to its community Elevation Basemap to replace noisy vertical GPS altitude readings.',
+        footer_text: 'StrideLab · Multi-Wearable Workout Evaluator'
       }
     };
+
+    function updateThemeLabel() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const lbl = document.getElementById('theme-label');
+      if (!lbl) return;
+      lbl.textContent = currentLang === 'en'
+        ? (isDark ? 'Light' : 'Dark')
+        : (isDark ? 'Terang' : 'Gelap');
+    }
 
     function applyLanguage(lang) {
       currentLang = lang === 'en' ? 'en' : 'id';
@@ -1596,6 +1736,10 @@
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.setAttribute('placeholder', dict[key]);
       });
       const FLAG_SVG = {
         id: '<svg viewBox="0 0 24 16" class="h-3.5 w-5 rounded-[2px] border border-black/15" aria-hidden="true"><rect width="24" height="8" fill="#CE1126"/><rect y="8" width="24" height="8" fill="#FFFFFF"/></svg>',
@@ -1609,12 +1753,24 @@
       if (lblM) lblM.textContent = currentLang.toUpperCase();
       if (flgD) flgD.innerHTML = FLAG_SVG[currentLang];
       if (flgM) flgM.innerHTML = FLAG_SVG[currentLang];
+      updateThemeLabel();
+      applySession(activeSession);
+      const cadEl = document.getElementById('cad-slider');
+      if (cadEl) updateCadenceLab(parseInt(cadEl.value, 10));
+      if (!metroTimer) {
+        const ml = document.getElementById('metronome-label');
+        if (ml) ml.textContent = currentLang === 'en' ? 'Play' : 'Putar';
+      }
+      if (!document.getElementById('panel-lab').classList.contains('hidden')) {
+        runGpsSim();
+        updateHyperbolic();
+      }
       try { localStorage.setItem('stridelab_lang', currentLang); } catch {}
     }
 
     function toggleLanguage() {
       applyLanguage(currentLang === 'id' ? 'en' : 'id');
-      showToast(currentLang === 'id' ? 'Bahasa diubah ke Bahasa Indonesia.' : 'Language switched to English.');
+      showToast(currentLang === 'id' ? 'Bahasa diubah ke Bahasa Indonesia.' : 'Language switched to English (UK).');
     }
 
     async function handleScreenshotUpload(fileList) {
@@ -1865,8 +2021,8 @@ ${t}
       const scen = document.getElementById('sim-scenario').value;
       const noise = parseFloat(document.getElementById('sim-noise').value);
       const win = parseInt(document.getElementById('sim-smooth').value, 10);
-      document.getElementById('sim-noise-val').textContent = `±${noise.toFixed(1).replace('.', ',')} m`;
-      document.getElementById('sim-smooth-val').textContent = `${win} dtk`;
+      document.getElementById('sim-noise-val').textContent = `±${fmtNum(noise, 1)} m`;
+      document.getElementById('sim-smooth-val').textContent = currentLang === 'en' ? `${win} s` : `${win} dtk`;
 
       const N = 60, trueV = [], truePos = [0], measPos = [0], rawV = [], trueP = [], rawP = [], smoothP = [];
       for (let t = 0; t < N; t++) {
@@ -1893,7 +2049,7 @@ ${t}
       }
       document.getElementById('sim-stat-raw').textContent = `±${formatPace(sRaw / N, false)} /km`;
       document.getElementById('sim-stat-smooth').textContent = `±${formatPace(sSm / N, false)} /km`;
-      document.getElementById('sim-stat-drops').textContent = `${drops} titik`;
+      document.getElementById('sim-stat-drops').textContent = currentLang === 'en' ? `${drops} pts` : `${drops} titik`;
 
       const labels = Array.from({ length: N }, (_, i) => `${i}s`);
       if (gpsSimChart) gpsSimChart.destroy();
@@ -1902,9 +2058,9 @@ ${t}
         data: {
           labels,
           datasets: [
-            { label: 'GPS Mentah (1 Hz)', data: rawP, borderColor: 'rgba(220, 38, 38, 0.5)', borderWidth: 1.3, pointRadius: 0 },
-            { label: 'Terfilter (Smoothing)', data: smoothP, borderColor: tc.pace, backgroundColor: 'rgba(37, 99, 235, 0.16)', borderWidth: 2.3, pointRadius: 0, fill: 'end', tension: 0.2 },
-            { label: 'Pace Sebenarnya', data: trueP, borderColor: '#059669', borderDash: [5, 4], borderWidth: 1.8, pointRadius: 0 }
+            { label: currentLang === 'en' ? 'Raw GPS (1 Hz)' : 'GPS Mentah (1 Hz)', data: rawP, borderColor: 'rgba(220, 38, 38, 0.5)', borderWidth: 1.3, pointRadius: 0 },
+            { label: currentLang === 'en' ? 'Filtered (Smoothed)' : 'Terfilter (Smoothing)', data: smoothP, borderColor: tc.pace, backgroundColor: 'rgba(37, 99, 235, 0.16)', borderWidth: 2.3, pointRadius: 0, fill: 'end', tension: 0.2 },
+            { label: currentLang === 'en' ? 'True Pace' : 'Pace Sebenarnya', data: trueP, borderColor: '#059669', borderDash: [5, 4], borderWidth: 1.8, pointRadius: 0 }
           ]
         },
         options: {
@@ -1923,7 +2079,7 @@ ${t}
       const v = parseFloat(document.getElementById('hyp-v-slider').value);
       const pace = 1000 / (60 * v);
       const drop = (1000 / (60 * Math.max(0.4, v - 0.4))) - pace;
-      document.getElementById('hyp-v-label').textContent = `${v.toFixed(2).replace('.', ',')} m/dtk`;
+      document.getElementById('hyp-v-label').textContent = `${fmtNum(v, 2)} ${currentLang === 'en' ? 'm/s' : 'm/dtk'}`;
       document.getElementById('hyp-pace-val').textContent = `${formatPace(pace, false)} /km`;
       document.getElementById('hyp-drop-val').textContent = `+${formatPace(drop, false)} /km`;
 
@@ -1953,7 +2109,7 @@ ${t}
     let metroTimer = null, audioCtx = null, leftStep = true;
     function stopMetro() {
       if (metroTimer) { clearInterval(metroTimer); metroTimer = null; }
-      document.getElementById('metronome-label').textContent = 'Putar';
+      document.getElementById('metronome-label').textContent = currentLang === 'en' ? 'Play' : 'Putar';
     }
     function startMetro(spm) {
       stopMetro();
@@ -1979,9 +2135,12 @@ ${t}
     }
 
     function updateCadenceLab(spm) {
-      document.getElementById('cad-val').textContent = `${spm} lpm`;
-      document.getElementById('cad-stride').textContent = `${((1000 / 468) * 60 / spm).toFixed(2).replace('.', ',')} m`;
-      document.getElementById('cad-zone').textContent = spm < 100 ? 'Drop / Berhenti' : spm <= 130 ? 'Jalan Cepat' : spm < 165 ? 'Transisi / Lari Santai' : 'Zona Efisien (NIH)';
+      const isEn = currentLang === 'en';
+      document.getElementById('cad-val').textContent = `${spm} ${cadUnit()}`;
+      document.getElementById('cad-stride').textContent = `${fmtNum((1000 / 468) * 60 / spm, 2)} m`;
+      document.getElementById('cad-zone').textContent = isEn
+        ? (spm < 100 ? 'Drop / Stopped' : spm <= 130 ? 'Brisk Walk' : spm < 165 ? 'Transition / Easy Run' : 'Efficient Zone (NIH)')
+        : (spm < 100 ? 'Drop / Berhenti' : spm <= 130 ? 'Jalan Cepat' : spm < 165 ? 'Transisi / Lari Santai' : 'Zona Efisien (NIH)');
       if (metroTimer) startMetro(spm);
     }
 
@@ -1999,7 +2158,7 @@ ${t}
       const root = document.documentElement;
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
-      document.getElementById('theme-label').textContent = next === 'dark' ? 'Light' : 'Dark';
+      updateThemeLabel();
       renderOverviewCharts();
       if (!document.getElementById('panel-lab').classList.contains('hidden')) {
         runGpsSim(); updateHyperbolic();
@@ -2011,38 +2170,20 @@ ${t}
       loadSavedSessions();
       applySession(activeSession);
 
-      // Populate VibeFuel snippet
-      document.getElementById('vf-snippet-code').textContent =
-`// Tempel di VibeFuel (macro-mate-chi.vercel.app) untuk auto-import kalori dari StrideLab:
-const params = new URLSearchParams(window.location.search);
-if (params.get('source') === 'stridelab' && params.get('payload')) {
-  const workout = JSON.parse(decodeURIComponent(escape(atob(params.get('payload')))));
-  console.log('Imported from StrideLab:', workout.active_calories_kcal, workout);
-  // -> Masukkan workout.active_calories_kcal ke state kalori harian VibeFuel Anda
-}`;
-
       document.querySelectorAll('.nav-pill').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
       document.getElementById('btn-theme-desktop').addEventListener('click', toggleTheme);
       document.getElementById('btn-theme-mobile').addEventListener('click', toggleTheme);
-      document.getElementById('btn-add-desktop').addEventListener('click', () => switchTab('import'));
-      document.getElementById('btn-add-mobile').addEventListener('click', () => switchTab('import'));
 
-      document.getElementById('btn-send-vibefuel').addEventListener('click', sendToVibeFuel);
-      document.getElementById('btn-copy-vf-json').addEventListener('click', () => {
-        copyTextFallback(JSON.stringify(getVibeFuelPayload(activeSession), null, 2), 'Payload kalori VibeFuel disalin.');
-      });
-      document.getElementById('btn-toggle-vf-spec').addEventListener('click', () => {
-        document.getElementById('vf-spec-drawer').classList.toggle('hidden');
-      });
-      document.getElementById('btn-close-vf-spec').addEventListener('click', () => {
-        document.getElementById('vf-spec-drawer').classList.add('hidden');
+
+      document.getElementById('btn-copy-json').addEventListener('click', () => {
+        copyTextFallback(JSON.stringify(getWorkoutDataPayload(activeSession), null, 2), currentLang === 'en' ? 'Workout JSON copied.' : 'Data JSON latihan disalin.');
       });
 
       document.querySelectorAll('.demo-load-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const map = { strava: DEFAULT_STRAVA, whoop: makeWhoopDemoSession(), watch: makeSmartwatchDemoSession() };
           const s = map[btn.dataset.demo];
-          if (s) { applySession(s); showToast(`Profil ${s.source} dimuat.`); }
+          if (s) { applySession(s); showToast(currentLang === 'en' ? `${s.source} profile loaded.` : `Profil ${s.source} dimuat.`); }
         });
       });
 
@@ -2112,7 +2253,7 @@ if (params.get('source') === 'stridelab' && params.get('payload')) {
         saveSessions();
         applySession(sess);
         switchTab('overview');
-        showToast('Workout saved & evaluated.');
+        showToast(currentLang === 'en' ? 'Workout saved & evaluated.' : 'Latihan disimpan & dievaluasi.');
       });
 
       // Pace Lab
