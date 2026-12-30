@@ -44,12 +44,24 @@
       --ink-secondary: var(--p-ink-700);
       --ink-muted: var(--p-stone-400);
 
-      /* Cockpit Hero (Dark Wearable Fusion even in Light Mode) */
-      --cockpit-bg: var(--p-carbon-900);
-      --cockpit-surface: var(--p-carbon-800);
-      --cockpit-border: var(--p-carbon-700);
-      --cockpit-ink: #f4f6f9;
-      --cockpit-muted: #98a2b3;
+      /* Cockpit Hero (Cohesive Light Editorial in Light Mode) */
+      --cockpit-bg: var(--p-white);
+      --cockpit-surface: var(--p-alabaster);
+      --cockpit-border: var(--p-stone-200);
+      --cockpit-ink: var(--p-ink-900);
+      --cockpit-muted: var(--p-ink-700);
+      --cockpit-ring-track: var(--p-stone-200);
+      --cockpit-chip-bg: var(--p-stone-100);
+      --cockpit-chip-hover: var(--p-stone-200);
+      --cockpit-tag-bg: rgba(232, 76, 30, 0.10);
+      --cockpit-tag-ink: var(--p-vermilion-dark);
+      --kpi-pace: #1d4ed8;
+      --kpi-split: #047857;
+      --kpi-cad: #be123c;
+      --kpi-cal: #c2410c;
+      --nav-active-bg: var(--p-white);
+      --nav-active-ink: var(--p-vermilion-dark);
+      --nav-active-shadow: 0 1px 2px rgba(19, 22, 27, 0.08);
 
       --accent-brand: var(--p-vermilion);
       --accent-brand-hover: var(--p-vermilion-dark);
@@ -80,6 +92,20 @@
       --cockpit-bg: #12151b;
       --cockpit-surface: #1b2029;
       --cockpit-border: #2c3340;
+      --cockpit-ink: #f4f6f9;
+      --cockpit-muted: #98a2b3;
+      --cockpit-ring-track: #262b36;
+      --cockpit-chip-bg: rgba(255, 255, 255, 0.08);
+      --cockpit-chip-hover: rgba(255, 255, 255, 0.16);
+      --cockpit-tag-bg: rgba(232, 76, 30, 0.20);
+      --cockpit-tag-ink: #ff8c66;
+      --kpi-pace: #38bdf8;
+      --kpi-split: #a3e635;
+      --kpi-cad: #f472b6;
+      --kpi-cal: #fb923c;
+      --nav-active-bg: #252b36;
+      --nav-active-ink: #f4f6f9;
+      --nav-active-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
       --accent-pace: var(--p-sky);
       --accent-cadence: var(--p-pink);
       --chart-grid: rgba(244, 246, 249, 0.08);
@@ -132,8 +158,18 @@
       color: var(--ink-primary);
     }
     .nav-pill.active {
-      background-color: var(--ink-primary);
-      color: var(--bg-surface);
+      background-color: var(--nav-active-bg);
+      color: var(--nav-active-ink);
+      box-shadow: var(--nav-active-shadow);
+    }
+    .cockpit-chip {
+      background-color: var(--cockpit-chip-bg);
+      color: var(--cockpit-ink);
+      border: 1px solid var(--cockpit-border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .cockpit-chip:hover {
+      background-color: var(--cockpit-chip-hover);
     }
     .source-pill {
       border: 1px solid var(--border-hairline);
@@ -268,12 +304,12 @@
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div class="space-y-1.5 min-w-0">
               <div class="flex flex-wrap items-center gap-2">
-                <span id="hero-source-tag" class="inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] font-semibold" style="background-color: rgba(232, 76, 30, 0.2); color: #ff8c66;">
+                <span id="hero-source-tag" class="inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] font-semibold" style="background-color: var(--cockpit-tag-bg); color: var(--cockpit-tag-ink);">
                   STRAVA
                 </span>
                 <span id="hero-date-tag" class="text-xs" style="color: var(--cockpit-muted);">Sesi Foto Awal · Puteran Kiara Park</span>
               </div>
-              <h1 id="hero-title" class="font-display text-xl sm:text-2xl font-bold leading-tight text-white">
+              <h1 id="hero-title" class="font-display text-xl sm:text-2xl font-bold leading-tight" style="color: var(--cockpit-ink);">
                 Outdoor Run · 5,20 km
               </h1>
               <p id="hero-summary-line" class="text-xs leading-relaxed" style="color: var(--cockpit-muted);">
@@ -285,17 +321,17 @@
             <div class="flex items-center gap-3.5 shrink-0">
               <div class="relative h-20 w-20 flex items-center justify-center">
                 <svg viewBox="0 0 88 88" class="h-20 w-20 -rotate-90">
-                  <circle cx="44" cy="44" r="36" fill="none" stroke="#262b36" stroke-width="7"></circle>
-                  <circle id="score-ring-arc" cx="44" cy="44" r="36" fill="none" stroke="#a3e635" stroke-width="7" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="63"></circle>
+                  <circle cx="44" cy="44" r="36" fill="none" style="stroke: var(--cockpit-ring-track);" stroke-width="7"></circle>
+                  <circle id="score-ring-arc" cx="44" cy="44" r="36" fill="none" stroke="#059669" stroke-width="7" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="63"></circle>
                 </svg>
                 <div class="absolute inset-0 flex flex-col items-center justify-center">
-                  <span id="hero-score-num" class="font-num text-xl font-bold text-white leading-none">72</span>
+                  <span id="hero-score-num" class="font-num text-xl font-bold leading-none" style="color: var(--cockpit-ink);">72</span>
                   <span class="text-[9px] uppercase tracking-wider mt-0.5" style="color: var(--cockpit-muted);" data-i18n="score_word">Skor</span>
                 </div>
               </div>
               <div class="sm:hidden">
-                <div class="text-xs font-semibold text-white" data-i18n="session_quality">Kualitas Sesi</div>
-                <div id="hero-score-status-sm" class="text-xs" style="color: #a3e635;">Cukup Baik</div>
+                <div class="text-xs font-semibold" style="color: var(--cockpit-ink);" data-i18n="session_quality">Kualitas Sesi</div>
+                <div id="hero-score-status-sm" class="text-xs font-semibold" style="color: var(--accent-recovery);">Cukup Baik</div>
               </div>
             </div>
           </div>
@@ -304,22 +340,22 @@
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div class="cockpit-tile p-3">
               <div id="kpi-1-label" class="text-[11px]" style="color: var(--cockpit-muted);">Moving Pace</div>
-              <div id="kpi-1-val" class="font-num mt-1 text-lg font-bold" style="color: #38bdf8;">7:48 /km</div>
+              <div id="kpi-1-val" class="font-num mt-1 text-lg font-bold" style="color: var(--kpi-pace);">7:48 /km</div>
               <div id="kpi-1-sub" class="text-[10px] mt-0.5" style="color: var(--cockpit-muted);">Total 8:09 /km</div>
             </div>
             <div class="cockpit-tile p-3">
               <div id="kpi-2-label" class="text-[11px]" style="color: var(--cockpit-muted);">Fastest Split</div>
-              <div id="kpi-2-val" class="font-num mt-1 text-lg font-bold" style="color: #a3e635;">6:04 /km</div>
+              <div id="kpi-2-val" class="font-num mt-1 text-lg font-bold" style="color: var(--kpi-split);">6:04 /km</div>
               <div id="kpi-2-sub" class="text-[10px] mt-0.5" style="color: var(--cockpit-muted);">Segmen 4:41 /km</div>
             </div>
             <div class="cockpit-tile p-3">
               <div id="kpi-3-label" class="text-[11px]" style="color: var(--cockpit-muted);">Cadence Avg</div>
-              <div id="kpi-3-val" class="font-num mt-1 text-lg font-bold" style="color: #f472b6;">144 lpm</div>
+              <div id="kpi-3-val" class="font-num mt-1 text-lg font-bold" style="color: var(--kpi-cad);">144 lpm</div>
               <div id="kpi-3-sub" class="text-[10px] mt-0.5" style="color: var(--cockpit-muted);">Maks 174 lpm</div>
             </div>
             <div class="cockpit-tile p-3">
               <div id="kpi-4-label" class="text-[11px]" style="color: var(--cockpit-muted);">Active Burn</div>
-              <div id="kpi-4-val" class="font-num mt-1 text-lg font-bold" style="color: #fb923c;">348 kcal</div>
+              <div id="kpi-4-val" class="font-num mt-1 text-lg font-bold" style="color: var(--kpi-cal);">348 kcal</div>
               <div id="kpi-4-sub" class="text-[10px] mt-0.5" style="color: var(--cockpit-muted);">Estimasi sesi</div>
             </div>
           </div>
@@ -328,13 +364,13 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t" style="border-color: var(--cockpit-border);">
             <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
               <span style="color: var(--cockpit-muted);" data-i18n="try_profiles">Uji profil perangkat:</span>
-              <button data-demo="strava" type="button" class="demo-load-btn rounded-md px-2 py-1 font-semibold bg-white/10 hover:bg-white/20 text-white transition">Strava 5,2K</button>
-              <button data-demo="whoop" type="button" class="demo-load-btn rounded-md px-2 py-1 font-semibold bg-white/10 hover:bg-white/20 text-white transition">WHOOP Strain</button>
-              <button data-demo="watch" type="button" class="demo-load-btn rounded-md px-2 py-1 font-semibold bg-white/10 hover:bg-white/20 text-white transition">Smartwatch 10K</button>
+              <button data-demo="strava" type="button" class="demo-load-btn cockpit-chip rounded-md px-2.5 py-1 font-semibold">Strava 5,2K</button>
+              <button data-demo="whoop" type="button" class="demo-load-btn cockpit-chip rounded-md px-2.5 py-1 font-semibold">WHOOP Strain</button>
+              <button data-demo="watch" type="button" class="demo-load-btn cockpit-chip rounded-md px-2.5 py-1 font-semibold">Smartwatch 10K</button>
             </div>
             <div class="flex items-center gap-3">
-              <span id="hero-score-status" class="hidden sm:inline text-xs font-semibold" style="color: #a3e635;">Evaluasi: Cukup Baik</span>
-              <button id="btn-copy-json" type="button" class="rounded-md px-2.5 py-1 text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-white inline-flex items-center gap-1.5 transition">
+              <span id="hero-score-status" class="hidden sm:inline text-xs font-semibold" style="color: var(--accent-recovery);">Evaluasi: Cukup Baik</span>
+              <button id="btn-copy-json" type="button" class="cockpit-chip rounded-md px-2.5 py-1 text-[11px] font-semibold inline-flex items-center gap-1.5">
                 <i data-lucide="copy" class="h-3 w-3"></i>
                 <span data-i18n="btn_copy_json">Salin Data JSON</span>
               </button>
@@ -1392,7 +1428,12 @@
       const offset = 226.2 * (1 - ev.score / 100);
       const arc = document.getElementById('score-ring-arc');
       arc.setAttribute('stroke-dashoffset', offset.toFixed(1));
-      const ringColor = ev.score >= 82 ? '#a3e635' : ev.score >= 68 ? '#f59e0b' : '#ef4444';
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const ringColor = ev.score >= 82
+        ? (isDark ? '#a3e635' : '#059669')
+        : ev.score >= 68
+          ? (isDark ? '#f59e0b' : '#d97706')
+          : (isDark ? '#f87171' : '#dc2626');
       arc.setAttribute('stroke', ringColor);
       document.getElementById('hero-score-num').textContent = ev.score;
       const statusTxt = isEn
@@ -2159,7 +2200,7 @@ ${t}
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       updateThemeLabel();
-      renderOverviewCharts();
+      applySession(activeSession);
       if (!document.getElementById('panel-lab').classList.contains('hidden')) {
         runGpsSim(); updateHyperbolic();
       }
